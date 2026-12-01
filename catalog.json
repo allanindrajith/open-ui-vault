@@ -1,8 +1,8 @@
 {
-  "crawled_at": "2026-11-25T19:48:34.725Z",
+  "crawled_at": "2026-12-01T12:44:54.000Z",
   "source": "https://motionsites.ai/",
-  "total_free_items": 357,
-  "succeeded": 357,
+  "total_free_items": 374,
+  "succeeded": 374,
   "failed": 0,
   "items": [
     {
@@ -9617,6 +9617,465 @@
       "has_prompt": true,
       "source_url": "https://motionsites.ai/?prompt=wild-pill-hero",
       "main_category": "Travel",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "pancake-cafe",
+      "title": "Pancake Café",
+      "category": "Restaurant",
+      "normalized_category": "Hero",
+      "folder": "With Code/Hero/Pancake Café",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-01T09:49:04.998275+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_094506_efc019f7-4de6-4839-89bd-f1fdf446145b.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stacks-pancake-story.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=pancake-cafe",
+      "main_category": "Hero",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "finance-hand",
+      "title": "Finance Hand",
+      "category": "Finance",
+      "normalized_category": "Fintech",
+      "folder": "With Code/Fintech/Finance Hand",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-01T08:27:25.970832+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_082413_4be75722-ebc4-497a-a2b8-b8fb587ab6a9.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/finance-hand.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=finance-hand",
+      "main_category": "Fintech",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "sky-tear",
+      "title": "Sky Tear",
+      "category": "SaaS",
+      "normalized_category": "SaaS",
+      "folder": "With Code/SaaS/Sky Tear",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-30T09:54:31.439099+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_095030_ba736d4f-d1a2-4f72-b69a-f33c8b77e430.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/sky-tear.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=sky-tear",
+      "main_category": "SaaS",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "record-wall",
+      "title": "Record Wall",
+      "category": "Music",
+      "normalized_category": "Creative",
+      "folder": "With Code/Creative/Record Wall",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-30T09:32:21.958661+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261130_092934_08d06e4e-8fab-42dc-b6e3-ab5581e20909.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/record-wall.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=record-wall",
+      "main_category": "Creative",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "boba-pour",
+      "title": "Boba Pour",
+      "category": "Food & Drink",
+      "normalized_category": "Hero",
+      "folder": "With Code/Hero/Boba Pour",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-29T09:44:58.760359+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261129_074509_00f210a5-fa40-4583-9e47-f77afc3b6279.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/pearl-tea-v2.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=boba-pour",
+      "main_category": "Hero",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "candle-shop",
+      "title": "Candle Shop",
+      "category": "E-commerce",
+      "normalized_category": "Ecommerce",
+      "folder": "With Code/Ecommerce/Candle Shop",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-29T08:15:39.45843+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261129_080135_987a90f6-206b-4300-aa4c-1ad5e882f601.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/lumen-wick-forming.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=candle-shop",
+      "main_category": "Ecommerce",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "hot-sauce",
+      "title": "Hot Sauce",
+      "category": "Food & Drink",
+      "normalized_category": "Hero",
+      "folder": "With Code/Hero/Hot Sauce",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-29T07:42:32.494814+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261129_072706_5642c1ab-0385-496e-9cf4-d463a24edca3.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/pinned-bottle-warp.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=hot-sauce",
+      "main_category": "Hero",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "cookie-tin",
+      "title": "Cookie Tin",
+      "category": "Food & Drink",
+      "normalized_category": "Hero",
+      "folder": "With Code/Hero/Cookie Tin",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-28T13:02:59.80039+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261128_121254_07be3762-1c4c-4662-8153-7ceabed30cc2.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/cookie-tin-scroll.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=cookie-tin",
+      "main_category": "Hero",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "oat-milk",
+      "title": "Oat Milk",
+      "category": "Food & Drink",
+      "normalized_category": "Hero",
+      "folder": "With Code/Hero/Oat Milk",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-28T13:02:38.620817+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261128_122554_f9568d68-9b23-41b9-a2fd-fb52fd7217c1.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/moo-moo-oat-milk.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=oat-milk",
+      "main_category": "Hero",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "ceramics-shop",
+      "title": "Ceramics Shop",
+      "category": "E-commerce",
+      "normalized_category": "Ecommerce",
+      "folder": "With Code/Ecommerce/Ceramics Shop",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-28T13:02:18.909915+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261128_124947_0d4ec805-e5b5-4e0a-99f0-def3f7e98b1c.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/glow-object-gallery.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=ceramics-shop",
+      "main_category": "Ecommerce",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "box-set",
+      "title": "Box Set",
+      "category": "Music",
+      "normalized_category": "Creative",
+      "folder": "With Code/Creative/Box Set",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-28T13:01:55.822905+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261128_015756_263871fc-4384-4540-a5dc-1255686695c4.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/cd-box-set.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=box-set",
+      "main_category": "Creative",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "infinity-zoom",
+      "title": "Infinity Zoom",
+      "category": "Real Estate",
+      "normalized_category": "Hero",
+      "folder": "With Code/Hero/Infinity Zoom",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-27T14:37:50.068364+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_113059_1bff8148-3ed1-4ace-a264-44e365ac3d4e.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/infinity-zoom.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=infinity-zoom",
+      "main_category": "Hero",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "safari-lodge",
+      "title": "Safari Lodge",
+      "category": "Hospitality",
+      "normalized_category": "Travel",
+      "folder": "With Code/Travel/Safari Lodge",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-27T12:54:53.775114+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_124738_8fb1680c-ad5f-4294-80a3-fa74bc53a09d.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/line-scan-retreat.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=safari-lodge",
+      "main_category": "Travel",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "oasis-retreat",
+      "title": "Oasis Retreat",
+      "category": "Hospitality",
+      "normalized_category": "Travel",
+      "folder": "With Code/Travel/Oasis Retreat",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-27T11:11:09.425214+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_110442_e8b5fdd8-667a-4d67-85e1-32dfaad9d209.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/qasr-lantern-arcade.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=oasis-retreat",
+      "main_category": "Travel",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "archviz-studio",
+      "title": "Archviz Studio",
+      "category": "Architecture",
+      "normalized_category": "Creative",
+      "folder": "With Code/Creative/Archviz Studio",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-27T11:03:22.534914+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_105419_aa7c2c0a-1b3f-4bb8-851f-0e41ca494b20.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/litho-particle-scroll.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=archviz-studio",
+      "main_category": "Creative",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "art-toys",
+      "title": "Art Toys",
+      "category": "Ecommerce",
+      "normalized_category": "Ecommerce",
+      "folder": "With Code/Ecommerce/Art Toys",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-27T04:00:18.639424+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_034518_325553ca-a0ff-40e0-bd64-4dc39c1544fd.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/gloop-toy-drop.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=art-toys",
+      "main_category": "Ecommerce",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "smoothie-bowls",
+      "title": "Smoothie Bowls",
+      "category": "Food & Drink",
+      "normalized_category": "Hero",
+      "folder": "With Code/Hero/Smoothie Bowls",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-11-27T03:43:58.334977+00:00",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_032708_2e06165d-ddd8-4cb5-aa22-479f61751fd7.png&w=1280&q=85",
+      "video_preview_url": "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/berry-bowl-slider.mp4",
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://motionsites.ai/?prompt=smoothie-bowls",
+      "main_category": "Hero",
       "content_bucket": "With Code"
     }
   ],

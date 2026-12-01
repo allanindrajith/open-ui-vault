@@ -2,13 +2,13 @@
 
 # Open UI Vault
 
-**529 categorized free HTML UI templates, AI website prompts, full-bleed video backgrounds, and `DESIGN.md` design-system specs—ready to drop into any AI coding agent or web project.**
+**546 categorized free HTML UI templates, AI website prompts, full-bleed video backgrounds, and `DESIGN.md` design-system specs—ready to drop into any AI coding agent or web project.**
 
 <p>
   <a href="https://github.com/allanindrajith/open-ui-vault/stargazers"><img src="https://img.shields.io/github/stars/allanindrajith/open-ui-vault?style=for-the-badge&logo=github&color=111827" alt="GitHub Stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge" alt="MIT License" /></a>
-  <a href="CATALOG.md"><img src="https://img.shields.io/badge/Total%20Items-529-6366f1?style=for-the-badge" alt="529 Items" /></a>
-  <a href="With%20Code"><img src="https://img.shields.io/badge/HTML%20%2B%20Prompt-341-0ea5e9?style=for-the-badge" alt="341 With Code" /></a>
+  <a href="CATALOG.md"><img src="https://img.shields.io/badge/Total%20Items-546-6366f1?style=for-the-badge" alt="546 Items" /></a>
+  <a href="With%20Code"><img src="https://img.shields.io/badge/HTML%20%2B%20Prompt-358-0ea5e9?style=for-the-badge" alt="358 With Code" /></a>
   <a href="Design%20MD"><img src="https://img.shields.io/badge/DESIGN.md-86-f59e0b?style=for-the-badge" alt="86 Design MD" /></a>
   <a href="https://buymeacoffee.com/allanidrajith"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee" /></a>
 </p>
@@ -32,20 +32,20 @@ Everything is split cleanly by **content type** first, then by **category**, the
 
 | Folder | Count | Contents | Best For |
 | --- | ---: | --- | --- |
-| [**`With Code/`**](With%20Code) | **341** | Self-contained `index.html` + `prompt.md` | Instant browser preview, copy-paste HTML, or AI customization |
+| [**`With Code/`**](With%20Code) | **358** | Self-contained `index.html` + `prompt.md` | Instant browser preview, copy-paste HTML, or AI customization |
 | [**`Prompt Only/`**](Prompt%20Only) | **16** | Detailed `prompt.md` UI build specs | Generating full React / Tailwind layouts in AI builders |
 | [**`Backgrounds/`**](Backgrounds) | **86** | Full-bleed HTML5 `<video>` background embeds | Hero backdrops, landing pages, ambient motion |
 | [**`Design MD/`**](Design%20MD) | **86** | Brand `DESIGN.md` design-system specs | Teaching AI agents exact colors, typography, spacing & rules |
 
-> Want a single searchable list of all 529 items? Open [**`CATALOG.md`**](CATALOG.md).
+> Want a single searchable list of all 546 items? Open [**`CATALOG.md`**](CATALOG.md).
 
 ```text
 open-ui-vault/
-├── With Code/          # 341 items  → <Category>/<Item Name>/index.html + prompt.md
+├── With Code/          # 358 items  → <Category>/<Item Name>/index.html + prompt.md
 ├── Prompt Only/        #  16 items  → <Category>/<Item Name>/prompt.md
 ├── Backgrounds/        #  86 items  → <Tag>/<Item Name>/index.html
 ├── Design MD/          #  86 items  → <Category>/<Brand>/DESIGN.md
-├── CATALOG.md          # Full searchable index of all 529 items
+├── CATALOG.md          # Full searchable index of all 546 items
 ├── CONTRIBUTING.md     # How to submit new templates, prompts & DESIGN.md files
 └── THIRD_PARTY_NOTICES.md
 ```
@@ -54,18 +54,18 @@ open-ui-vault/
 
 ## Browse by Category
 
-### `With Code/` — 341 HTML Templates + Prompts
+### `With Code/` — 358 HTML Templates + Prompts
 
 | Category | Items | Category | Items |
 | --- | ---: | --- | ---: |
-| [**Hero**](With%20Code/Hero) | 77 | [**Agency**](With%20Code/Agency) | 16 |
-| [**Sections**](With%20Code/Sections) | 47 | [**Travel**](With%20Code/Travel) | 13 |
-| [**Portfolio**](With%20Code/Portfolio) | 32 | [**Fintech**](With%20Code/Fintech) | 11 |
-| [**SaaS**](With%20Code/SaaS) | 32 | [**Fashion**](With%20Code/Fashion) | 10 |
-| [**Ecommerce**](With%20Code/Ecommerce) | 22 | [**Landing Page**](With%20Code/Landing%20Page) | 10 |
-| [**AI**](With%20Code/AI) | 19 | [**Interactive**](With%20Code/Interactive) | 8 |
-| [**3D**](With%20Code/3D) | 18 | [**Dashboard**](With%20Code/Dashboard) | 6 |
-| [**Creative**](With%20Code/Creative) | 17 | [**Mobile Apps**](With%20Code/Mobile%20Apps) | 3 |
+| [**Hero**](With%20Code/Hero) | 84 | [**Agency**](With%20Code/Agency) | 16 |
+| [**Sections**](With%20Code/Sections) | 47 | [**Travel**](With%20Code/Travel) | 15 |
+| [**SaaS**](With%20Code/SaaS) | 33 | [**Fintech**](With%20Code/Fintech) | 12 |
+| [**Portfolio**](With%20Code/Portfolio) | 32 | [**Fashion**](With%20Code/Fashion) | 10 |
+| [**Ecommerce**](With%20Code/Ecommerce) | 25 | [**Landing Page**](With%20Code/Landing%20Page) | 10 |
+| [**Creative**](With%20Code/Creative) | 20 | [**Interactive**](With%20Code/Interactive) | 8 |
+| [**AI**](With%20Code/AI) | 19 | [**Dashboard**](With%20Code/Dashboard) | 6 |
+| [**3D**](With%20Code/3D) | 18 | [**Mobile Apps**](With%20Code/Mobile%20Apps) | 3 |
 
 <details>
 <summary><strong><code>Prompt Only/</code> — 16 AI UI Prompts (click to expand)</strong></summary>

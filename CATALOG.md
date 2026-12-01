@@ -1,25 +1,27 @@
 # MotionSites.ai Free Templates, Backgrounds & Design MD Catalog
 
-- **Total Free Items**: 529
-- **With Code (HTML + Prompt)**: 341
+- **Total Free Items**: 546
+- **With Code (HTML + Prompt)**: 358
 - **Prompt Only**: 16
 - **Backgrounds (HTML Video Embeds)**: 86
 - **Design MD**: 86
 
-## With Code (341)
+## With Code (358)
 
-### Hero (77)
+### Hero (84)
 - **Aethera Studio** (`With Code/Hero/Aethera Studio`) — prompt.md, index.html
 - **Aetheris Voyage** (`With Code/Hero/Aetheris Voyage`) — prompt.md, index.html
 - **AI Workflow Hero** (`With Code/Hero/AI Workflow Hero`) — prompt.md, index.html
 - **Asme** (`With Code/Hero/Asme`) — prompt.md, index.html
 - **Audio Showcase** (`With Code/Hero/Audio Showcase`) — prompt.md, index.html
 - **Bloom AI** (`With Code/Hero/Bloom AI`) — prompt.md, index.html
+- **Boba Pour** (`With Code/Hero/Boba Pour`) — prompt.md, index.html
 - **Bold Studio** (`With Code/Hero/Bold Studio`) — prompt.md, index.html
 - **Book Library** (`With Code/Hero/Book Library`) — prompt.md, index.html
 - **Camper Overnight** (`With Code/Hero/Camper Overnight`) — prompt.md, index.html
 - **Celestial Renewal** (`With Code/Hero/Celestial Renewal`) — prompt.md, index.html
 - **Contact Cybernetic** (`With Code/Hero/Contact Cybernetic`) — prompt.md, index.html
+- **Cookie Tin** (`With Code/Hero/Cookie Tin`) — prompt.md, index.html
 - **Cordex** (`With Code/Hero/Cordex`) — prompt.md, index.html
 - **CozyPaws** (`With Code/Hero/CozyPaws`) — prompt.md, index.html
 - **Creative Portfolio** (`With Code/Hero/Creative Portfolio`) — prompt.md, index.html
@@ -39,9 +41,11 @@
 - **Halora** (`With Code/Hero/Halora`) — prompt.md, index.html
 - **Hollowmere Halloween Descent** (`With Code/Hero/Hollowmere Halloween Descent`) — prompt.md, index.html
 - **Honey Jar** (`With Code/Hero/Honey Jar`) — prompt.md, index.html
+- **Hot Sauce** (`With Code/Hero/Hot Sauce`) — prompt.md, index.html
 - **Ice Monastery** (`With Code/Hero/Ice Monastery`) — prompt.md, index.html
 - **Immersive Ocean** (`With Code/Hero/Immersive Ocean`) — prompt.md, index.html
 - **Impact Ventures** (`With Code/Hero/Impact Ventures`) — prompt.md, index.html
+- **Infinity Zoom** (`With Code/Hero/Infinity Zoom`) — prompt.md, index.html
 - **IntelligentX** (`With Code/Hero/IntelligentX`) — prompt.md, index.html
 - **Interactive Discovery** (`With Code/Hero/Interactive Discovery`) — prompt.md, index.html
 - **Kindred Dot Hands Hero** (`With Code/Hero/Kindred Dot Hands Hero`) — prompt.md, index.html
@@ -53,8 +57,10 @@
 - **murmur** (`With Code/Hero/murmur`) — prompt.md, index.html
 - **Nebula Hero** (`With Code/Hero/Nebula Hero`) — prompt.md, index.html
 - **Network Hero** (`With Code/Hero/Network Hero`) — prompt.md, index.html
+- **Oat Milk** (`With Code/Hero/Oat Milk`) — prompt.md, index.html
 - **Oda Hero** (`With Code/Hero/Oda Hero`) — prompt.md, index.html
 - **Organic Odyssey** (`With Code/Hero/Organic Odyssey`) — prompt.md, index.html
+- **Pancake Café** (`With Code/Hero/Pancake Café`) — prompt.md, index.html
 - **Penthouse Rain** (`With Code/Hero/Penthouse Rain`) — prompt.md, index.html
 - **Planetary Pulse** (`With Code/Hero/Planetary Pulse`) — prompt.md, index.html
 - **Portal** (`With Code/Hero/Portal`) — prompt.md, index.html
@@ -67,6 +73,7 @@
 - **RIVR** (`With Code/Hero/RIVR`) — prompt.md, index.html
 - **Sentinel AI** (`With Code/Hero/Sentinel AI`) — prompt.md, index.html
 - **Skyline Homes** (`With Code/Hero/Skyline Homes`) — prompt.md, index.html
+- **Smoothie Bowls** (`With Code/Hero/Smoothie Bowls`) — prompt.md, index.html
 - **Smoothie Slider** (`With Code/Hero/Smoothie Slider`) — prompt.md, index.html
 - **Stellar AI** (`With Code/Hero/Stellar AI`) — prompt.md, index.html
 - **Stillmind** (`With Code/Hero/Stillmind`) — prompt.md, index.html
@@ -136,6 +143,41 @@
 - **Wayfinder** (`With Code/Sections/Wayfinder`) — prompt.md, index.html
 - **ZENTRADE FAQ** (`With Code/Sections/ZENTRADE FAQ`) — prompt.md, index.html
 
+### SaaS (33)
+- **Agent Grove** (`With Code/SaaS/Agent Grove`) — prompt.md, index.html
+- **AI Workflow Agents** (`With Code/SaaS/AI Workflow Agents`) — prompt.md, index.html
+- **Anveril** (`With Code/SaaS/Anveril`) — prompt.md, index.html
+- **Autonomous Ops** (`With Code/SaaS/Autonomous Ops`) — prompt.md, index.html
+- **Beauty Studio** (`With Code/SaaS/Beauty Studio`) — prompt.md, index.html
+- **Coffee Rewards** (`With Code/SaaS/Coffee Rewards`) — prompt.md, index.html
+- **Crystal Koi** (`With Code/SaaS/Crystal Koi`) — prompt.md, index.html
+- **Cyber Layer** (`With Code/SaaS/Cyber Layer`) — prompt.md, index.html
+- **Cyber Ronin** (`With Code/SaaS/Cyber Ronin`) — prompt.md, index.html
+- **Datacore Booking** (`With Code/SaaS/Datacore Booking`) — prompt.md, index.html
+- **Digitwist AI Builder** (`With Code/SaaS/Digitwist AI Builder`) — prompt.md, index.html
+- **Email Marketing** (`With Code/SaaS/Email Marketing`) — prompt.md, index.html
+- **Growth Decisions** (`With Code/SaaS/Growth Decisions`) — prompt.md, index.html
+- **Halftone FAQ** (`With Code/SaaS/Halftone FAQ`) — prompt.md, index.html
+- **Innovation Lab** (`With Code/SaaS/Innovation Lab`) — prompt.md, index.html
+- **Intelligence Layer** (`With Code/SaaS/Intelligence Layer`) — prompt.md, index.html
+- **Intelligent Performance** (`With Code/SaaS/Intelligent Performance`) — prompt.md, index.html
+- **JungleMind** (`With Code/SaaS/JungleMind`) — prompt.md, index.html
+- **macOS widget** (`With Code/SaaS/macOS widget`) — prompt.md, index.html
+- **Moss Island** (`With Code/SaaS/Moss Island`) — prompt.md, index.html
+- **Nexora Automation** (`With Code/SaaS/Nexora Automation`) — prompt.md, index.html
+- **Price Calculator** (`With Code/SaaS/Price Calculator`) — prompt.md, index.html
+- **Quantum Lucid** (`With Code/SaaS/Quantum Lucid`) — prompt.md, index.html
+- **Riverine** (`With Code/SaaS/Riverine`) — prompt.md, index.html
+- **SAAS Software** (`With Code/SaaS/SAAS Software`) — prompt.md, index.html
+- **Scaling Platform** (`With Code/SaaS/Scaling Platform`) — prompt.md, index.html
+- **Securify Data Security** (`With Code/SaaS/Securify Data Security`) — prompt.md, index.html
+- **Signal ID** (`With Code/SaaS/Signal ID`) — prompt.md, index.html
+- **Sky Tear** (`With Code/SaaS/Sky Tear`) — prompt.md, index.html
+- **Task Engine** (`With Code/SaaS/Task Engine`) — prompt.md, index.html
+- **VeilGuard CTA** (`With Code/SaaS/VeilGuard CTA`) — prompt.md, index.html
+- **Vexel** (`With Code/SaaS/Vexel`) — prompt.md, index.html
+- **Video Editor** (`With Code/SaaS/Video Editor`) — prompt.md, index.html
+
 ### Portfolio (32)
 - **Atelier Unit** (`With Code/Portfolio/Atelier Unit`) — prompt.md, index.html
 - **AXON** (`With Code/Portfolio/AXON`) — prompt.md, index.html
@@ -170,43 +212,12 @@
 - **Video Ribbon** (`With Code/Portfolio/Video Ribbon`) — prompt.md, index.html
 - **Work Ribbon** (`With Code/Portfolio/Work Ribbon`) — prompt.md, index.html
 
-### SaaS (32)
-- **Agent Grove** (`With Code/SaaS/Agent Grove`) — prompt.md, index.html
-- **AI Workflow Agents** (`With Code/SaaS/AI Workflow Agents`) — prompt.md, index.html
-- **Anveril** (`With Code/SaaS/Anveril`) — prompt.md, index.html
-- **Autonomous Ops** (`With Code/SaaS/Autonomous Ops`) — prompt.md, index.html
-- **Beauty Studio** (`With Code/SaaS/Beauty Studio`) — prompt.md, index.html
-- **Coffee Rewards** (`With Code/SaaS/Coffee Rewards`) — prompt.md, index.html
-- **Crystal Koi** (`With Code/SaaS/Crystal Koi`) — prompt.md, index.html
-- **Cyber Layer** (`With Code/SaaS/Cyber Layer`) — prompt.md, index.html
-- **Cyber Ronin** (`With Code/SaaS/Cyber Ronin`) — prompt.md, index.html
-- **Datacore Booking** (`With Code/SaaS/Datacore Booking`) — prompt.md, index.html
-- **Digitwist AI Builder** (`With Code/SaaS/Digitwist AI Builder`) — prompt.md, index.html
-- **Email Marketing** (`With Code/SaaS/Email Marketing`) — prompt.md, index.html
-- **Growth Decisions** (`With Code/SaaS/Growth Decisions`) — prompt.md, index.html
-- **Halftone FAQ** (`With Code/SaaS/Halftone FAQ`) — prompt.md, index.html
-- **Innovation Lab** (`With Code/SaaS/Innovation Lab`) — prompt.md, index.html
-- **Intelligence Layer** (`With Code/SaaS/Intelligence Layer`) — prompt.md, index.html
-- **Intelligent Performance** (`With Code/SaaS/Intelligent Performance`) — prompt.md, index.html
-- **JungleMind** (`With Code/SaaS/JungleMind`) — prompt.md, index.html
-- **macOS widget** (`With Code/SaaS/macOS widget`) — prompt.md, index.html
-- **Moss Island** (`With Code/SaaS/Moss Island`) — prompt.md, index.html
-- **Nexora Automation** (`With Code/SaaS/Nexora Automation`) — prompt.md, index.html
-- **Price Calculator** (`With Code/SaaS/Price Calculator`) — prompt.md, index.html
-- **Quantum Lucid** (`With Code/SaaS/Quantum Lucid`) — prompt.md, index.html
-- **Riverine** (`With Code/SaaS/Riverine`) — prompt.md, index.html
-- **SAAS Software** (`With Code/SaaS/SAAS Software`) — prompt.md, index.html
-- **Scaling Platform** (`With Code/SaaS/Scaling Platform`) — prompt.md, index.html
-- **Securify Data Security** (`With Code/SaaS/Securify Data Security`) — prompt.md, index.html
-- **Signal ID** (`With Code/SaaS/Signal ID`) — prompt.md, index.html
-- **Task Engine** (`With Code/SaaS/Task Engine`) — prompt.md, index.html
-- **VeilGuard CTA** (`With Code/SaaS/VeilGuard CTA`) — prompt.md, index.html
-- **Vexel** (`With Code/SaaS/Vexel`) — prompt.md, index.html
-- **Video Editor** (`With Code/SaaS/Video Editor`) — prompt.md, index.html
-
-### Ecommerce (22)
+### Ecommerce (25)
+- **Art Toys** (`With Code/Ecommerce/Art Toys`) — prompt.md, index.html
 - **Balloon Drop** (`With Code/Ecommerce/Balloon Drop`) — prompt.md, index.html
 - **Camera Shop** (`With Code/Ecommerce/Camera Shop`) — prompt.md, index.html
+- **Candle Shop** (`With Code/Ecommerce/Candle Shop`) — prompt.md, index.html
+- **Ceramics Shop** (`With Code/Ecommerce/Ceramics Shop`) — prompt.md, index.html
 - **Clothes Rail** (`With Code/Ecommerce/Clothes Rail`) — prompt.md, index.html
 - **Clothing Rail** (`With Code/Ecommerce/Clothing Rail`) — prompt.md, index.html
 - **Dress Rail** (`With Code/Ecommerce/Dress Rail`) — prompt.md, index.html
@@ -227,6 +238,28 @@
 - **Vertex** (`With Code/Ecommerce/Vertex`) — prompt.md, index.html
 - **Virtual Fitting** (`With Code/Ecommerce/Virtual Fitting`) — prompt.md, index.html
 - **Workwear Store** (`With Code/Ecommerce/Workwear Store`) — prompt.md, index.html
+
+### Creative (20)
+- **Album Flow** (`With Code/Creative/Album Flow`) — prompt.md, index.html
+- **Archviz Studio** (`With Code/Creative/Archviz Studio`) — prompt.md, index.html
+- **Atrium MTL** (`With Code/Creative/Atrium MTL`) — prompt.md, index.html
+- **Box Set** (`With Code/Creative/Box Set`) — prompt.md, index.html
+- **Building Atlas** (`With Code/Creative/Building Atlas`) — prompt.md, index.html
+- **ConSentinel** (`With Code/Creative/ConSentinel`) — prompt.md, index.html
+- **Custom Spaces** (`With Code/Creative/Custom Spaces`) — prompt.md, index.html
+- **Forge Gate** (`With Code/Creative/Forge Gate`) — prompt.md, index.html
+- **Glyph Animals** (`With Code/Creative/Glyph Animals`) — prompt.md, index.html
+- **Honey Bee** (`With Code/Creative/Honey Bee`) — prompt.md, index.html
+- **Monolith Hero** (`With Code/Creative/Monolith Hero`) — prompt.md, index.html
+- **Petalyx** (`With Code/Creative/Petalyx`) — prompt.md, index.html
+- **Poppy Type** (`With Code/Creative/Poppy Type`) — prompt.md, index.html
+- **Record Wall** (`With Code/Creative/Record Wall`) — prompt.md, index.html
+- **Space Voyage** (`With Code/Creative/Space Voyage`) — prompt.md, index.html
+- **Sparkform** (`With Code/Creative/Sparkform`) — prompt.md, index.html
+- **Storybook** (`With Code/Creative/Storybook`) — prompt.md, index.html
+- **Vectrus Energy** (`With Code/Creative/Vectrus Energy`) — prompt.md, index.html
+- **Velia** (`With Code/Creative/Velia`) — prompt.md, index.html
+- **Vinyl** (`With Code/Creative/Vinyl`) — prompt.md, index.html
 
 ### AI (19)
 - **Agent Hero** (`With Code/AI/Agent Hero`) — prompt.md, index.html
@@ -269,25 +302,6 @@
 - **Space planet** (`With Code/3D/Space planet`) — prompt.md, index.html
 - **Sun Timeline** (`With Code/3D/Sun Timeline`) — prompt.md, index.html
 
-### Creative (17)
-- **Album Flow** (`With Code/Creative/Album Flow`) — prompt.md, index.html
-- **Atrium MTL** (`With Code/Creative/Atrium MTL`) — prompt.md, index.html
-- **Building Atlas** (`With Code/Creative/Building Atlas`) — prompt.md, index.html
-- **ConSentinel** (`With Code/Creative/ConSentinel`) — prompt.md, index.html
-- **Custom Spaces** (`With Code/Creative/Custom Spaces`) — prompt.md, index.html
-- **Forge Gate** (`With Code/Creative/Forge Gate`) — prompt.md, index.html
-- **Glyph Animals** (`With Code/Creative/Glyph Animals`) — prompt.md, index.html
-- **Honey Bee** (`With Code/Creative/Honey Bee`) — prompt.md, index.html
-- **Monolith Hero** (`With Code/Creative/Monolith Hero`) — prompt.md, index.html
-- **Petalyx** (`With Code/Creative/Petalyx`) — prompt.md, index.html
-- **Poppy Type** (`With Code/Creative/Poppy Type`) — prompt.md, index.html
-- **Space Voyage** (`With Code/Creative/Space Voyage`) — prompt.md, index.html
-- **Sparkform** (`With Code/Creative/Sparkform`) — prompt.md, index.html
-- **Storybook** (`With Code/Creative/Storybook`) — prompt.md, index.html
-- **Vectrus Energy** (`With Code/Creative/Vectrus Energy`) — prompt.md, index.html
-- **Velia** (`With Code/Creative/Velia`) — prompt.md, index.html
-- **Vinyl** (`With Code/Creative/Vinyl`) — prompt.md, index.html
-
 ### Agency (16)
 - **Coastal Cards** (`With Code/Agency/Coastal Cards`) — prompt.md, index.html
 - **Creative Studio** (`With Code/Agency/Creative Studio`) — prompt.md, index.html
@@ -306,14 +320,16 @@
 - **Velorah** (`With Code/Agency/Velorah`) — prompt.md, index.html
 - **Video Studio** (`With Code/Agency/Video Studio`) — prompt.md, index.html
 
-### Travel (13)
+### Travel (15)
 - **AI Trip Planner** (`With Code/Travel/AI Trip Planner`) — prompt.md, index.html
 - **Havana Nights** (`With Code/Travel/Havana Nights`) — prompt.md, index.html
 - **Lauberhorn Ridge** (`With Code/Travel/Lauberhorn Ridge`) — prompt.md, index.html
 - **Mars Trips** (`With Code/Travel/Mars Trips`) — prompt.md, index.html
 - **Mostar Guide** (`With Code/Travel/Mostar Guide`) — prompt.md, index.html
+- **Oasis Retreat** (`With Code/Travel/Oasis Retreat`) — prompt.md, index.html
 - **Pirate Ship** (`With Code/Travel/Pirate Ship`) — prompt.md, index.html
 - **Place Saver** (`With Code/Travel/Place Saver`) — prompt.md, index.html
+- **Safari Lodge** (`With Code/Travel/Safari Lodge`) — prompt.md, index.html
 - **Tana Elephant** (`With Code/Travel/Tana Elephant`) — prompt.md, index.html
 - **Travel Booking** (`With Code/Travel/Travel Booking`) — prompt.md, index.html
 - **Travel Journal** (`With Code/Travel/Travel Journal`) — prompt.md, index.html
@@ -321,9 +337,10 @@
 - **Wanderful Hero** (`With Code/Travel/Wanderful Hero`) — prompt.md, index.html
 - **Wild Pil** (`With Code/Travel/Wild Pil`) — prompt.md, index.html
 
-### Fintech (11)
+### Fintech (12)
 - **Aurex Finance** (`With Code/Fintech/Aurex Finance`) — prompt.md, index.html
 - **Cobalt Hour** (`With Code/Fintech/Cobalt Hour`) — prompt.md, index.html
+- **Finance Hand** (`With Code/Fintech/Finance Hand`) — prompt.md, index.html
 - **nuvo** (`With Code/Fintech/nuvo`) — prompt.md, index.html
 - **Rovin Footer** (`With Code/Fintech/Rovin Footer`) — prompt.md, index.html
 - **Sellix** (`With Code/Fintech/Sellix`) — prompt.md, index.html
@@ -380,7 +397,6 @@
 - **Church Community** (`With Code/Mobile Apps/Church Community`) — prompt.md, index.html
 - **Cross-Border** (`With Code/Mobile Apps/Cross-Border`) — prompt.md, index.html
 - **Wellness Companion** (`With Code/Mobile Apps/Wellness Companion`) — prompt.md, index.html
-
 ## Prompt Only (16)
 
 ### Sections (6)
