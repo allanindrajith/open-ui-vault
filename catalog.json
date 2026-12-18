@@ -1,8 +1,8 @@
 {
-  "crawled_at": "2026-12-01T12:44:54.000Z",
+  "crawled_at": "2026-12-18T19:30:35.646Z",
   "source": "https://motionsites.ai/",
-  "total_free_items": 374,
-  "succeeded": 374,
+  "total_free_items": 375,
+  "succeeded": 375,
   "failed": 0,
   "items": [
     {
@@ -10075,6 +10075,33 @@
       "has_html": true,
       "has_prompt": true,
       "source_url": "https://motionsites.ai/?prompt=smoothie-bowls",
+      "main_category": "Hero",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "kinetic-aura-hero",
+      "title": "Kinetic Aura Hero",
+      "category": "Hero",
+      "normalized_category": "Hero",
+      "folder": "With Code/Hero/Kinetic Aura Hero",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-18T19:30:35.645Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/hero--kinetic-aura-hero.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=hero%2Fkinetic-aura-hero",
       "main_category": "Hero",
       "content_bucket": "With Code"
     }
