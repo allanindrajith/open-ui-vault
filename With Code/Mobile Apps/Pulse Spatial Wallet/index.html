@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Spatial Wallet — Mobile App Showcase</title>
+  <style>
+    :root {
+      --bg: #0b0e18;
+      --surface: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #fb923c;
+      --accent-2: #818cf8;
+      --mint: #34d399;
+      --rx: 0deg;
+      --ry: 0deg;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(560px circle at 72% 45%, rgba(251, 146, 60, 0.18), transparent 62%),
+        radial-gradient(640px circle at 24% 25%, rgba(129, 140, 248, 0.16), transparent 65%),
+        radial-gradient(480px circle at 68% 85%, rgba(52, 211, 153, 0.11), transparent 68%);
+      transition: background 0.35s ease;
+    }
+
+    .stage {
+      max-width: 1180px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: clamp(22px, 3.5vw, 44px) clamp(20px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 64px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fed7aa;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(38px, 5.2vw, 66px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    h1 span {
+      background: linear-gradient(120deg, #fff 15%, #fed7aa 55%, #fb923c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: clamp(15px, 1.6vw, 17.5px);
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 26px;
+    }
+
+    .controls-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .deck-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      color: #0b0e18;
+      border-color: var(--ink);
+      box-shadow: 0 10px 26px rgba(251, 146, 60, 0.24);
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 440px;
+    }
+
+    .spec-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(10px);
+    }
+
+    .spec-box strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .spec-box span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 3D Spatial Phone Frame */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .phone {
+      position: relative;
+      width: min(350px, 92vw);
+      height: min(700px, 84vh);
+      min-height: 610px;
+      border-radius: 48px;
+      padding: 14px;
+      background: linear-gradient(155deg, #272b3d, #0f1320);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 40px 90px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      background: linear-gradient(180deg, #131828 0%, #090c14 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 18px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .island {
+      margin: 0 auto 12px;
+      width: 174px;
+      height: 30px;
+      border-radius: 999px;
+      background: #04060b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+
+    .island-wave {
+      display: inline-flex;
+      gap: 2px;
+      align-items: center;
+    }
+
+    .island-wave i {
+      width: 2.5px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--mint);
+      animation: eq 1.1s ease-in-out infinite alternate;
+    }
+
+    .island-wave i:nth-child(2) { animation-delay: 0.2s; height: 14px; }
+    .island-wave i:nth-child(3) { animation-delay: 0.4s; height: 8px; }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .app-title {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .balance {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-wrap span {
+      position: absolute;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Interactive 3-Card Spatial Stack */
+    .card-stack {
+      position: relative;
+      height: 178px;
+      margin: 4px 0 36px;
+      cursor: pointer;
+    }
+
+    .vault-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.3s ease;
+      user-select: none;
+    }
+
+    .vault-card[data-pos="0"] {
+      transform: translate3d(0, 0, 0) scale(1);
+      z-index: 3;
+      opacity: 1;
+    }
+
+    .vault-card[data-pos="1"] {
+      transform: translate3d(0, 14px, -20px) scale(0.93);
+      z-index: 2;
+      opacity: 0.78;
+    }
+
+    .vault-card[data-pos="2"] {
+      transform: translate3d(0, 26px, -40px) scale(0.86);
+      z-index: 1;
+      opacity: 0.52;
+    }
+
+    .card-solar {
+      background: linear-gradient(135deg, #fb923c 0%, #f43f5e 52%, #7c3aed 100%);
+    }
+
+    .card-obsidian {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 60%, #312e81 100%);
+    }
+
+    .card-aurora {
+      background: linear-gradient(135deg, #0ea5e9 0%, #10b981 55%, #047857 100%);
+    }
+
+    .vault-card.frozen {
+      filter: saturate(0.25) brightness(0.82);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .chip {
+      width: 30px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .card-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      opacity: 0.92;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 12px;
+    }
+
+    /* Quick Actions */
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .act-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+    }
+
+    .act-btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.1); }
+    .act-btn:active { transform: scale(0.95); }
+    .act-btn.toggled { background: rgba(251, 146, 60, 0.2); border-color: rgba(251, 146, 60, 0.55); color: #fed7aa; }
+
+    /* Activity Rows */
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tx {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+    }
+
+    .tx-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .tx-amt {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .home-bar {
+      width: 116px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 10px auto 0;
+    }
+
+    @keyframes eq {
+      from { transform: scaleY(0.45); }
+      to { transform: scaleY(1); }
+    }
+
+    @media (max-width: 880px) {
+      .stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 32px;
+      }
+      .lead, .specs { margin-inline: auto; }
+      .deck-controls { justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <main class="stage">
+    <section>
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Spatial Mobile OS · v4.2
+      </div>
+      <h1>Money that moves <span>with momentum</span></h1>
+      <p class="lead">
+        A tactile multi-currency mobile wallet with depth-layered card physics, live Dynamic Island FX telemetry, and instant biometric vault controls.
+      </p>
+
+      <div class="controls-label">Select Active Vault Card</div>
+      <div class="deck-controls">
+        <button class="pill-btn active" data-card="0" type="button">Solar Metal</button>
+        <button class="pill-btn" data-card="1" type="button">Obsidian Pro</button>
+        <button class="pill-btn" data-card="2" type="button">Aurora Yield</button>
+      </div>
+
+      <div class="specs">
+        <div class="spec-box">
+          <strong>0.4s FX</strong>
+          <span>Zero-spread interbank settlement</span>
+        </div>
+        <div class="spec-box">
+          <strong>4.85% APY</strong>
+          <span>Auto-compounding Euro Vault</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="phone-stage" aria-label="Interactive mobile app preview">
+      <div class="phone" id="phoneFrame">
+        <div class="screen">
+          <div>
+            <div class="island">
+              <span id="islandLabel">EUR → USD · 1.09</span>
+              <span class="island-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+
+            <div class="app-header">
+              <div>
+                <div class="app-title" id="vaultLabel">Pulse Solar Balance</div>
+                <div class="balance" id="balanceText">€18,420.50</div>
+              </div>
+              <div class="ring-wrap" aria-label="Monthly budget progress">
+                <svg width="54" height="54" viewBox="0 0 54 54">
+                  <circle cx="27" cy="27" r="22" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="5" />
+                  <circle id="ringArc" cx="27" cy="27" r="22" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="36" transform="rotate(-90 27 27)" />
+                </svg>
+                <span id="ringPct">74%</span>
+              </div>
+            </div>
+
+            <div class="card-stack" id="cardStack" title="Tap to cycle cards">
+              <div class="vault-card card-solar" data-index="0" data-pos="0">
+                <div class="card-top"><span>Pulse Solar</span><span class="chip"></span></div>
+                <div class="card-num">••••  ••••  ••••  8842</div>
+                <div class="card-foot"><span>MULTI-FX</span><strong>€18,420</strong></div>
+              </div>
+              <div class="vault-card card-obsidian" data-index="1" data-pos="1">
+                <div class="card-top"><span>Obsidian Pro</span><span class="chip"></span></div>
+                <div class="card-num">••••  ••••  ••••  3019</div>
+                <div class="card-foot"><span>CORPORATE</span><strong>€42,910</strong></div>
+              </div>
+              <div class="vault-card card-aurora" data-index="2" data-pos="2">
+                <div class="card-top"><span>Aurora Yield</span><span class="chip"></span></div>
+                <div class="card-num">••••  ••••  ••••  5510</div>
+                <div class="card-foot"><span>4.85% APY</span><strong>€9,640</strong></div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="act-btn" id="sendBtn" type="button">↑<span>Send</span></button>
+              <button class="act-btn" id="cycleBtn" type="button">↻<span>Cycle</span></button>
+              <button class="act-btn" id="splitBtn" type="button">÷<span>Split</span></button>
+              <button class="act-btn" id="freezeBtn" type="button">❄<span>Freeze</span></button>
+            </div>
+          </div>
+
+          <div>
+            <div class="tx-list" id="txList">
+              <div class="tx">
+                <div>
+                  <strong>Linear Cloud</strong>
+                  <div class="tx-sub">Instant FX · 2m ago</div>
+                </div>
+                <span class="tx-amt">-€28.00</span>
+              </div>
+              <div class="tx">
+                <div>
+                  <strong>Yield Payout</strong>
+                  <div class="tx-sub">Daily Vault Interest</div>
+                </div>
+                <span class="tx-amt" style="color: #34d399;">+€14.20</span>
+              </div>
+            </div>
+            <div class="home-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const cardData = [
+      { label: 'Pulse Solar Balance', balance: '€18,420.50', pct: '74%', dash: 36, color: '#fb923c', island: 'EUR → USD · 1.09' },
+      { label: 'Obsidian Pro Vault', balance: '€42,910.00', pct: '88%', dash: 17, color: '#818cf8', island: 'TREASURY · LIVE' },
+      { label: 'Aurora Yield Reserve', balance: '€9,640.80', pct: '62%', dash: 52, color: '#34d399', island: '+4.85% APY ACTIVE' }
+    ];
+
+    let active = 0;
+    let frozen = false;
+    const cards = [...document.querySelectorAll('.vault-card')];
+    const pills = [...document.querySelectorAll('.pill-btn')];
+
+    function renderStack(idx) {
+      active = ((idx % 3) + 3) % 3;
+      cards.forEach((c, i) => {
+        const pos = (i - active + 3) % 3;
+        c.setAttribute('data-pos', String(pos));
+        c.classList.toggle('frozen', frozen && pos === 0);
+      });
+      pills.forEach((p, i) => p.classList.toggle('active', i === active));
+      const d = cardData[active];
+      document.getElementById('vaultLabel').textContent = frozen ? 'Card Temporarily Frozen' : d.label;
+      document.getElementById('balanceText').textContent = d.balance;
+      document.getElementById('ringPct').textContent = d.pct;
+      const arc = document.getElementById('ringArc');
+      arc.setAttribute('stroke-dashoffset', String(d.dash));
+      arc.setAttribute('stroke', d.color);
+      document.getElementById('islandLabel').textContent = d.island;
+    }
+
+    document.getElementById('cardStack').addEventListener('click', () => renderStack(active + 1));
+    document.getElementById('cycleBtn').addEventListener('click', () => renderStack(active + 1));
+    pills.forEach((btn) => btn.addEventListener('click', () => renderStack(Number(btn.dataset.card))));
+
+    const freezeBtn = document.getElementById('freezeBtn');
+    freezeBtn.addEventListener('click', () => {
+      frozen = !frozen;
+      freezeBtn.classList.toggle('toggled', frozen);
+      renderStack(active);
+    });
+
+    document.getElementById('sendBtn').addEventListener('click', () => {
+      const txList = document.getElementById('txList');
+      const item = document.createElement('div');
+      item.className = 'tx';
+      item.innerHTML = '<div><strong>Instant Transfer</strong><div class="tx-sub">Settled · Just now</div></div><span class="tx-amt">-€120.00</span>';
+      txList.prepend(item);
+      if (txList.children.length > 2) txList.lastElementChild.remove();
+    });
+
+    document.getElementById('splitBtn').addEventListener('click', () => {
+      document.getElementById('islandLabel').textContent = 'SPLIT 3-WAY · SENT';
+    });
+
+    const root = document.documentElement;
+    window.addEventListener('pointermove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 14;
+      const ny = (e.clientY / window.innerHeight - 0.5) * -10;
+      root.style.setProperty('--ry', nx.toFixed(2) + 'deg');
+      root.style.setProperty('--rx', ny.toFixed(2) + 'deg');
+    }, { passive: true });
+  </script>
+</body>
+</html>

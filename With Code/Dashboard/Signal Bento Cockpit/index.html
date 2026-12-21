@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Bento Cockpit — AI Telemetry Dashboard</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --panel: rgba(255, 255, 255, 0.036);
+      --panel-strong: rgba(255, 255, 255, 0.058);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hi: rgba(125, 211, 252, 0.36);
+      --ink: #f4f7fb;
+      --muted: #8f9bb0;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --mint: #34d399;
+      --amber: #fbbf24;
+      --px: 50%;
+      --py: 35%;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(620px circle at var(--px) var(--py), rgba(56, 189, 248, 0.12), transparent 62%),
+        radial-gradient(560px circle at 84% 18%, rgba(129, 140, 248, 0.14), transparent 64%),
+        radial-gradient(520px circle at 16% 84%, rgba(52, 211, 153, 0.09), transparent 66%);
+      transition: background 0.2s ease-out;
+    }
+
+    .dot-matrix {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse at 50% 45%, #000 28%, transparent 82%);
+    }
+
+    .shell {
+      max-width: 1240px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 22px clamp(16px, 3vw, 32px) 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Command Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #a7f3d0;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mode-btn:hover { color: var(--ink); }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.25));
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .deploy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--ink);
+      color: #07090e;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    }
+
+    .deploy-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.28);
+    }
+
+    /* Bento Grid */
+    .bento {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: minmax(148px, auto);
+      gap: 14px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: 22px;
+      padding: 20px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 18px 40px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(320px circle at var(--lx, 50%) var(--ly, 20%), rgba(125, 211, 252, 0.11), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 211, 252, 0.28);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .row-2 { grid-row: span 2; }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .metric-big {
+      margin-top: 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .metric-big strong {
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(52, 211, 153, 0.14);
+      color: #6ee7b7;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 210px;
+      margin-top: 6px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 12px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .chart-line {
+      fill: none;
+      stroke: url(#lineGrad);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 900;
+      stroke-dashoffset: 0;
+      transition: d 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chart-area {
+      fill: url(#areaGrad);
+      transition: d 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .chart-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right Top KPI Stack */
+    .kpi-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      height: 100%;
+    }
+
+    .mini-stat {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .mini-stat strong {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Allocation Bar */
+    .alloc-bars {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px;
+      gap: 3px;
+      margin: 14px 0 12px;
+    }
+
+    .alloc-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .alloc-legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+    }
+
+    /* Pipeline Nodes */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .node-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .node-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .node-btn.active {
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.12));
+      border-color: rgba(125, 211, 252, 0.52);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.14);
+    }
+
+    .node-step {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .node-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 4px 0 2px;
+    }
+
+    .node-ms {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .node-detail {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Trace Feed */
+    .traces {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .trace-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .trace-row:hover {
+      transform: translateX(3px);
+      background: rgba(255, 255, 255, 0.055);
+    }
+
+    .trace-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    .trace-route {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trace-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(129, 140, 248, 0.16);
+      color: #c7d2fe;
+    }
+
+    .trace-lat {
+      font-variant-numeric: tabular-nums;
+      color: var(--mint);
+      font-weight: 700;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    @media (max-width: 960px) {
+      .span-7, .span-5, .span-6 { grid-column: span 12; }
+      .row-2 { grid-row: span 1; }
+    }
+
+    @media (max-width: 600px) {
+      .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-pair { grid-template-columns: 1fr; }
+      .status-pill { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="dot-matrix" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Helios // OS</div>
+          <div class="brand-sub">Agent Inference Cockpit</div>
+        </div>
+      </div>
+
+      <div class="status-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        EU-WEST-2 · 99.98% SLA
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Telemetry view">
+        <button class="mode-btn active" data-mode="throughput" role="tab" aria-selected="true">Throughput</button>
+        <button class="mode-btn" data-mode="latency" role="tab" aria-selected="false">Latency</button>
+        <button class="mode-btn" data-mode="tokens" role="tab" aria-selected="false">Token Burn</button>
+      </div>
+
+      <button class="deploy-btn" id="burstBtn" type="button">Simulate Burst ↗</button>
+    </header>
+
+    <section class="bento" aria-label="Telemetry Bento Grid">
+      <!-- Primary Chart Bento -->
+      <article class="card span-7 row-2">
+        <div class="card-head">
+          <div>
+            <div class="kicker" id="chartKicker">Live Token Throughput</div>
+            <div class="metric-big">
+              <strong id="heroMetric">148,920</strong>
+              <span class="delta" id="heroDelta">+18.4% vs 1h</span>
+            </div>
+          </div>
+          <span class="kicker" id="chartUnit">tok / sec</span>
+        </div>
+
+        <div class="chart-wrap">
+          <svg class="chart-svg" viewBox="0 0 600 180" preserveAspectRatio="none" aria-label="Telemetry curve">
+            <defs>
+              <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="55%" stop-color="#818cf8" />
+                <stop offset="100%" stop-color="#34d399" />
+              </linearGradient>
+              <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="rgba(56, 189, 248, 0.34)" />
+                <stop offset="100%" stop-color="rgba(56, 189, 248, 0)" />
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+              <line x1="0" y1="45" x2="600" y2="45" />
+              <line x1="0" y1="90" x2="600" y2="90" />
+              <line x1="0" y1="135" x2="600" y2="135" />
+            </g>
+            <path id="areaPath" class="chart-area" d="M0,140 C60,132 95,88 150,94 C210,100 245,42 310,54 C370,66 410,24 475,36 C530,46 565,18 600,26 L600,180 L0,180 Z" />
+            <path id="linePath" class="chart-line" d="M0,140 C60,132 95,88 150,94 C210,100 245,42 310,54 C370,66 410,24 475,36 C530,46 565,18 600,26" />
+            <circle id="liveDot" cx="600" cy="26" r="5" fill="#34d399" />
+            <circle id="liveHalo" cx="600" cy="26" r="11" fill="rgba(52, 211, 153, 0.28)" />
+          </svg>
+        </div>
+
+        <div class="chart-footer">
+          <span>-60m</span>
+          <span>-45m</span>
+          <span>-30m</span>
+          <span>-15m</span>
+          <span>NOW · STREAMING</span>
+        </div>
+      </article>
+
+      <!-- Top Right KPI Pair -->
+      <article class="card span-5">
+        <div class="kpi-pair">
+          <div class="mini-stat">
+            <span class="kicker">P99 Edge Latency</span>
+            <div>
+              <strong id="p99Val">38 ms</strong>
+              <div class="mini-sub">Zero cold starts · 14 POPs</div>
+            </div>
+          </div>
+          <div class="mini-stat">
+            <span class="kicker">Active Agent Workers</span>
+            <div>
+              <strong id="workersVal">1,284</strong>
+              <div class="mini-sub">94.2% cache hit ratio</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Middle Right Compute Allocation -->
+      <article class="card span-5">
+        <div class="card-head" style="margin-bottom: 4px;">
+          <span class="kicker">Compute Allocation</span>
+          <span class="kicker" style="color: #7dd3fc;">Adaptive</span>
+        </div>
+        <div class="alloc-bars">
+          <div class="alloc-seg" id="segA" style="width: 44%; background: linear-gradient(90deg, #38bdf8, #60a5fa);"></div>
+          <div class="alloc-seg" id="segB" style="width: 32%; background: linear-gradient(90deg, #818cf8, #a78bfa);"></div>
+          <div class="alloc-seg" id="segC" style="width: 24%; background: linear-gradient(90deg, #34d399, #10b981);"></div>
+        </div>
+        <div class="alloc-legend">
+          <span class="legend-item"><i class="swatch" style="background:#38bdf8"></i>Planner <b id="pctA">44%</b></span>
+          <span class="legend-item"><i class="swatch" style="background:#818cf8"></i>Retriever <b id="pctB">32%</b></span>
+          <span class="legend-item"><i class="swatch" style="background:#34d399"></i>Verifier <b id="pctC">24%</b></span>
+        </div>
+      </article>
+
+      <!-- Bottom Left Agent Execution Pipeline -->
+      <article class="card span-6">
+        <div class="card-head" style="margin-bottom: 8px;">
+          <span class="kicker">Execution Span Graph</span>
+          <span class="kicker">Click stage to inspect</span>
+        </div>
+        <div class="pipeline" role="group" aria-label="Pipeline stages">
+          <button class="node-btn active" data-stage="0" type="button">
+            <div class="node-step">01 · Edge</div>
+            <div class="node-title">Ingest</div>
+            <div class="node-ms">4.2 ms</div>
+          </button>
+          <button class="node-btn" data-stage="1" type="button">
+            <div class="node-step">02 · Index</div>
+            <div class="node-title">Vector RAG</div>
+            <div class="node-ms">11.8 ms</div>
+          </button>
+          <button class="node-btn" data-stage="2" type="button">
+            <div class="node-step">03 · Sandbox</div>
+            <div class="node-title">Tool Call</div>
+            <div class="node-ms">16.4 ms</div>
+          </button>
+          <button class="node-btn" data-stage="3" type="button">
+            <div class="node-step">04 · Stream</div>
+            <div class="node-title">Synthesize</div>
+            <div class="node-ms">5.6 ms</div>
+          </button>
+        </div>
+        <div class="node-detail" id="stageDetail">
+          <span><strong>Span:</strong> edge.gateway.normalize</span>
+          <span><strong>Schema Validated:</strong> 100% · 0 retries</span>
+        </div>
+      </article>
+
+      <!-- Bottom Right Live Trace Feed -->
+      <article class="card span-6">
+        <div class="card-head" style="margin-bottom: 8px;">
+          <span class="kicker">Live Trace Stream</span>
+          <span class="kicker" style="color: #6ee7b7;">Verified</span>
+        </div>
+        <div class="traces" id="traceFeed">
+          <div class="trace-row">
+            <span class="trace-id">tr_89f2a</span>
+            <span class="trace-route">planner.route → mcp.search</span>
+            <span class="trace-badge">gemini-2.5</span>
+            <span class="trace-lat">34ms</span>
+          </div>
+          <div class="trace-row">
+            <span class="trace-id">tr_89f2b</span>
+            <span class="trace-route">rag.hybrid → rerank.v3</span>
+            <span class="trace-badge">fast-embed</span>
+            <span class="trace-lat">19ms</span>
+          </div>
+          <div class="trace-row">
+            <span class="trace-id">tr_89f2c</span>
+            <span class="trace-route">verifier.guard → stream.sse</span>
+            <span class="trace-badge">policy-ok</span>
+            <span class="trace-lat">11ms</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const modes = {
+      throughput: {
+        kicker: 'Live Token Throughput',
+        value: '148,920',
+        delta: '+18.4% vs 1h',
+        unit: 'tok / sec',
+        p99: '38 ms',
+        workers: '1,284',
+        alloc: [44, 32, 24],
+        line: 'M0,140 C60,132 95,88 150,94 C210,100 245,42 310,54 C370,66 410,24 475,36 C530,46 565,18 600,26',
+        dotY: 26
+      },
+      latency: {
+        kicker: 'Median Edge Response',
+        value: '21.4 ms',
+        delta: '-12.1% faster',
+        unit: 'p50 / global',
+        p99: '31 ms',
+        workers: '1,410',
+        alloc: [28, 49, 23],
+        line: 'M0,48 C65,58 110,96 170,84 C230,72 275,112 335,98 C395,84 445,128 505,118 C550,112 575,134 600,126',
+        dotY: 126
+      },
+      tokens: {
+        kicker: 'Hourly Context Budget',
+        value: '4.82 M',
+        delta: '94% cached',
+        unit: 'tokens / hr',
+        p99: '42 ms',
+        workers: '986',
+        alloc: [52, 26, 22],
+        line: 'M0,152 C70,140 120,118 175,104 C240,86 290,74 350,68 C415,62 465,44 525,38 C565,34 585,22 600,20',
+        dotY: 20
+      }
+    };
+
+    const stages = [
+      { span: 'edge.gateway.normalize', meta: 'Schema Validated: 100% · 0 retries' },
+      { span: 'vector.qdrant.hybrid', meta: 'Top-8 Chunks · Cosine 0.91 avg' },
+      { span: 'sandbox.mcp.execute', meta: 'Isolated MicroVM · 2 tool calls' },
+      { span: 'stream.sse.synthesize', meta: 'First token 18ms · UTF-8 clean' }
+    ];
+
+    const root = document.documentElement;
+    window.addEventListener('pointermove', (e) => {
+      root.style.setProperty('--px', Math.round((e.clientX / window.innerWidth) * 100) + '%');
+      root.style.setProperty('--py', Math.round((e.clientY / window.innerHeight) * 100) + '%');
+    }, { passive: true });
+
+    document.querySelectorAll('.card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--lx', Math.round(((e.clientX - rect.left) / rect.width) * 100) + '%');
+        card.style.setProperty('--ly', Math.round(((e.clientY - rect.top) / rect.height) * 100) + '%');
+      }, { passive: true });
+    });
+
+    function setMode(key) {
+      const m = modes[key];
+      if (!m) return;
+      document.getElementById('chartKicker').textContent = m.kicker;
+      document.getElementById('heroMetric').textContent = m.value;
+      document.getElementById('heroDelta').textContent = m.delta;
+      document.getElementById('chartUnit').textContent = m.unit;
+      document.getElementById('p99Val').textContent = m.p99;
+      document.getElementById('workersVal').textContent = m.workers;
+      document.getElementById('linePath').setAttribute('d', m.line);
+      document.getElementById('areaPath').setAttribute('d', m.line + ' L600,180 L0,180 Z');
+      document.getElementById('liveDot').setAttribute('cy', m.dotY);
+      document.getElementById('liveHalo').setAttribute('cy', m.dotY);
+      document.getElementById('segA').style.width = m.alloc[0] + '%';
+      document.getElementById('segB').style.width = m.alloc[1] + '%';
+      document.getElementById('segC').style.width = m.alloc[2] + '%';
+      document.getElementById('pctA').textContent = m.alloc[0] + '%';
+      document.getElementById('pctB').textContent = m.alloc[1] + '%';
+      document.getElementById('pctC').textContent = m.alloc[2] + '%';
+    }
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        setMode(btn.dataset.mode);
+      });
+    });
+
+    document.querySelectorAll('.node-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.node-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const s = stages[Number(btn.dataset.stage)] || stages[0];
+        document.getElementById('stageDetail').innerHTML =
+          `<span><strong>Span:</strong> ${s.span}</span><span>${s.meta}</span>`;
+      });
+    });
+
+    let burstCount = 0;
+    document.getElementById('burstBtn').addEventListener('click', () => {
+      burstCount++;
+      const hero = document.getElementById('heroMetric');
+      const id = 'tr_' + (90 + burstCount).toString(16) + 'f4';
+      const lat = (14 + (burstCount * 7) % 19) + 'ms';
+      hero.textContent = (152400 + burstCount * 1840).toLocaleString();
+      const feed = document.getElementById('traceFeed');
+      const row = document.createElement('div');
+      row.className = 'trace-row';
+      row.innerHTML = `<span class="trace-id">${id}</span><span class="trace-route">burst.dispatch → edge.stream</span><span class="trace-badge">live-ok</span><span class="trace-lat">${lat}</span>`;
+      feed.prepend(row);
+      if (feed.children.length > 3) feed.lastElementChild.remove();
+    });
+  </script>
+</body>
+</html>

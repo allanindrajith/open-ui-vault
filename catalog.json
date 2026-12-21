@@ -1,8 +1,8 @@
 {
-  "crawled_at": "2026-12-18T19:30:35.646Z",
+  "crawled_at": "2026-12-21T12:08:45.922Z",
   "source": "https://motionsites.ai/",
-  "total_free_items": 375,
-  "succeeded": 375,
+  "total_free_items": 378,
+  "succeeded": 378,
   "failed": 0,
   "items": [
     {
@@ -10103,6 +10103,87 @@
       "has_prompt": true,
       "source_url": "https://itsallan.me/work/?tab=gallery&design=hero%2Fkinetic-aura-hero",
       "main_category": "Hero",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "signal-bento-cockpit",
+      "title": "Signal Bento Cockpit",
+      "category": "Dashboard",
+      "normalized_category": "Dashboard",
+      "folder": "With Code/Dashboard/Signal Bento Cockpit",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-21T12:08:45.922Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/dashboard--signal-bento-cockpit.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=dashboard%2Fsignal-bento-cockpit",
+      "main_category": "Dashboard",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "pulse-spatial-wallet",
+      "title": "Pulse Spatial Wallet",
+      "category": "Mobile Apps",
+      "normalized_category": "Mobile Apps",
+      "folder": "With Code/Mobile Apps/Pulse Spatial Wallet",
+      "type": "mobile",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-21T12:08:45.922Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/mobile-apps--pulse-spatial-wallet.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=mobile-apps%2Fpulse-spatial-wallet",
+      "main_category": "Mobile Apps",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "kinetic-variable-foundry",
+      "title": "Kinetic Variable Foundry",
+      "category": "Interactive",
+      "normalized_category": "Interactive",
+      "folder": "With Code/Interactive/Kinetic Variable Foundry",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-21T12:08:45.922Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/interactive--kinetic-variable-foundry.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=interactive%2Fkinetic-variable-foundry",
+      "main_category": "Interactive",
       "content_bucket": "With Code"
     }
   ],

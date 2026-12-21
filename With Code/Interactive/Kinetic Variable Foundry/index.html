@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetic Variable Foundry — Interactive Type Specimen</title>
+  <style>
+    :root {
+      --paper: #f3f0e8;
+      --ink: #111216;
+      --muted: #646873;
+      --grid: rgba(17, 18, 22, 0.08);
+      --cobalt: #2563eb;
+      --vermilion: #ff4d2e;
+      --lime: #a3e635;
+      --card: rgba(255, 255, 255, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .drafting-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    .studio {
+      max-width: 1240px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 22px clamp(16px, 3.5vw, 40px) 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Top Studio Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(17, 18, 22, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lime-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .coords {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reset-btn {
+      border: 1px solid rgba(17, 18, 22, 0.22);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Kinetic Specimen Display */
+    .specimen-stage {
+      position: relative;
+      padding: clamp(20px, 3vw, 36px) 0;
+      text-align: center;
+    }
+
+    .crosshair {
+      position: absolute;
+      font-family: ui-monospace, monospace;
+      font-size: 14px;
+      color: rgba(17, 18, 22, 0.35);
+      user-select: none;
+    }
+
+    .ch-tl { top: 0; left: 0; }
+    .ch-tr { top: 0; right: 0; }
+    .ch-bl { bottom: 0; left: 0; }
+    .ch-br { bottom: 0; right: 0; }
+
+    .kinetic-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .k-row {
+      display: inline-flex;
+      justify-content: center;
+      flex-wrap: nowrap;
+      font-size: clamp(48px, 9.2vw, 120px);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+    }
+
+    .k-row.serif-accent {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: -0.02em;
+      color: var(--cobalt);
+    }
+
+    .glyph {
+      display: inline-block;
+      will-change: transform, color;
+      transition: color 0.16s ease;
+    }
+
+    .sub-caption {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-inline: auto;
+      line-height: 1.5;
+    }
+
+    /* Interactive Axis Dock + 3 Specimen Cards */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.85fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .dock {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid rgba(17, 18, 22, 0.12);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dock-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      border: 1px solid rgba(17, 18, 22, 0.16);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 40px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .slider-row input[type="range"] {
+      accent-color: var(--cobalt);
+      cursor: pointer;
+    }
+
+    .slider-val {
+      font-family: ui-monospace, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .spec-card {
+      position: relative;
+      padding: 16px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid rgba(17, 18, 22, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+    }
+
+    .spec-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cobalt);
+    }
+
+    .spec-num {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .spec-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .spec-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 28px;
+    }
+
+    .mini-bars span {
+      flex: 1;
+      border-radius: 4px;
+      background: var(--ink);
+      animation: bounceBar 1.4s ease-in-out infinite alternate;
+    }
+
+    .mini-bars span:nth-child(2) { background: var(--cobalt); animation-delay: 0.15s; }
+    .mini-bars span:nth-child(3) { background: var(--vermilion); animation-delay: 0.3s; }
+    .mini-bars span:nth-child(4) { background: var(--lime); animation-delay: 0.45s; }
+
+    @keyframes bounceBar {
+      from { height: 28%; }
+      to { height: 96%; }
+    }
+
+    @media (max-width: 920px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .cards { grid-template-columns: 1fr; }
+      .coords { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="drafting-grid" aria-hidden="true"></div>
+
+  <main class="studio">
+    <header class="topbar">
+      <div class="badge-id">
+        <span>KINETIX TYPE LAB</span>
+        <span class="lime-chip">SPECIMEN 026</span>
+      </div>
+      <div class="coords" id="coords">X: 0640 · Y: 0400 · WAVE LIVE</div>
+      <button class="reset-btn" id="resetBtn" type="button">Reset Physics</button>
+    </header>
+
+    <section class="specimen-stage" aria-label="Interactive kinetic typography canvas">
+      <span class="crosshair ch-tl" aria-hidden="true">+</span>
+      <span class="crosshair ch-tr" aria-hidden="true">+</span>
+      <span class="crosshair ch-bl" aria-hidden="true">+</span>
+      <span class="crosshair ch-br" aria-hidden="true">+</span>
+
+      <div class="kinetic-block" id="kineticBlock">
+        <div class="k-row" data-text="MOTION"></div>
+        <div class="k-row serif-accent" data-text="shapes"></div>
+        <div class="k-row" data-text="MEANING"></div>
+      </div>
+
+      <p class="sub-caption">
+        Move your cursor across the specimen or tune the kinetic axis controls below to deform glyph elevation, shear, and optical rhythm at 60 FPS.
+      </p>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="dock">
+        <div class="dock-head">
+          <span>Kinetic Axis Controls</span>
+          <span style="color: var(--cobalt);">60 FPS RAF</span>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Motion presets">
+          <button class="preset-btn active" data-preset="wave" type="button">Magnetic Wave</button>
+          <button class="preset-btn" data-preset="shear" type="button">Italic Shear</button>
+          <button class="preset-btn" data-preset="breathe" type="button">Auto Breathe</button>
+        </div>
+
+        <div class="slider-row">
+          <label for="ampRange">Amplitude</label>
+          <input id="ampRange" type="range" min="4" max="38" value="22" />
+          <span class="slider-val" id="ampVal">22px</span>
+        </div>
+        <div class="slider-row">
+          <label for="skewRange">Shear</label>
+          <input id="skewRange" type="range" min="0" max="24" value="12" />
+          <span class="slider-val" id="skewVal">12°</span>
+        </div>
+      </div>
+
+      <div class="cards">
+        <article class="spec-card">
+          <div class="spec-num">01 / PROXIMITY</div>
+          <div>
+            <div class="spec-title">Elastic Proximity</div>
+            <p class="spec-desc">Radial distance field smoothly scales and lifts nearby glyphs.</p>
+          </div>
+          <div class="mini-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </article>
+
+        <article class="spec-card">
+          <div class="spec-num">02 / CONTRAST</div>
+          <div>
+            <div class="spec-title">Swiss Alabaster</div>
+            <p class="spec-desc">Warm paper ground paired with cobalt and vermilion accents.</p>
+          </div>
+          <svg width="100%" height="26" viewBox="0 0 120 26" aria-hidden="true">
+            <path d="M2,20 Q30,4 60,14 T118,8" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" />
+            <circle cx="118" cy="8" r="4" fill="#ff4d2e" />
+          </svg>
+        </article>
+
+        <article class="spec-card">
+          <div class="spec-num">03 / ACCESSIBILITY</div>
+          <div>
+            <div class="spec-title">Zero-Bloat Engine</div>
+            <p class="spec-desc">Pure GPU transforms with native reduced-motion fallbacks.</p>
+          </div>
+          <div style="font-family: ui-monospace, monospace; font-size: 12px; font-weight: 800; color: var(--cobalt);">
+            translate3d() · skewX()
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const rows = document.querySelectorAll('.k-row');
+    const glyphs = [];
+    rows.forEach((row) => {
+      const text = row.dataset.text || '';
+      row.innerHTML = '';
+      for (const ch of text) {
+        const span = document.createElement('span');
+        span.className = 'glyph';
+        span.textContent = ch;
+        row.appendChild(span);
+        glyphs.push({ el: span, y: 0, s: 1, sk: 0 });
+      }
+    });
+
+    let pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.42, active: false };
+    let mode = 'wave';
+    let amp = 22;
+    let maxSkew = 12;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+      document.getElementById('coords').textContent =
+        `X: ${String(Math.round(e.clientX)).padStart(4, '0')} · Y: ${String(Math.round(e.clientY)).padStart(4, '0')} · ${mode.toUpperCase()}`;
+    }, { passive: true });
+
+    const ampRange = document.getElementById('ampRange');
+    const skewRange = document.getElementById('skewRange');
+    ampRange.addEventListener('input', (e) => {
+      amp = Number(e.target.value);
+      document.getElementById('ampVal').textContent = amp + 'px';
+    });
+    skewRange.addEventListener('input', (e) => {
+      maxSkew = Number(e.target.value);
+      document.getElementById('skewVal').textContent = maxSkew + '°';
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        mode = btn.dataset.preset;
+      });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      mode = 'wave';
+      amp = 22;
+      maxSkew = 12;
+      ampRange.value = '22';
+      skewRange.value = '12';
+      document.getElementById('ampVal').textContent = '22px';
+      document.getElementById('skewVal').textContent = '12°';
+      document.querySelectorAll('.preset-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+    });
+
+    let t = 0;
+    function tick() {
+      t += 0.045;
+      if (!reduced) {
+        glyphs.forEach((g, idx) => {
+          const rect = g.el.getBoundingClientRect();
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+          const dx = cx - pointer.x;
+          const dy = cy - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          const prox = Math.max(0, 1 - dist / 240);
+
+          let targetY = -prox * amp;
+          let targetScale = 1 + prox * 0.16;
+          let targetSkew = (dx / 240) * -maxSkew * prox;
+
+          if (mode === 'breathe') {
+            const wave = Math.sin(t + idx * 0.45);
+            targetY = wave * (amp * 0.55) - prox * 10;
+            targetScale = 1 + (wave * 0.06) + prox * 0.1;
+            targetSkew = Math.cos(t + idx * 0.45) * (maxSkew * 0.45);
+          } else if (mode === 'shear') {
+            targetSkew = -maxSkew * (0.4 + prox * 0.9);
+            targetY = -prox * (amp * 0.7);
+          } else if (!pointer.active) {
+            targetY = Math.sin(t + idx * 0.4) * 5;
+          }
+
+          g.y += (targetY - g.y) * 0.16;
+          g.s += (targetScale - g.s) * 0.16;
+          g.sk += (targetSkew - g.sk) * 0.16;
+
+          g.el.style.transform = `translate3d(0, ${g.y.toFixed(2)}px, 0) scale(${g.s.toFixed(3)}) skewX(${g.sk.toFixed(2)}deg)`;
+          g.el.style.color = prox > 0.48 ? '#ff4d2e' : '';
+        });
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
