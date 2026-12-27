@@ -3,143 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prism Treasury Command — Institutional Fintech UI</title>
+  <title>Prism Treasury Command — Sculptural 3D Fintech Hero</title>
   <style>
     :root {
-      --bg: #05080f;
-      --surface: rgba(15, 23, 42, 0.62);
-      --surface-hi: rgba(24, 35, 58, 0.78);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-hi: rgba(34, 211, 238, 0.38);
-      --ink: #f8fafc;
-      --muted: #8b9bb4;
-      --emerald: #10b981;
-      --cyan: #22d3ee;
-      --amber: #f59e0b;
-      --px: 62%;
-      --py: 26%;
+      --bg: #0c0806;
+      --ink: #faf4ec;
+      --muted: #b5a392;
+      --gold: #e7be8a;
+      --amber: #c97a3d;
+      --card-a: #2c2016;
+      --card-b: #120d0a;
+      --card-edge: rgba(231, 190, 138, 0.45);
+      --rx: -6deg;
+      --ry: 10deg;
+      --gx: 50%;
+      --gy: 40%;
+    }
+
+    body.finish-obsidian {
+      --gold: #cbd5e1;
+      --amber: #64748b;
+      --card-a: #1e2430;
+      --card-b: #090c12;
+      --card-edge: rgba(203, 213, 225, 0.35);
+    }
+
+    body.finish-glacier {
+      --gold: #99f6e4;
+      --amber: #0ea5e9;
+      --card-a: #122a33;
+      --card-b: #07131a;
+      --card-edge: rgba(153, 246, 228, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      min-height: 100%;
+      height: 100%;
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
-    .ambient {
+    canvas#rings {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .studio-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(640px circle at var(--px) var(--py), rgba(34, 211, 238, 0.12), transparent 62%),
-        radial-gradient(580px circle at 15% 82%, rgba(16, 185, 129, 0.11), transparent 64%),
-        radial-gradient(520px circle at 88% 80%, rgba(245, 158, 11, 0.08), transparent 65%);
-      transition: background 0.25s ease-out;
+        radial-gradient(640px circle at 50% 48%, rgba(201, 122, 61, 0.22), transparent 62%),
+        radial-gradient(900px circle at 50% 50%, transparent 45%, rgba(5, 3, 2, 0.88) 100%);
+      transition: background 0.5s ease;
     }
 
-    .grid-mesh {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at 50% 42%, #000 35%, transparent 86%);
-    }
-
-    .shell {
-      max-width: 1240px;
-      min-height: 100vh;
+    .stage {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 20px clamp(16px, 3vw, 32px) 24px;
+      padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 44px);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
     }
 
-    /* Institutional Header */
-    .topbar {
+    /* Minimal Editorial Nav */
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 11px 16px;
-      border-radius: 16px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
-      border: 1px solid var(--border);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
-    }
-
-    .prism-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(34, 211, 238, 0.22));
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.18);
-    }
-
-    .brand-title {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .fx-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11.5px;
-      font-variant-numeric: tabular-nums;
-      color: #cbd5e1;
-    }
-
-    .fx-item b { color: var(--emerald); font-weight: 700; margin-left: 4px; }
-
-    .controls {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
 
-    .ccy-switch {
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold);
+    }
+
+    .ccy-pills {
       display: inline-flex;
-      padding: 3px;
+      gap: 6px;
+      padding: 4px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      gap: 3px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
     }
 
     .ccy-btn {
@@ -148,693 +122,401 @@
       color: var(--muted);
       font-size: 11.5px;
       font-weight: 700;
-      padding: 6px 12px;
+      letter-spacing: 0.08em;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
     }
 
     .ccy-btn.active {
-      background: rgba(34, 211, 238, 0.16);
-      color: #ecfeff;
-      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.42);
-    }
-
-    .sweep-btn {
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 211, 238, 0.16));
-      color: #ecfdf5;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-
-    .sweep-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.22);
-    }
-
-    /* Main Asymmetric Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 14px;
-      flex: 1;
-    }
-
-    .card {
-      position: relative;
-      border-radius: 20px;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(15, 23, 42, 0.48));
-      border: 1px solid var(--border);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 20px 44px rgba(0, 0, 0, 0.36);
-      padding: 18px 20px;
-      overflow: hidden;
-      transition: border-color 0.25s ease;
-    }
-
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: radial-gradient(360px circle at var(--lx, 50%) var(--ly, 25%), rgba(255, 255, 255, 0.07), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .card:hover { border-color: var(--border-hi); }
-    .card:hover::after { opacity: 1; }
-
-    .label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Liquidity Hero Chart (8 cols) */
-    .hero-panel {
-      grid-column: span 8;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .balance-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .big-balance {
-      font-size: clamp(32px, 4vw, 48px);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sub-delta {
-      margin-top: 6px;
-      font-size: 12.5px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sub-delta strong { color: var(--emerald); }
-
-    .horizon-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 14px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .horizon-ctrl label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .horizon-ctrl input[type="range"] {
-      width: 118px;
-      accent-color: var(--cyan);
-      cursor: pointer;
-    }
-
-    .horizon-val {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--cyan);
-      font-variant-numeric: tabular-nums;
-      min-width: 34px;
-      text-align: right;
-    }
-
-    .chart-box {
-      position: relative;
-      height: 196px;
-      border-radius: 16px;
-      background: rgba(4, 8, 16, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 12px 12px 6px;
-    }
-
-    .chart-box svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
-
-    .chart-line {
-      fill: none;
-      stroke: url(#prismStroke);
-      stroke-width: 3;
-      stroke-linecap: round;
-      transition: d 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .chart-area {
-      fill: url(#prismFill);
-      transition: d 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .month-axis {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 6px 0;
-      font-size: 10.5px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Yield Vaults (4 cols) */
-    .vault-panel {
-      grid-column: span 4;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .vault-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .vault-item {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .vault-item:hover {
-      transform: translateX(3px);
-      border-color: rgba(34, 211, 238, 0.35);
-    }
-
-    .vault-name { font-size: 13px; font-weight: 700; }
-    .vault-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .vault-val { font-size: 14.5px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
-    .vault-apy { font-size: 11px; font-weight: 700; color: var(--emerald); text-align: right; margin-top: 2px; }
-
-    .alloc-bar {
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-      display: flex;
-      gap: 3px;
-      padding: 2px;
-    }
-
-    .seg {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .seg-tbill { background: linear-gradient(90deg, #10b981, #34d399); }
-    .seg-cash { background: linear-gradient(90deg, #0ea5e9, #22d3ee); }
-    .seg-hedge { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-
-    /* Settlement Rails (6 cols) */
-    .rails-panel {
-      grid-column: span 6;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .rail-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .rail-btn {
-      text-align: left;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(231, 190, 138, 0.18);
       color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--card-edge);
+    }
+
+    .pulse-cta {
+      border: 1px solid var(--card-edge);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      border-radius: 999px;
       cursor: pointer;
+      backdrop-filter: blur(12px);
       transition: all 0.2s ease;
     }
 
-    .rail-btn:hover { border-color: rgba(34, 211, 238, 0.35); }
-
-    .rail-btn.active {
-      background: linear-gradient(155deg, rgba(34, 211, 238, 0.16), rgba(16, 185, 129, 0.12));
-      border-color: rgba(34, 211, 238, 0.5);
+    .pulse-cta:hover {
+      background: var(--gold);
+      color: #0c0806;
     }
 
-    .rail-name { font-size: 12px; font-weight: 700; }
-    .rail-sla { font-size: 11px; color: var(--cyan); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    /* Sculptural 3D Centerpiece */
+    .centerpiece {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      perspective: 1400px;
+      position: relative;
+    }
 
-    .route-bar {
+    .monolith-wrap {
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+    }
+
+    .monolith-card {
+      position: relative;
+      width: min(460px, 84vw);
+      aspect-ratio: 1.586 / 1;
+      border-radius: 26px;
+      padding: 28px 30px;
+      background:
+        radial-gradient(360px circle at var(--gx) var(--gy), rgba(255, 240, 220, 0.2), transparent 58%),
+        linear-gradient(135deg, var(--card-a) 0%, var(--card-b) 62%, #070504 100%);
+      border: 1px solid var(--card-edge);
+      box-shadow:
+        0 40px 90px rgba(0, 0, 0, 0.72),
+        0 0 60px rgba(201, 122, 61, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: background 0.45s ease, border-color 0.45s ease;
+    }
+
+    .monolith-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      pointer-events: none;
+    }
+
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      position: relative;
+      z-index: 2;
+    }
+
+    .emv-chip {
+      width: 44px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f3d5a5, #a97843 52%, #f7e4c1);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-tier {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .card-mid {
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-label {
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-balance {
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+      background: linear-gradient(110deg, #fff 20%, var(--gold) 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-num {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: rgba(250, 244, 236, 0.8);
+    }
+
+    .card-apy {
       font-size: 12px;
-      color: #cbd5e1;
+      font-weight: 700;
+      color: var(--gold);
       font-variant-numeric: tabular-nums;
     }
 
-    .route-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-      margin-right: 7px;
-      animation: pulse 1.8s infinite;
-    }
-
-    /* Live Settlement Ledger (6 cols) */
-    .ledger-panel {
-      grid-column: span 6;
+    /* Editorial Bottom Bar */
+    .bottom-bar {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
-    .ledger-list {
+    .hero-copy h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(34px, 4.4vw, 56px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-copy h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-copy p {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+
+    .finish-dock {
       display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .ledger-row {
-      display: grid;
-      grid-template-columns: 92px 1fr auto auto;
       align-items: center;
       gap: 10px;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 12px;
-      font-variant-numeric: tabular-nums;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .tx-id { color: var(--cyan); font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; }
-    .tx-desc { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tx-amt { font-weight: 800; }
-    .tx-amt.in { color: var(--emerald); }
-    .tx-amt.out { color: #e2e8f0; }
-
-    .tx-badge {
-      padding: 3px 8px;
+      padding: 8px 10px;
       border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
+    .finish-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-5px); }
-      to { opacity: 1; transform: translateY(0); }
+    .finish-btn.active {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--ink);
     }
 
-    @media (max-width: 960px) {
-      .hero-panel, .vault-panel, .rails-panel, .ledger-panel { grid-column: span 12; }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
     }
 
-    @media (max-width: 600px) {
-      .rail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .fx-strip { display: none; }
-      .ledger-row { grid-template-columns: 1fr auto; }
-      .tx-id, .tx-badge { display: none; }
+    @media (max-width: 720px) {
+      html, body { overflow-y: auto; }
+      .stage { min-height: 100vh; height: auto; gap: 28px; }
+      .pulse-cta { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient"></div>
-  <div class="grid-mesh"></div>
+  <canvas id="rings"></canvas>
+  <div class="studio-glow"></div>
 
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="prism-badge" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L21 19H3L12 2Z" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M12 2L16.5 19H7.5L12 2Z" fill="rgba(16,185,129,0.35)"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title">PRISM // TREASURY</div>
-          <div class="brand-sub">Multi-Entity Liquidity OS · ISO 20022</div>
-        </div>
+  <main class="stage">
+    <header class="nav">
+      <div class="brand"><span class="brand-dot"></span>PRISM // TREASURY</div>
+
+      <div class="ccy-pills" role="tablist" aria-label="Currency">
+        <button class="ccy-btn active" data-ccy="EUR">EUR</button>
+        <button class="ccy-btn" data-ccy="USD">USD</button>
+        <button class="ccy-btn" data-ccy="GBP">GBP</button>
       </div>
 
-      <div class="fx-strip" aria-label="Live FX Rates">
-        <span class="fx-item">EUR/USD<b>1.0842</b></span>
-        <span class="fx-item">GBP/USD<b>1.2715</b></span>
-        <span class="fx-item">T-BILL<b>4.92%</b></span>
-      </div>
-
-      <div class="controls">
-        <div class="ccy-switch" role="tablist" aria-label="Reporting Currency">
-          <button class="ccy-btn active" data-ccy="EUR">EUR</button>
-          <button class="ccy-btn" data-ccy="USD">USD</button>
-          <button class="ccy-btn" data-ccy="GBP">GBP</button>
-        </div>
-        <button class="sweep-btn" id="sweepBtn">Execute Sweep ↗</button>
-      </div>
+      <button class="pulse-cta" id="pulseBtn">Pulse Settlement</button>
     </header>
 
-    <section class="grid">
-      <article class="card hero-panel">
-        <div class="label-row">
-          <span class="eyebrow">Consolidated Net Liquidity &amp; Runway Forecast</span>
-          <span class="pill" id="yieldPill">+4.92% Blended APY</span>
-        </div>
-
-        <div class="balance-head">
-          <div>
-            <div class="big-balance" id="totalBalance">€14,820,450</div>
-            <div class="sub-delta" id="runwayDelta">Projected <strong>+€618,200</strong> net yield over <span id="horizonText">18</span> months</div>
+    <section class="centerpiece">
+      <div class="monolith-wrap" id="monolith">
+        <div class="monolith-card">
+          <div class="card-top">
+            <div class="emv-chip" aria-hidden="true"></div>
+            <span class="card-tier">PRIVATE RESERVE</span>
           </div>
-          <div class="horizon-ctrl">
-            <label for="horizonSlider">Runway</label>
-            <input id="horizonSlider" type="range" min="6" max="36" step="3" value="18" />
-            <span class="horizon-val" id="horizonVal">18M</span>
+
+          <div class="card-mid">
+            <div class="card-label">Instant Liquid Treasury</div>
+            <div class="card-balance" id="balanceVal">€14,820,450</div>
           </div>
-        </div>
 
-        <div class="chart-box">
-          <svg viewBox="0 0 720 150" preserveAspectRatio="none" aria-label="Cashflow Runway Curve">
-            <defs>
-              <linearGradient id="prismStroke" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#10b981"/>
-                <stop offset="55%" stop-color="#22d3ee"/>
-                <stop offset="100%" stop-color="#f59e0b"/>
-              </linearGradient>
-              <linearGradient id="prismFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
-                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <line x1="0" y1="35" x2="720" y2="35" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 6"/>
-            <line x1="0" y1="75" x2="720" y2="75" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 6"/>
-            <line x1="0" y1="115" x2="720" y2="115" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 6"/>
-            <path class="chart-area" id="areaPath" d="M0,122 C110,115 180,96 270,84 C370,71 460,55 560,40 C630,30 680,22 720,16 L720,150 L0,150 Z"/>
-            <path class="chart-line" id="linePath" d="M0,122 C110,115 180,96 270,84 C370,71 460,55 560,40 C630,30 680,22 720,16"/>
-            <circle id="endDot" cx="720" cy="16" r="5" fill="#f59e0b" stroke="#05080f" stroke-width="2"/>
-          </svg>
-        </div>
-
-        <div class="month-axis" id="monthAxis">
-          <span>JAN</span><span>MAR</span><span>MAY</span><span>JUL</span><span>SEP</span><span>NOV</span><span>FORECAST</span>
-        </div>
-      </article>
-
-      <article class="card vault-panel">
-        <div>
-          <div class="label-row">
-            <span class="eyebrow">Treasury Allocation</span>
-            <span class="eyebrow" style="color:#6ee7b7">Auto-Sweep Active</span>
-          </div>
-          <div class="vault-stack">
-            <div class="vault-item">
-              <div>
-                <div class="vault-name">Overnight US T-Bills</div>
-                <div class="vault-meta">BlackRock Liquidity · T+0</div>
-              </div>
-              <div>
-                <div class="vault-val" id="vTbill">€8,892,270</div>
-                <div class="vault-apy">4.98% APY · 60%</div>
-              </div>
-            </div>
-            <div class="vault-item">
-              <div>
-                <div class="vault-name">Operating Buffer</div>
-                <div class="vault-meta">SEPA &amp; FedNow Clearing</div>
-              </div>
-              <div>
-                <div class="vault-val" id="vCash">€4,149,726</div>
-                <div class="vault-apy">3.10% APY · 28%</div>
-              </div>
-            </div>
-            <div class="vault-item">
-              <div>
-                <div class="vault-name">FX Delta Hedge Pool</div>
-                <div class="vault-meta">EUR / USD / GBP Collar</div>
-              </div>
-              <div>
-                <div class="vault-val" id="vHedge">€1,778,454</div>
-                <div class="vault-apy">5.40% APY · 12%</div>
-              </div>
-            </div>
+          <div class="card-foot">
+            <span class="card-num">4920 •••• •••• 8841</span>
+            <span class="card-apy" id="apyVal">4.92% APY · T+0</span>
           </div>
         </div>
-
-        <div>
-          <div class="label-row" style="margin-bottom:8px;">
-            <span class="eyebrow">Capital Split</span>
-            <span class="eyebrow" id="splitLabel">60% / 28% / 12%</span>
-          </div>
-          <div class="alloc-bar">
-            <div class="seg seg-tbill" id="segTbill" style="width:60%"></div>
-            <div class="seg seg-cash" id="segCash" style="width:28%"></div>
-            <div class="seg seg-hedge" id="segHedge" style="width:12%"></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="card rails-panel">
-        <div class="label-row">
-          <span class="eyebrow">Instant Settlement Rails</span>
-          <span class="pill" id="railStatus">Active · 0.8s Finality</span>
-        </div>
-
-        <div class="rail-grid">
-          <button class="rail-btn active" data-rail="sepa">
-            <div class="rail-name">SEPA Instant</div>
-            <div class="rail-sla">0.8s · €0.12</div>
-          </button>
-          <button class="rail-btn" data-rail="fednow">
-            <div class="rail-name">FedNow</div>
-            <div class="rail-sla">1.4s · $0.04</div>
-          </button>
-          <button class="rail-btn" data-rail="swift">
-            <div class="rail-name">SWIFT gpi</div>
-            <div class="rail-sla">18m · 0.03%</div>
-          </button>
-          <button class="rail-btn" data-rail="usdc">
-            <div class="rail-name">USDC Treasury</div>
-            <div class="rail-sla">0.4s · $0.01</div>
-          </button>
-        </div>
-
-        <div class="route-bar" id="routeSummary">
-          <span><span class="route-dot"></span>Frankfurt Clearing → Vilnius HQ · ISO 20022 pacs.008</span>
-          <strong>99.99% Uptime</strong>
-        </div>
-      </article>
-
-      <article class="card ledger-panel">
-        <div class="label-row">
-          <span class="eyebrow">Live Settlement Stream</span>
-          <span class="eyebrow" style="color:var(--cyan)" id="txCount">4 Settled Today</span>
-        </div>
-
-        <div class="ledger-list" id="ledgerList">
-          <div class="ledger-row">
-            <span class="tx-id">TX-9941A</span>
-            <span class="tx-desc">T-Bill Overnight Yield Sweep</span>
-            <span class="tx-amt in">+€18,420</span>
-            <span class="tx-badge">SETTLED</span>
-          </div>
-          <div class="ledger-row">
-            <span class="tx-id">TX-9938C</span>
-            <span class="tx-desc">Stripe EU Payout Batch #412</span>
-            <span class="tx-amt in">+€142,800</span>
-            <span class="tx-badge">SETTLED</span>
-          </div>
-          <div class="ledger-row">
-            <span class="tx-id">TX-9934F</span>
-            <span class="tx-desc">AWS Cloud Reserved Infra</span>
-            <span class="tx-amt out">-€24,950</span>
-            <span class="tx-badge">CLEARED</span>
-          </div>
-        </div>
-      </article>
+      </div>
     </section>
+
+    <footer class="bottom-bar">
+      <div class="hero-copy">
+        <h1>Capital that moves<br />with <em>acoustic precision.</em></h1>
+        <p>Multi-entity treasury card engineered for 0.8s SEPA Instant clearing and overnight sovereign yield.</p>
+      </div>
+
+      <div class="finish-dock" aria-label="Card Material Finish">
+        <button class="finish-btn active" data-finish="gold">
+          <span class="swatch" style="background:#e7be8a"></span>Brushed Gold
+        </button>
+        <button class="finish-btn" data-finish="obsidian">
+          <span class="swatch" style="background:#94a3b8"></span>Obsidian
+        </button>
+        <button class="finish-btn" data-finish="glacier">
+          <span class="swatch" style="background:#5eead4"></span>Glacier
+        </button>
+      </div>
+    </footer>
   </main>
 
   <script>
     const FX = {
-      EUR: { sym: '€', rate: 1, base: 14820450 },
-      USD: { sym: '$', rate: 1.0842, base: 16068332 },
-      GBP: { sym: '£', rate: 0.8527, base: 12637398 }
+      EUR: '€14,820,450',
+      USD: '$16,068,332',
+      GBP: '£12,637,398'
     };
 
-    const RAILS = {
-      sepa: { status: 'Active · 0.8s Finality', route: 'Frankfurt Clearing → Vilnius HQ · ISO 20022 pacs.008', uptime: '99.99% Uptime' },
-      fednow: { status: 'Active · 1.4s Finality', route: 'NY Fed Reserve → Delaware OpCo · Real-Time Gross', uptime: '99.97% Uptime' },
-      swift: { status: 'Active · 18m Traceable', route: 'Zurich UBS → Singapore Treasury · gpi Tracker', uptime: '99.95% Uptime' },
-      usdc: { status: 'Active · 0.4s On-Chain', route: 'Circle Mint Vault → Base L2 Settlement Rail', uptime: '100% Finality' }
+    const RING_COLORS = {
+      gold: '231, 190, 138',
+      obsidian: '203, 213, 225',
+      glacier: '153, 246, 228'
     };
 
-    let currentCcy = 'EUR';
-    let currentHorizon = 18;
-    let swept = false;
-    let txCounter = 4;
-
-    const fmt = (n, sym) => `${sym}${Math.round(n).toLocaleString('en-US')}`;
-
-    function updateFinancials() {
-      const cfg = FX[currentCcy];
-      const factor = 1 + (currentHorizon - 6) * 0.0085;
-      const total = cfg.base * (swept ? 1.015 : 1);
-      const yieldGain = total * 0.0492 * (currentHorizon / 12);
-
-      document.getElementById('totalBalance').textContent = fmt(total, cfg.sym);
-      document.getElementById('runwayDelta').innerHTML =
-        `Projected <strong>+${fmt(yieldGain, cfg.sym)}</strong> net yield over <span id="horizonText">${currentHorizon}</span> months`;
-
-      const tShare = swept ? 0.68 : 0.60;
-      const cShare = swept ? 0.20 : 0.28;
-      const hShare = 0.12;
-
-      document.getElementById('vTbill').textContent = fmt(total * tShare, cfg.sym);
-      document.getElementById('vCash').textContent = fmt(total * cShare, cfg.sym);
-      document.getElementById('vHedge').textContent = fmt(total * hShare, cfg.sym);
-      document.getElementById('segTbill').style.width = `${tShare * 100}%`;
-      document.getElementById('segCash').style.width = `${cShare * 100}%`;
-      document.getElementById('segHedge').style.width = `${hShare * 100}%`;
-      document.getElementById('splitLabel').textContent = `${Math.round(tShare*100)}% / ${Math.round(cShare*100)}% / 12%`;
-
-      const endY = Math.max(12, Math.round(48 - (currentHorizon - 6) * 1.15));
-      const midY = Math.round((122 + endY) / 2 - 8 * (factor - 1));
-      const dLine = `M0,122 C110,114 190,${midY + 14} 280,${midY} C390,${midY - 14} 500,${endY + 24} 610,${endY + 9} C665,${endY + 3} 695,${endY + 1} 720,${endY}`;
-      document.getElementById('linePath').setAttribute('d', dLine);
-      document.getElementById('areaPath').setAttribute('d', `${dLine} L720,150 L0,150 Z`);
-      document.getElementById('endDot').setAttribute('cy', endY);
-    }
+    let activeFinish = 'gold';
+    let shockwave = 0;
 
     document.querySelectorAll('.ccy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.ccy-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        currentCcy = btn.dataset.ccy;
-        updateFinancials();
+        document.getElementById('balanceVal').textContent = FX[btn.dataset.ccy];
+        shockwave = 1;
       });
     });
 
-    document.getElementById('horizonSlider').addEventListener('input', e => {
-      currentHorizon = Number(e.target.value);
-      document.getElementById('horizonVal').textContent = `${currentHorizon}M`;
-      updateFinancials();
-    });
-
-    document.querySelectorAll('.rail-btn').forEach(btn => {
+    document.querySelectorAll('.finish-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.rail-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.finish-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const rail = RAILS[btn.dataset.rail];
-        document.getElementById('railStatus').textContent = rail.status;
-        document.getElementById('routeSummary').innerHTML =
-          `<span><span class="route-dot"></span>${rail.route}</span><strong>${rail.uptime}</strong>`;
+        activeFinish = btn.dataset.finish;
+        document.body.className = activeFinish === 'gold' ? '' : `finish-${activeFinish}`;
+        shockwave = 1;
       });
     });
 
-    document.getElementById('sweepBtn').addEventListener('click', () => {
-      swept = !swept;
-      txCounter++;
-      document.getElementById('sweepBtn').textContent = swept ? 'Sweep Executed ✓' : 'Execute Sweep ↗';
-      document.getElementById('txCount').textContent = `${txCounter} Settled Today`;
-      const cfg = FX[currentCcy];
-      const row = document.createElement('div');
-      row.className = 'ledger-row';
-      row.innerHTML = `
-        <span class="tx-id">TX-${9942 + txCounter}K</span>
-        <span class="tx-desc">Automated Excess Cash → T-Bills</span>
-        <span class="tx-amt in">+${fmt(224500 * cfg.rate, cfg.sym)}</span>
-        <span class="tx-badge">SETTLED</span>
-      `;
-      const list = document.getElementById('ledgerList');
-      list.prepend(row);
-      if (list.children.length > 3) list.lastElementChild.remove();
-      updateFinancials();
+    document.getElementById('pulseBtn').addEventListener('click', () => {
+      shockwave = 1.25;
+      const apy = document.getElementById('apyVal');
+      apy.textContent = 'SETTLED · 0.4s';
+      setTimeout(() => { apy.textContent = '4.92% APY · T+0'; }, 1600);
     });
 
     window.addEventListener('pointermove', e => {
-      document.documentElement.style.setProperty('--px', `${(e.clientX / window.innerWidth) * 100}%`);
-      document.documentElement.style.setProperty('--py', `${(e.clientY / window.innerHeight) * 100}%`);
-      document.querySelectorAll('.card').forEach(card => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--lx', `${e.clientX - r.left}px`);
-        card.style.setProperty('--ly', `${e.clientY - r.top}px`);
-      });
+      const nx = (e.clientX / window.innerWidth) - 0.5;
+      const ny = (e.clientY / window.innerHeight) - 0.5;
+      document.documentElement.style.setProperty('--ry', `${(nx * 24).toFixed(2)}deg`);
+      document.documentElement.style.setProperty('--rx', `${(-ny * 18).toFixed(2)}deg`);
+      document.documentElement.style.setProperty('--gx', `${(e.clientX / window.innerWidth) * 100}%`);
+      document.documentElement.style.setProperty('--gy', `${(e.clientY / window.innerHeight) * 100}%`);
     });
+
+    // Concentric volumetric acoustic/orbital rings on HTML5 Canvas
+    const canvas = document.getElementById('rings');
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let t = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.47;
+      const rgb = RING_COLORS[activeFinish];
+      const maxR = Math.hypot(w, h) * 0.52;
+
+      for (let i = 0; i < 11; i++) {
+        const baseR = 130 + i * 48 + Math.sin(t * 0.9 + i * 0.55) * 10;
+        const r = baseR + shockwave * (i * 12);
+        const alpha = Math.max(0.025, 0.24 - (r / maxR) * 0.22);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = i % 3 === 0 ? 1.4 : 0.8;
+        ctx.stroke();
+
+        // Orbiting specular node on select rings
+        if (i % 2 === 1 && i < 8) {
+          const ang = t * (0.28 + i * 0.04) * (i % 4 === 1 ? 1 : -1) + i;
+          const px = cx + Math.cos(ang) * r;
+          const py = cy + Math.sin(ang) * r;
+          ctx.beginPath();
+          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, 0.72)`;
+          ctx.fill();
+        }
+      }
+
+      if (shockwave > 0.005) shockwave *= 0.94;
+      if (!reduced) {
+        t += 0.016;
+        requestAnimationFrame(draw);
+      }
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
   </script>
 </body>
 </html>

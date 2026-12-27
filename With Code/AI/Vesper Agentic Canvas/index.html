@@ -3,706 +3,422 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vesper Agentic Canvas — AI Workflow Orchestration</title>
+  <title>Vesper Agentic Canvas — 3D Spatial Memory Vortex</title>
   <style>
     :root {
-      --bg: #08090f;
-      --surface: rgba(18, 20, 32, 0.78);
-      --border: rgba(255, 255, 255, 0.11);
-      --ink: #f4f4f8;
-      --muted: #8b90a6;
+      --bg: #05050a;
+      --ink: #f6f7fb;
+      --muted: #989eb5;
       --violet: #a78bfa;
       --cyan: #38bdf8;
-      --lime: #a3e635;
-      --amber: #fbbf24;
+      --rose: #f472b6;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      min-height: 100%;
+      height: 100%;
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
-    .ambient {
+    canvas#vortex {
       position: fixed;
       inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background:
-        radial-gradient(600px circle at 25% 30%, rgba(167, 139, 250, 0.14), transparent 62%),
-        radial-gradient(560px circle at 76% 74%, rgba(56, 189, 248, 0.11), transparent 64%);
+      width: 100%;
+      height: 100%;
+      z-index: 0;
     }
 
-    .dot-grid {
+    .vignette {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 1;
       pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-      background-size: 24px 24px;
+      background: radial-gradient(circle at 50% 50%, transparent 25%, rgba(5, 5, 10, 0.78) 100%);
     }
 
-    .shell {
-      max-width: 1240px;
-      min-height: 100vh;
+    .hud {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 20px clamp(16px, 3vw, 32px) 24px;
+      padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 44px);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      pointer-events: none;
     }
+
+    .hud * { pointer-events: auto; }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      padding: 11px 16px;
-      border-radius: 16px;
-      background: rgba(18, 20, 32, 0.72);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 11px;
-    }
-
-    .logo-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, rgba(167, 139, 250, 0.28), rgba(56, 189, 248, 0.22));
-      border: 1px solid rgba(167, 139, 250, 0.45);
-    }
-
-    .brand-name {
-      font-size: 13px;
+      gap: 10px;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
     }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
+    .core-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan);
     }
 
-    .preset-switch {
+    .mode-pills {
       display: inline-flex;
+      gap: 4px;
       padding: 4px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      gap: 4px;
+      background: rgba(12, 13, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
     }
 
-    .preset-btn {
+    .mode-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .preset-btn.active {
-      background: rgba(167, 139, 250, 0.2);
-      color: #f5f3ff;
-      box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.42);
+    .mode-btn.active {
+      background: rgba(167, 139, 250, 0.24);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.5);
     }
 
-    .run-btn {
-      border: 1px solid rgba(163, 230, 53, 0.45);
-      background: linear-gradient(135deg, rgba(163, 230, 53, 0.22), rgba(56, 189, 248, 0.16));
-      color: #f7fee7;
-      font-size: 12px;
+    .pulse-btn {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(12, 16, 30, 0.72);
+      color: #e0f2fe;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 8px 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 9px 16px;
       border-radius: 999px;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(16px);
+      transition: all 0.2s ease;
     }
 
-    .run-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(163, 230, 53, 0.22);
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.85fr);
-      gap: 14px;
-      flex: 1;
-    }
-
-    /* Spatial Node Graph Canvas */
-    .graph-stage {
-      position: relative;
-      min-height: 490px;
-      border-radius: 22px;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(10, 12, 20, 0.72));
-      border: 1px solid var(--border);
-      overflow: hidden;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 48px rgba(0, 0, 0, 0.4);
-    }
-
-    .stage-hud {
-      position: absolute;
-      top: 14px;
-      left: 16px;
-      right: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .hud-tag {
-      font-size: 11px;
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(8, 9, 15, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .hud-live {
-      color: var(--lime);
-      border-color: rgba(163, 230, 53, 0.3);
-    }
-
-    svg.edges {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .edge-base {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.14);
-      stroke-width: 2;
-    }
-
-    .edge-pulse {
-      fill: none;
-      stroke: url(#flowGrad);
-      stroke-width: 2.5;
-      stroke-dasharray: 8 10;
-      animation: flowDash 1.4s linear infinite;
-      transition: opacity 0.25s ease;
-    }
-
-    @keyframes flowDash {
-      from { stroke-dashoffset: 36; }
-      to { stroke-dashoffset: 0; }
-    }
-
-    .node {
-      position: absolute;
-      width: 196px;
-      padding: 13px 14px;
-      border-radius: 16px;
-      background: rgba(19, 22, 36, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      cursor: grab;
-      user-select: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-      z-index: 2;
-    }
-
-    .node:active { cursor: grabbing; }
-
-    .node.selected {
-      border-color: rgba(167, 139, 250, 0.72);
-      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.32), 0 20px 40px rgba(167, 139, 250, 0.18);
-    }
-
-    .node.running {
-      border-color: var(--lime);
-      box-shadow: 0 0 28px rgba(163, 230, 53, 0.24);
-    }
-
-    .node-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .node-step {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--violet);
-    }
-
-    .node-ms {
-      font-size: 10.5px;
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .node-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .node-desc {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .port {
-      position: absolute;
-      top: 50%;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
+    .pulse-btn:hover {
       background: var(--cyan);
-      border: 2px solid #08090f;
-      transform: translateY(-50%);
+      color: #05050a;
     }
 
-    .port.in { left: -5px; background: var(--violet); }
-    .port.out { right: -5px; background: var(--lime); }
-
-    /* Inspector Panel */
-    .inspector {
-      border-radius: 22px;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(14, 16, 28, 0.84));
-      border: 1px solid var(--border);
-      backdrop-filter: blur(18px);
-      padding: 18px;
+    .footer-row {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
-    }
-
-    .panel-head {
-      display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 12px;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
+    .title-block h1 {
+      font-size: clamp(36px, 4.8vw, 64px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .title-block h1 span {
+      background: linear-gradient(110deg, #fff 10%, #a78bfa 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .title-block p {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+
+    .probe-card {
+      width: min(320px, 100%);
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(12, 14, 26, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .probe-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .model-pill {
-      font-size: 11px;
+      color: var(--cyan);
       font-weight: 700;
-      color: #ddd6fe;
-      background: rgba(167, 139, 250, 0.16);
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
     }
 
-    .insp-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .probe-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 6px;
     }
 
-    .insp-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-top: 4px;
-    }
-
-    .param-grid {
+    .probe-metrics {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-    }
-
-    .param-box {
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .param-k { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-    .param-v { font-size: 15px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
-
-    .code-box {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(4, 6, 12, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: #cbd5e1;
-      overflow: auto;
-    }
-
-    .code-key { color: var(--violet); }
-    .code-str { color: var(--lime); }
-    .code-num { color: var(--cyan); }
-
-    .trace-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(163, 230, 53, 0.08);
-      border: 1px solid rgba(163, 230, 53, 0.24);
-      font-size: 11.5px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
       font-variant-numeric: tabular-nums;
-      color: #ecfccb;
     }
 
-    @media (max-width: 960px) {
-      .workspace { grid-template-columns: 1fr; }
-      .graph-stage { min-height: 440px; }
-    }
+    .pm-k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .pm-v { font-size: 13.5px; font-weight: 800; margin-top: 2px; }
 
-    @media (max-width: 600px) {
-      .graph-stage { min-height: 520px; }
-      .node { width: 170px; padding: 10px 11px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+    @media (max-width: 720px) {
+      .pulse-btn { display: none; }
+      .probe-card { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient"></div>
-  <div class="dot-grid"></div>
+  <canvas id="vortex"></canvas>
+  <div class="vignette"></div>
 
-  <main class="shell">
+  <main class="hud">
     <header class="topbar">
-      <div class="brand">
-        <div class="logo-box" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <circle cx="6" cy="12" r="3" stroke="#a78bfa" stroke-width="2"/>
-            <circle cx="18" cy="6" r="3" stroke="#38bdf8" stroke-width="2"/>
-            <circle cx="18" cy="18" r="3" stroke="#a3e635" stroke-width="2"/>
-            <path d="M9 11L15 7M9 13L15 17" stroke="#f4f4f8" stroke-width="1.6"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-name">VESPER // FLOW</div>
-          <div class="brand-sub">Multi-Agent Spatial DAG Orchestrator</div>
-        </div>
+      <div class="brand"><span class="core-dot"></span>VESPER // SPATIAL AI</div>
+
+      <div class="mode-pills" role="tablist" aria-label="3D Formation">
+        <button class="mode-btn active" data-mode="tunnel">Memory Well</button>
+        <button class="mode-btn" data-mode="helix">Neural Helix</button>
+        <button class="mode-btn" data-mode="sphere">Vector Sphere</button>
       </div>
 
-      <div class="preset-switch" role="tablist" aria-label="Topology Preset">
-        <button class="preset-btn active" data-preset="fanout">Parallel Fan-Out</button>
-        <button class="preset-btn" data-preset="pipeline">Linear Pipeline</button>
-        <button class="preset-btn" data-preset="loop">Critic Loop</button>
-      </div>
-
-      <button class="run-btn" id="runTraceBtn">Run Trace ▶</button>
+      <button class="pulse-btn" id="burstBtn">Inject Query ↗</button>
     </header>
 
-    <section class="workspace">
-      <div class="graph-stage" id="graphStage">
-        <div class="stage-hud">
-          <span class="hud-tag">DRAG NODES TO REWIRE · 60 FPS BEZIER</span>
-          <span class="hud-tag hud-live" id="graphStatus">READY · 4 AGENTS</span>
-        </div>
-
-        <svg class="edges" id="edgeSvg">
-          <defs>
-            <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#a78bfa"/>
-              <stop offset="50%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#a3e635"/>
-            </linearGradient>
-          </defs>
-        </svg>
-
-        <div class="node selected" data-id="router" style="left: 26px; top: 210px;">
-          <span class="port out"></span>
-          <div class="node-head">
-            <span class="node-step">01 · Router</span>
-            <span class="node-ms">14ms</span>
-          </div>
-          <div class="node-title">Intent Classifier</div>
-          <div class="node-desc">Routes schema &amp; tool budget across specialists.</div>
-        </div>
-
-        <div class="node" data-id="rag" style="left: 268px; top: 100px;">
-          <span class="port in"></span>
-          <span class="port out"></span>
-          <div class="node-head">
-            <span class="node-step">02A · Memory</span>
-            <span class="node-ms">42ms</span>
-          </div>
-          <div class="node-title">Hybrid Vector RAG</div>
-          <div class="node-desc">Pulls top-8 chunks from pgvector + BM25 index.</div>
-        </div>
-
-        <div class="node" data-id="sandbox" style="left: 268px; top: 315px;">
-          <span class="port in"></span>
-          <span class="port out"></span>
-          <div class="node-head">
-            <span class="node-step">02B · Sandbox</span>
-            <span class="node-ms">88ms</span>
-          </div>
-          <div class="node-title">Code Interpreter</div>
-          <div class="node-desc">Executes deterministic checks in microVM.</div>
-        </div>
-
-        <div class="node" data-id="critic" style="left: 510px; top: 210px;">
-          <span class="port in"></span>
-          <div class="node-head">
-            <span class="node-step">03 · Verifier</span>
-            <span class="node-ms">31ms</span>
-          </div>
-          <div class="node-title">Guardrail Critic</div>
-          <div class="node-desc">Validates grounded citations &amp; JSON contract.</div>
-        </div>
+    <footer class="footer-row">
+      <div class="title-block">
+        <h1>Spatial <span>Memory</span><br />in 3D Motion.</h1>
+        <p>Explore 144 live vector shards projected in real-time 3D perspective. Move pointer to steer camera depth.</p>
       </div>
 
-      <aside class="inspector">
-        <div class="panel-head">
-          <span class="eyebrow">Node Inspector</span>
-          <span class="model-pill" id="inspModel">gemini-2.5-flash</span>
+      <aside class="probe-card">
+        <div class="probe-top">
+          <span id="probeCluster">CLUSTER · SEMANTIC-04</span>
+          <span id="probeMode">WELL</span>
         </div>
-
-        <div>
-          <h2 class="insp-title" id="inspTitle">Intent Classifier</h2>
-          <p class="insp-sub" id="inspDesc">Classifies incoming tasks into deterministic DAG branches with strict token caps and zero-latency tool binding.</p>
-        </div>
-
-        <div class="param-grid">
-          <div class="param-box">
-            <div class="param-k">P95 Latency</div>
-            <div class="param-v" id="inspLat">14 ms</div>
-          </div>
-          <div class="param-box">
-            <div class="param-k">Token Budget</div>
-            <div class="param-v" id="inspTok">420 tok</div>
-          </div>
-          <div class="param-box">
-            <div class="param-k">Confidence</div>
-            <div class="param-v" id="inspConf" style="color:var(--lime)">99.4%</div>
-          </div>
-          <div class="param-box">
-            <div class="param-k">Temperature</div>
-            <div class="param-v" id="inspTemp">0.10</div>
-          </div>
-        </div>
-
-        <pre class="code-box" id="inspJson">{
-  <span class="code-key">"node"</span>: <span class="code-str">"intent_classifier"</span>,
-  <span class="code-key">"dispatch"</span>: [<span class="code-str">"vector_rag"</span>, <span class="code-str">"microvm_exec"</span>],
-  <span class="code-key">"parallel"</span>: <span class="code-num">true</span>,
-  <span class="code-key">"schema_strict"</span>: <span class="code-num">true</span>,
-  <span class="code-key">"cache_hit_ratio"</span>: <span class="code-num">0.84</span>
-}</pre>
-
-        <div class="trace-bar">
-          <span>End-to-End Trace SLA</span>
-          <strong id="totalTrace">175 ms · $0.0008 / run</strong>
+        <div class="probe-title" id="probeName">Multi-Agent Context Shard</div>
+        <div class="probe-metrics">
+          <div><div class="pm-k">Shards</div><div class="pm-v">144</div></div>
+          <div><div class="pm-k">Recall</div><div class="pm-v" style="color:#a78bfa">99.4%</div></div>
+          <div><div class="pm-k">Latency</div><div class="pm-v" id="probeLat" style="color:#38bdf8">14 ms</div></div>
         </div>
       </aside>
-    </section>
+    </footer>
   </main>
 
   <script>
-    const NODE_META = {
-      router: {
-        title: 'Intent Classifier',
-        model: 'gemini-2.5-flash',
-        desc: 'Classifies incoming tasks into deterministic DAG branches with strict token caps and zero-latency tool binding.',
-        lat: '14 ms', tok: '420 tok', conf: '99.4%', temp: '0.10',
-        json: `{\n  "node": "intent_classifier",\n  "dispatch": ["vector_rag", "microvm_exec"],\n  "parallel": true,\n  "schema_strict": true,\n  "cache_hit_ratio": 0.84\n}`
-      },
-      rag: {
-        title: 'Hybrid Vector RAG',
-        model: 'text-embedding-005',
-        desc: 'Combines dense HNSW cosine retrieval with BM25 sparse reranking over live repository documentation.',
-        lat: '42 ms', tok: '1,280 tok', conf: '97.8%', temp: '0.00',
-        json: `{\n  "node": "hybrid_vector_rag",\n  "top_k": 8,\n  "reranker": "cross-encoder-v2",\n  "grounding_score": 0.978,\n  "chunks_merged": 5\n}`
-      },
-      sandbox: {
-        title: 'Code Interpreter',
-        model: 'firecracker-sandbox',
-        desc: 'Runs isolated verification scripts and AST checks inside an ephemeral microVM with read-only mounts.',
-        lat: '88 ms', tok: '640 tok', conf: '100%', temp: '0.00',
-        json: `{\n  "node": "code_interpreter",\n  "runtime": "node-22-alpine",\n  "exit_code": 0,\n  "memory_mb": 42,\n  "assertions_passed": 12\n}`
-      },
-      critic: {
-        title: 'Guardrail Critic',
-        model: 'claude-sonnet-4',
-        desc: 'Cross-checks grounded evidence against schema rules and rejects unverified hallucinations before delivery.',
-        lat: '31 ms', tok: '510 tok', conf: '99.1%', temp: '0.05',
-        json: `{\n  "node": "guardrail_critic",\n  "policy": "zero_hallucination",\n  "citations_verified": true,\n  "verdict": "PASS"\n}`
-      }
+    const canvas = document.getElementById('vortex');
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const PALETTE = [
+      ['#a78bfa', '#4c1d95'],
+      ['#38bdf8', '#0c4a6e'],
+      ['#f472b6', '#831843'],
+      ['#34d399', '#064e3b'],
+      ['#fbbf24', '#78350f']
+    ];
+
+    const MODES = {
+      tunnel: { label: 'WELL', name: 'Cylindrical Memory Well', lat: '14 ms' },
+      helix: { label: 'HELIX', name: 'Dual-Strand Reasoning Helix', lat: '19 ms' },
+      sphere: { label: 'SPHERE', name: 'Semantic Vector Sphere', lat: '11 ms' }
     };
 
-    const PRESETS = {
-      fanout: {
-        pos: { router: [26, 210], rag: [268, 100], sandbox: [268, 315], critic: [510, 210] },
-        edges: [['router', 'rag'], ['router', 'sandbox'], ['rag', 'critic'], ['sandbox', 'critic']],
-        sla: '175 ms · $0.0008 / run'
-      },
-      pipeline: {
-        pos: { router: [20, 210], rag: [184, 210], sandbox: [348, 210], critic: [512, 210] },
-        edges: [['router', 'rag'], ['rag', 'sandbox'], ['sandbox', 'critic']],
-        sla: '198 ms · $0.0009 / run'
-      },
-      loop: {
-        pos: { router: [34, 130], rag: [272, 90], sandbox: [500, 200], critic: [268, 330] },
-        edges: [['router', 'rag'], ['rag', 'sandbox'], ['sandbox', 'critic'], ['critic', 'router']],
-        sla: '240 ms · Auto-Retry Loop'
+    const COUNT = 144;
+    const tiles = Array.from({ length: COUNT }, (_, i) => ({
+      i,
+      ring: Math.floor(i / 18),
+      slot: i % 18,
+      pal: PALETTE[i % PALETTE.length],
+      seed: (i * 1.6180339) % 1
+    }));
+
+    let mode = 'tunnel';
+    let targetMx = 0, targetMy = 0, mx = 0, my = 0;
+    let time = 1.4;
+    let burst = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function get3DPos(tile, t) {
+      if (mode === 'tunnel') {
+        const zRaw = ((tile.ring * 115 - t * 95) % 920 + 920) % 920;
+        const angle = (tile.slot / 18) * Math.PI * 2 + tile.ring * 0.14 + t * 0.12;
+        const radius = 290 + Math.sin(t + tile.ring) * 14 + burst * 45;
+        return {
+          x: Math.cos(angle) * radius,
+          y: Math.sin(angle) * radius,
+          z: zRaw + 90,
+          rot: angle + Math.PI / 2
+        };
       }
-    };
-
-    let activeEdges = PRESETS.fanout.edges;
-    const stage = document.getElementById('graphStage');
-    const svg = document.getElementById('edgeSvg');
-    const nodes = [...document.querySelectorAll('.node')];
-
-    function renderEdges() {
-      const defs = svg.querySelector('defs').outerHTML;
-      const stageRect = stage.getBoundingClientRect();
-      let paths = defs;
-
-      activeEdges.forEach(([fromId, toId]) => {
-        const a = stage.querySelector(`[data-id="${fromId}"]`);
-        const b = stage.querySelector(`[data-id="${toId}"]`);
-        if (!a || !b) return;
-        const ra = a.getBoundingClientRect();
-        const rb = b.getBoundingClientRect();
-        const x1 = ra.right - stageRect.left;
-        const y1 = ra.top + ra.height / 2 - stageRect.top;
-        const x2 = rb.left - stageRect.left;
-        const y2 = rb.top + rb.height / 2 - stageRect.top;
-        const dx = Math.max(54, Math.abs(x2 - x1) * 0.55);
-        const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
-        paths += `<path class="edge-base" d="${d}"/><path class="edge-pulse" d="${d}"/>`;
-      });
-
-      svg.innerHTML = paths;
+      if (mode === 'helix') {
+        const strand = tile.i % 2 === 0 ? 0 : Math.PI;
+        const p = tile.i / COUNT;
+        const angle = p * Math.PI * 8 + strand + t * 0.55;
+        const radius = 220 + burst * 50;
+        return {
+          x: Math.cos(angle) * radius,
+          y: (p - 0.5) * 620,
+          z: Math.sin(angle) * radius + 480,
+          rot: angle
+        };
+      }
+      // Fibonacci sphere
+      const phi = Math.acos(1 - 2 * (tile.i + 0.5) / COUNT);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * tile.i + t * 0.32;
+      const r = 275 + burst * 55;
+      return {
+        x: r * Math.sin(phi) * Math.cos(theta),
+        y: r * Math.cos(phi),
+        z: r * Math.sin(phi) * Math.sin(theta) + 490,
+        rot: theta
+      };
     }
 
-    function selectNode(id) {
-      nodes.forEach(n => n.classList.toggle('selected', n.dataset.id === id));
-      const m = NODE_META[id];
-      if (!m) return;
-      document.getElementById('inspTitle').textContent = m.title;
-      document.getElementById('inspModel').textContent = m.model;
-      document.getElementById('inspDesc').textContent = m.desc;
-      document.getElementById('inspLat').textContent = m.lat;
-      document.getElementById('inspTok').textContent = m.tok;
-      document.getElementById('inspConf').textContent = m.conf;
-      document.getElementById('inspTemp').textContent = m.temp;
-      document.getElementById('inspJson').textContent = m.json;
+    function render() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.fillStyle = '#05050a';
+      ctx.fillRect(0, 0, w, h);
+
+      mx += (targetMx - mx) * 0.06;
+      my += (targetMy - my) * 0.06;
+
+      // Luminous center core glow
+      const cx = w * 0.5 + mx * 60;
+      const cy = h * 0.5 + my * 45;
+      const core = ctx.createRadialGradient(cx, cy, 8, cx, cy, 340);
+      core.addColorStop(0, 'rgba(56, 189, 248, 0.34)');
+      core.addColorStop(0.38, 'rgba(167, 139, 250, 0.16)');
+      core.addColorStop(1, 'rgba(5, 5, 10, 0)');
+      ctx.fillStyle = core;
+      ctx.fillRect(0, 0, w, h);
+
+      const fov = 520;
+      const projected = tiles.map(tile => {
+        const p = get3DPos(tile, time);
+        const px = p.x + mx * 110;
+        const py = p.y + my * 80;
+        const scale = fov / Math.max(60, p.z);
+        return {
+          tile,
+          sx: w * 0.5 + px * scale,
+          sy: h * 0.5 + py * scale,
+          z: p.z,
+          scale,
+          rot: p.rot
+        };
+      }).sort((a, b) => b.z - a.z);
+
+      for (const item of projected) {
+        const tw = 64 * item.scale;
+        const th = 44 * item.scale;
+        if (tw < 4) continue;
+        const alpha = Math.max(0.08, Math.min(0.95, 1.12 - item.z / 980));
+
+        ctx.save();
+        ctx.translate(item.sx, item.sy);
+        ctx.rotate(item.rot * 0.15);
+        ctx.globalAlpha = alpha;
+
+        const g = ctx.createLinearGradient(-tw / 2, -th / 2, tw / 2, th / 2);
+        g.addColorStop(0, item.tile.pal[0]);
+        g.addColorStop(1, item.tile.pal[1]);
+
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.roundRect(-tw / 2, -th / 2, tw, th, Math.max(2, 6 * item.scale));
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.38)';
+        ctx.lineWidth = Math.max(0.5, 1.1 * item.scale);
+        ctx.stroke();
+
+        // Crisp mini data bar inside each 3D memory card
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.fillRect(-tw * 0.34, -th * 0.16, tw * 0.45, Math.max(1.5, 3 * item.scale));
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        ctx.fillRect(-tw * 0.34, th * 0.08, tw * 0.65, Math.max(1, 2.2 * item.scale));
+        ctx.restore();
+      }
+
+      if (burst > 0.005) burst *= 0.92;
+      if (!reduced) {
+        time += 0.015;
+        requestAnimationFrame(render);
+      }
     }
 
-    // Dragging support
-    nodes.forEach(node => {
-      node.addEventListener('pointerdown', e => {
-        selectNode(node.dataset.id);
-        const startX = e.clientX;
-        const startY = e.clientY;
-        const origLeft = parseFloat(node.style.left);
-        const origTop = parseFloat(node.style.top);
-        node.setPointerCapture(e.pointerId);
-
-        const onMove = ev => {
-          const maxLeft = stage.clientWidth - node.offsetWidth - 12;
-          const maxTop = stage.clientHeight - node.offsetHeight - 12;
-          const nx = Math.max(12, Math.min(maxLeft, origLeft + (ev.clientX - startX)));
-          const ny = Math.max(52, Math.min(maxTop, origTop + (ev.clientY - startY)));
-          node.style.left = `${nx}px`;
-          node.style.top = `${ny}px`;
-          renderEdges();
-        };
-
-        const onUp = () => {
-          node.removeEventListener('pointermove', onMove);
-          node.removeEventListener('pointerup', onUp);
-        };
-
-        node.addEventListener('pointermove', onMove);
-        node.addEventListener('pointerup', onUp);
-      });
-    });
-
-    document.querySelectorAll('.preset-btn').forEach(btn => {
+    document.querySelectorAll('.mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const p = PRESETS[btn.dataset.preset];
-        activeEdges = p.edges;
-        Object.entries(p.pos).forEach(([id, [x, y]]) => {
-          const el = stage.querySelector(`[data-id="${id}"]`);
-          if (el) {
-            const scale = Math.min(1, (stage.clientWidth - 36) / 720);
-            el.style.left = `${Math.round(x * scale)}px`;
-            el.style.top = `${y}px`;
-          }
-        });
-        document.getElementById('totalTrace').textContent = p.sla;
-        setTimeout(renderEdges, 20);
+        mode = btn.dataset.mode;
+        const m = MODES[mode];
+        document.getElementById('probeMode').textContent = m.label;
+        document.getElementById('probeName').textContent = m.name;
+        document.getElementById('probeLat').textContent = m.lat;
+        burst = 0.85;
       });
     });
 
-    let running = false;
-    document.getElementById('runTraceBtn').addEventListener('click', async () => {
-      if (running) return;
-      running = true;
-      const order = ['router', 'rag', 'sandbox', 'critic'];
-      document.getElementById('graphStatus').textContent = 'EXECUTING TRACE...';
-      for (const id of order) {
-        const el = stage.querySelector(`[data-id="${id}"]`);
-        nodes.forEach(n => n.classList.remove('running'));
-        el.classList.add('running');
-        selectNode(id);
-        await new Promise(r => setTimeout(r, 480));
-      }
-      nodes.forEach(n => n.classList.remove('running'));
-      document.getElementById('graphStatus').textContent = 'PASSED · 175ms';
-      running = false;
+    document.getElementById('burstBtn').addEventListener('click', () => {
+      burst = 1.4;
+      document.getElementById('probeCluster').textContent = `QUERY · VECTOR-${Math.floor(10 + Math.random() * 89)}`;
     });
 
-    window.addEventListener('resize', renderEdges);
-    requestAnimationFrame(renderEdges);
+    window.addEventListener('pointermove', e => {
+      targetMx = (e.clientX / window.innerWidth) - 0.5;
+      targetMy = (e.clientY / window.innerHeight) - 0.5;
+    });
+
+    window.addEventListener('resize', resize);
+    resize();
+    render();
   </script>
 </body>
 </html>

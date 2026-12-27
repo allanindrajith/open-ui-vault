@@ -3,347 +3,287 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solstice Alpine Sanctuary — Editorial Travel Experience</title>
+  <title>Solstice Alpine Sanctuary — Alpenglow Film-Strip Travel Hero</title>
   <style>
     :root {
-      --bg: #f5f1e8;
-      --paper: #fbf9f4;
-      --ink: #171c19;
-      --muted: #616862;
-      --border: rgba(23, 28, 25, 0.12);
-      --terracotta: #c85a32;
-      --sage: #3f6156;
-      --sky-top: #dce8e6;
-      --sky-bot: #f5e9dc;
-      --mtn-far: #b8c6c0;
-      --mtn-mid: #7d968e;
-      --mtn-near: #334942;
+      --bg-top: #221218;
+      --bg-mid: #7d3138;
+      --bg-bot: #d87b56;
+      --ink: #fdf6ee;
+      --muted: rgba(253, 246, 238, 0.72);
+      --cream: #faf2e6;
+      --charcoal: #191314;
       --px: 0px;
-      --py: 0px;
     }
 
-    body.season-winter {
-      --sky-top: #d7e3ee;
-      --sky-bot: #f3efe8;
-      --mtn-far: #c3d1de;
-      --mtn-mid: #8fa4b8;
-      --mtn-near: #2c3e4c;
+    body.mode-glacier {
+      --bg-top: #0f1b24;
+      --bg-mid: #2c4c5e;
+      --bg-bot: #8cb2bf;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      min-height: 100%;
-      background: var(--bg);
+      height: 100%;
+      background: var(--bg-top);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
-    .shell {
-      max-width: 1220px;
-      min-height: 100vh;
+    .sky-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(680px circle at 52% 28%, rgba(255, 206, 150, 0.34), transparent 60%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      transition: background 0.6s ease;
+    }
+
+    .mountain-horizon {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 48vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      max-width: 1340px;
       margin: 0 auto;
-      padding: 22px clamp(18px, 3.5vw, 38px) 28px;
+      padding: clamp(20px, 3vw, 32px) clamp(20px, 4vw, 44px);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Editorial Top Bar */
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 20px;
     }
 
-    /* Editorial Header */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .crest {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(23, 28, 25, 0.22);
-      background: var(--paper);
-    }
-
-    .brand-name {
-      font-size: 12.5px;
+    .editorial-left h1 {
+      font-size: clamp(26px, 3vw, 38px);
       font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
     }
 
-    .coords {
-      font-size: 11.5px;
-      font-family: ui-monospace, SFMono-Regular, monospace;
+    .editorial-left .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .editorial-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      text-align: right;
+    }
+
+    .editorial-right p {
+      max-width: 34ch;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--muted);
     }
 
-    .season-switch {
+    .light-toggle {
       display: inline-flex;
       padding: 4px;
       border-radius: 999px;
-      background: rgba(23, 28, 25, 0.06);
-      border: 1px solid var(--border);
+      background: rgba(15, 10, 12, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
       gap: 4px;
     }
 
-    .season-btn {
+    .light-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .season-btn.active {
-      background: var(--ink);
-      color: var(--paper);
+    .light-btn.active {
+      background: var(--cream);
+      color: var(--charcoal);
     }
 
-    /* Main Split Stage */
-    .stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
-      gap: clamp(22px, 3.6vw, 44px);
-      align-items: stretch;
+    /* Tilted Editorial Film-Strip Reel */
+    .reel-zone {
       flex: 1;
-    }
-
-    .editorial {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-    }
-
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(38px, 4.6vw, 60px);
-      line-height: 1.02;
-      letter-spacing: -0.025em;
-      margin-top: 10px;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--sage);
-    }
-
-    .lead {
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--muted);
-      max-width: 50ch;
-      margin-top: 12px;
-    }
-
-    /* Altitude Selector Cards */
-    .alt-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .alt-card {
-      text-align: left;
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 16px;
-      background: var(--paper);
-      border: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 76px 1fr auto;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .alt-card:hover {
-      transform: translateX(4px);
-      border-color: rgba(23, 28, 25, 0.28);
-    }
-
-    .alt-card.active {
-      border-color: var(--terracotta);
-      box-shadow: 0 10px 24px rgba(200, 90, 50, 0.12);
-    }
-
-    .alt-m {
-      font-family: ui-monospace, SFMono-Regular, monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--terracotta);
-    }
-
-    .alt-name { font-size: 14px; font-weight: 700; color: var(--ink); }
-    .alt-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .alt-rate { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
-
-    /* Reservation Dock */
-    .booking-dock {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      border-radius: 18px;
-      background: var(--paper);
-      border: 1px solid var(--border);
+      justify-content: center;
+      padding: 12px 0;
     }
 
-    .stepper {
+    .film-strip {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    .step-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .reserve-btn {
-      border: 0;
-      border-radius: 999px;
-      padding: 11px 20px;
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.18s ease;
-    }
-
-    .reserve-btn:hover {
-      background: var(--terracotta);
-      transform: translateY(-1px);
-    }
-
-    /* Right Panoramic Telemetry Card */
-    .vista-card {
-      position: relative;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, var(--sky-top), var(--sky-bot));
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 520px;
-      box-shadow: 0 24px 50px rgba(23, 28, 25, 0.1);
-      transition: background 0.5s ease;
-    }
-
-    .vista-top {
-      position: relative;
-      z-index: 3;
-      padding: 20px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-
-    .weather-pill {
-      padding: 8px 13px;
-      border-radius: 999px;
-      background: rgba(251, 249, 244, 0.78);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(23, 28, 25, 0.1);
-      font-size: 12px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sun-orb {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff6e5, #e69d73);
-      box-shadow: 0 0 42px rgba(200, 90, 50, 0.28);
-      transform: translate3d(calc(var(--px) * 0.5), calc(var(--py) * 0.5), 0);
+      justify-content: center;
+      gap: clamp(12px, 1.8vw, 22px);
+      transform: translate3d(var(--px), 0, 0);
       transition: transform 0.25s ease-out;
     }
 
-    .mountain-svg {
-      position: absolute;
-      inset: 0;
+    .frame-card {
+      position: relative;
+      width: clamp(165px, 17vw, 228px);
+      background: var(--cream);
+      color: var(--charcoal);
+      padding: 10px 10px 14px;
+      border-radius: 8px;
+      box-shadow: 0 26px 55px rgba(10, 6, 8, 0.45);
+      cursor: pointer;
+      transform: rotate(var(--rot, 0deg)) translateY(var(--ty, 0px));
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .frame-card:hover,
+    .frame-card.active {
+      transform: rotate(0deg) translateY(-16px) scale(1.06);
+      z-index: 5;
+      box-shadow: 0 34px 70px rgba(0, 0, 0, 0.58), 0 0 0 2px #fff;
+    }
+
+    .frame-art {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .frame-art svg {
       width: 100%;
       height: 100%;
-      pointer-events: none;
+      display: block;
     }
 
-    .layer-far { fill: var(--mtn-far); transition: fill 0.5s ease, transform 0.25s ease-out; transform: translate3d(calc(var(--px) * 0.35), 0, 0); }
-    .layer-mid { fill: var(--mtn-mid); transition: fill 0.5s ease, transform 0.25s ease-out; transform: translate3d(calc(var(--px) * 0.7), 0, 0); }
-    .layer-near { fill: var(--mtn-near); transition: fill 0.5s ease, transform 0.25s ease-out; transform: translate3d(calc(var(--px) * 1.1), 0, 0); }
-
-    .altitude-pin {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    .frame-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
     }
 
-    .telemetry-bar {
-      position: relative;
-      z-index: 3;
-      margin: 18px;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: rgba(251, 249, 244, 0.88);
+    .frame-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .frame-alt {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #a64334;
+    }
+
+    .frame-sub {
+      font-size: 11px;
+      color: #6b5e5b;
+      margin-top: 2px;
+    }
+
+    /* Editorial Bottom Bar */
+    .bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .telemetry-strip {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(16, 10, 12, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(16px);
-      border: 1px solid rgba(23, 28, 25, 0.12);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
     }
 
-    .t-k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
-    .t-v { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 3px; color: var(--ink); }
-
-    @media (max-width: 900px) {
-      .stage { grid-template-columns: 1fr; }
-      .vista-card { min-height: 400px; }
+    .t-k {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
     }
 
-    @media (max-width: 560px) {
-      .alt-card { grid-template-columns: 64px 1fr; }
-      .alt-rate { grid-column: 2; }
+    .t-v {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cta-block {
+      text-align: right;
+    }
+
+    .cta-block h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(28px, 3.6vw, 46px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-block h2 em {
+      font-style: italic;
+    }
+
+    .book-pill {
+      margin-top: 10px;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 20px;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .book-pill:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    @media (max-width: 860px) {
+      html, body { overflow-y: auto; }
+      .stage { min-height: 100vh; height: auto; gap: 22px; }
+      .film-strip { flex-wrap: wrap; }
+      .editorial-right p { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -352,193 +292,145 @@
   </style>
 </head>
 <body>
-  <main class="shell">
+  <div class="sky-backdrop"></div>
+
+  <svg class="mountain-horizon" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,420 L0,210 L180,120 L340,195 L540,70 L760,185 L980,95 L1210,175 L1440,115 L1440,420 Z" fill="rgba(18, 10, 14, 0.34)"/>
+    <path d="M0,420 L0,265 L240,175 L460,255 L700,145 L940,245 L1190,160 L1440,225 L1440,420 Z" fill="rgba(14, 8, 12, 0.62)"/>
+    <path d="M0,420 L0,335 L310,265 L610,330 L920,250 L1240,320 L1440,285 L1440,420 Z" fill="rgba(10, 6, 9, 0.88)"/>
+  </svg>
+
+  <main class="stage">
     <header class="topbar">
-      <div class="brand">
-        <div class="crest" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M3 18L10 7L15 14L18 10L21 18H3Z" stroke="#171c19" stroke-width="1.8" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-name">SOLSTICE // DOLOMITES</div>
-          <div class="coords">46.5405° N · 12.1357° E · SOUTH TYROL</div>
-        </div>
+      <div class="editorial-left">
+        <div class="kicker">SOLSTICE // DOLOMITES · 46.54° N</div>
+        <h1>Climb. Rest.<br />Breathe. Repeat.</h1>
       </div>
 
-      <div class="season-switch" role="tablist" aria-label="Season">
-        <button class="season-btn active" data-season="summer">Alpine Summer</button>
-        <button class="season-btn" data-season="winter">Winter Powder</button>
+      <div class="editorial-right">
+        <p>Four off-grid timber sanctuaries carved into the Pale di San Martino ridge. Select a film frame to inspect elevation telemetry.</p>
+        <div class="light-toggle" role="tablist" aria-label="Lighting">
+          <button class="light-btn active" data-light="alpenglow">Alpenglow Dusk</button>
+          <button class="light-btn" data-light="glacier">Glacier Dawn</button>
+        </div>
       </div>
     </header>
 
-    <section class="stage">
-      <div class="editorial">
-        <div>
-          <span class="eyebrow">High-Altitude Architectural Retreats</span>
-          <h1>Quiet timber cabins above the <em>cloud line.</em></h1>
-          <p class="lead">Three off-grid sanctuaries carved along the Pale di San Martino ridge. Select an elevation contour to inspect live trail telemetry and nightly availability.</p>
-        </div>
-
-        <div class="alt-list">
-          <button class="alt-card active" data-alt="valley">
-            <span class="alt-m">1,420m</span>
-            <div>
-              <div class="alt-name">Larch Valley Chalet</div>
-              <div class="alt-sub">Cedar sauna · Forest trailhead access</div>
-            </div>
-            <span class="alt-rate">€420/nt</span>
-          </button>
-
-          <button class="alt-card" data-alt="ridge">
-            <span class="alt-m">2,180m</span>
-            <div>
-              <div class="alt-name">Timber Ridge Pavilion</div>
-              <div class="alt-sub">Cantilevered glass deck · Wood-fired stove</div>
-            </div>
-            <span class="alt-rate">€590/nt</span>
-          </button>
-
-          <button class="alt-card" data-alt="glacier">
-            <span class="alt-m">2,840m</span>
-            <div>
-              <div class="alt-name">Glacier Refuge Observatory</div>
-              <div class="alt-sub">360° summit cupola · Private heli-drop</div>
-            </div>
-            <span class="alt-rate">€840/nt</span>
-          </button>
-        </div>
-
-        <div class="booking-dock">
-          <div class="stepper">
-            <span>Nights:</span>
-            <button class="step-btn" id="decNights" aria-label="Decrease nights">−</button>
-            <strong id="nightsVal" style="font-variant-numeric:tabular-nums">3</strong>
-            <button class="step-btn" id="incNights" aria-label="Increase nights">+</button>
+    <section class="reel-zone">
+      <div class="film-strip" id="filmStrip">
+        <article class="frame-card" data-key="larch" style="--rot:-5.5deg; --ty:12px;">
+          <div class="frame-art">
+            <svg viewBox="0 0 240 180">
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2b880"/><stop offset="100%" stop-color="#9e4747"/></linearGradient></defs>
+              <rect width="240" height="180" fill="url(#g1)"/>
+              <circle cx="175" cy="48" r="22" fill="#fff3d6" opacity="0.85"/>
+              <path d="M0,180 L0,115 L70,68 L140,118 L205,76 L240,104 L240,180 Z" fill="#4f2930"/>
+              <path d="M0,180 L0,138 L95,105 L175,142 L240,118 L240,180 Z" fill="#211417"/>
+            </svg>
           </div>
-          <div style="font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums;">
-            Total: <strong id="totalStay" style="color:var(--ink)">€1,260</strong>
+          <div class="frame-meta"><span class="frame-title">Larch Valley</span><span class="frame-alt">1,420m</span></div>
+          <div class="frame-sub">Cedar sauna · Forest trail</div>
+        </article>
+
+        <article class="frame-card active" data-key="ridge" style="--rot:-1.5deg; --ty:-8px;">
+          <div class="frame-art">
+            <svg viewBox="0 0 240 180">
+              <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e1c2b"/><stop offset="55%" stop-color="#b24a45"/><stop offset="100%" stop-color="#f3b67a"/></linearGradient></defs>
+              <rect width="240" height="180" fill="url(#g2)"/>
+              <path d="M0,180 L0,100 L60,48 L125,95 L182,36 L240,86 L240,180 Z" fill="#3b2029"/>
+              <path d="M0,180 L0,132 L84,96 L158,136 L240,108 L240,180 Z" fill="#181014"/>
+              <rect x="92" y="102" width="38" height="16" rx="2" fill="#ffe3b3"/>
+            </svg>
           </div>
-          <button class="reserve-btn" id="reserveBtn">Request Stay ↗</button>
-        </div>
+          <div class="frame-meta"><span class="frame-title">Timber Ridge</span><span class="frame-alt">2,180m</span></div>
+          <div class="frame-sub">Cantilever glass · Wood stove</div>
+        </article>
+
+        <article class="frame-card" data-key="glacier" style="--rot:3.5deg; --ty:6px;">
+          <div class="frame-art">
+            <svg viewBox="0 0 240 180">
+              <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d3547"/><stop offset="100%" stop-color="#96bcc9"/></linearGradient></defs>
+              <rect width="240" height="180" fill="url(#g3)"/>
+              <path d="M0,180 L0,108 L85,44 L152,102 L205,54 L240,90 L240,180 Z" fill="#46687a"/>
+              <path d="M85,44 L108,76 L72,82 Z" fill="#eef6f9"/>
+              <path d="M0,180 L0,142 L115,108 L240,138 L240,180 Z" fill="#16232e"/>
+            </svg>
+          </div>
+          <div class="frame-meta"><span class="frame-title">Glacier Cupola</span><span class="frame-alt">2,840m</span></div>
+          <div class="frame-sub">360° summit · Heli-drop</div>
+        </article>
+
+        <article class="frame-card" data-key="bivouac" style="--rot:-3.5deg; --ty:16px;">
+          <div class="frame-art">
+            <svg viewBox="0 0 240 180">
+              <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#191628"/><stop offset="100%" stop-color="#7c4c63"/></linearGradient></defs>
+              <rect width="240" height="180" fill="url(#g4)"/>
+              <circle cx="54" cy="42" r="2" fill="#fff"/><circle cx="118" cy="28" r="1.8" fill="#fff"/><circle cx="192" cy="46" r="2.2" fill="#fff"/>
+              <path d="M0,180 L0,118 L92,62 L166,112 L240,74 L240,180 Z" fill="#2c1f30"/>
+              <path d="M0,180 L0,148 L120,122 L240,145 L240,180 Z" fill="#120d16"/>
+            </svg>
+          </div>
+          <div class="frame-meta"><span class="frame-title">Starlight Bivouac</span><span class="frame-alt">3,110m</span></div>
+          <div class="frame-sub">Dark-sky ridge · 2 guests</div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="bottom-row">
+      <div class="telemetry-strip">
+        <div><div class="t-k">Sanctuary</div><div class="t-v" id="sName">Timber Ridge</div></div>
+        <div><div class="t-k">Elevation</div><div class="t-v" id="sAlt">2,180m</div></div>
+        <div><div class="t-k">Conditions</div><div class="t-v" id="sCond">11°C · Clear</div></div>
+        <div><div class="t-k">Nightly</div><div class="t-v" id="sRate">€590 / nt</div></div>
       </div>
 
-      <aside class="vista-card" id="vistaCard">
-        <div class="vista-top">
-          <div class="weather-pill" id="weatherPill">Clear Ridge · Visibility 38 km</div>
-          <div class="sun-orb" aria-hidden="true"></div>
-        </div>
-
-        <svg class="mountain-svg" viewBox="0 0 600 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <path class="layer-far" d="M-20,540 L-20,310 L95,215 L195,285 L315,175 L445,265 L540,200 L620,255 L620,540 Z"/>
-          <path class="layer-mid" d="M-20,540 L-20,365 L125,270 L240,340 L370,225 L495,320 L620,260 L620,540 Z"/>
-          <path class="layer-near" d="M-20,540 L-20,425 L145,355 L280,415 L430,335 L620,405 L620,540 Z"/>
-          <g class="altitude-pin" id="altPin" transform="translate(145, 345)">
-            <circle cx="0" cy="0" r="14" fill="rgba(200, 90, 50, 0.25)"/>
-            <circle cx="0" cy="0" r="6" fill="#c85a32" stroke="#fbf9f4" stroke-width="2.5"/>
-          </g>
-        </svg>
-
-        <div class="telemetry-bar">
-          <div>
-            <div class="t-k">Temperature</div>
-            <div class="t-v" id="tTemp">11° C</div>
-          </div>
-          <div>
-            <div class="t-k" id="tCondLabel">Trail Surface</div>
-            <div class="t-v" id="tCond">Dry Granite</div>
-          </div>
-          <div>
-            <div class="t-k">Ridge Wind</div>
-            <div class="t-v" id="tWind">9 km/h</div>
-          </div>
-        </div>
-      </aside>
-    </section>
+      <div class="cta-block">
+        <h2>Above the <em>cloud line.</em></h2>
+        <button class="book-pill" id="bookBtn">Reserve Timber Ridge ↗</button>
+      </div>
+    </footer>
   </main>
 
   <script>
-    const ALTITUDES = {
-      valley: {
-        rate: 420,
-        pin: [145, 355],
-        summer: { temp: '14° C', condLabel: 'Trail Surface', cond: 'Dry Pine', wind: '6 km/h', pill: 'Golden Meadow · Visibility 42 km' },
-        winter: { temp: '-3° C', condLabel: 'Snowpack', cond: '85 cm', wind: '11 km/h', pill: 'Light Flurries · Fresh Track' }
-      },
-      ridge: {
-        rate: 590,
-        pin: [370, 225],
-        summer: { temp: '11° C', condLabel: 'Trail Surface', cond: 'Dry Granite', wind: '9 km/h', pill: 'Clear Ridge · Visibility 38 km' },
-        winter: { temp: '-7° C', condLabel: 'Snowpack', cond: '142 cm', wind: '16 km/h', pill: 'Crisp Sun · Deep Powder' }
-      },
-      glacier: {
-        rate: 840,
-        pin: [315, 175],
-        summer: { temp: '4° C', condLabel: 'Trail Surface', cond: 'Firm Firn', wind: '18 km/h', pill: 'Above Cloud Line · 360° Sun' },
-        winter: { temp: '-12° C', condLabel: 'Snowpack', cond: '215 cm', wind: '24 km/h', pill: 'Bluebird Summit · Heli Open' }
-      }
+    const CABINS = {
+      larch: { name: 'Larch Valley', alt: '1,420m', cond: '14°C · Pine Trail', rate: '€420 / nt' },
+      ridge: { name: 'Timber Ridge', alt: '2,180m', cond: '11°C · Clear', rate: '€590 / nt' },
+      glacier: { name: 'Glacier Cupola', alt: '2,840m', cond: '-4°C · Firm Firn', rate: '€840 / nt' },
+      bivouac: { name: 'Starlight Bivouac', alt: '3,110m', cond: '-8°C · Dark Sky', rate: '€980 / nt' }
     };
 
-    let activeAlt = 'valley';
-    let season = 'summer';
-    let nights = 3;
-
-    function syncUI() {
-      const data = ALTITUDES[activeAlt];
-      const wx = data[season];
-      document.getElementById('weatherPill').textContent = wx.pill;
-      document.getElementById('tTemp').textContent = wx.temp;
-      document.getElementById('tCondLabel').textContent = wx.condLabel;
-      document.getElementById('tCond').textContent = wx.cond;
-      document.getElementById('tWind').textContent = wx.wind;
-      document.getElementById('altPin').setAttribute('transform', `translate(${data.pin[0]}, ${data.pin[1]})`);
-      document.getElementById('nightsVal').textContent = nights;
-      document.getElementById('totalStay').textContent = `€${(data.rate * nights).toLocaleString('en-US')}`;
-    }
-
-    document.querySelectorAll('.alt-card').forEach(card => {
+    const cards = [...document.querySelectorAll('.frame-card')];
+    cards.forEach(card => {
       card.addEventListener('click', () => {
-        document.querySelectorAll('.alt-card').forEach(c => c.classList.remove('active'));
+        cards.forEach(c => c.classList.remove('active'));
         card.classList.add('active');
-        activeAlt = card.dataset.alt;
-        syncUI();
+        const c = CABINS[card.dataset.key];
+        document.getElementById('sName').textContent = c.name;
+        document.getElementById('sAlt').textContent = c.alt;
+        document.getElementById('sCond').textContent = c.cond;
+        document.getElementById('sRate').textContent = c.rate;
+        document.getElementById('bookBtn').textContent = `Reserve ${c.name} ↗`;
       });
     });
 
-    document.querySelectorAll('.season-btn').forEach(btn => {
+    document.querySelectorAll('.light-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.light-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        season = btn.dataset.season;
-        document.body.classList.toggle('season-winter', season === 'winter');
-        syncUI();
+        document.body.classList.toggle('mode-glacier', btn.dataset.light === 'glacier');
       });
     });
 
-    document.getElementById('incNights').addEventListener('click', () => {
-      nights = Math.min(14, nights + 1);
-      syncUI();
-    });
-
-    document.getElementById('decNights').addEventListener('click', () => {
-      nights = Math.max(1, nights - 1);
-      syncUI();
-    });
-
-    document.getElementById('reserveBtn').addEventListener('click', e => {
+    document.getElementById('bookBtn').addEventListener('click', e => {
+      const prev = e.target.textContent;
       e.target.textContent = 'Dates Held ✓';
-      setTimeout(() => { e.target.textContent = 'Request Stay ↗'; }, 2200);
+      setTimeout(() => { e.target.textContent = prev; }, 1800);
     });
 
-    document.getElementById('vistaCard').addEventListener('pointermove', e => {
-      const r = e.currentTarget.getBoundingClientRect();
-      const dx = ((e.clientX - r.left) / r.width - 0.5) * 18;
-      const dy = ((e.clientY - r.top) / r.height - 0.5) * 12;
-      document.documentElement.style.setProperty('--px', `${dx.toFixed(1)}px`);
-      document.documentElement.style.setProperty('--py', `${dy.toFixed(1)}px`);
+    window.addEventListener('pointermove', e => {
+      const offset = ((e.clientX / window.innerWidth) - 0.5) * -28;
+      document.documentElement.style.setProperty('--px', `${offset.toFixed(1)}px`);
     });
-
-    syncUI();
   </script>
 </body>
 </html>

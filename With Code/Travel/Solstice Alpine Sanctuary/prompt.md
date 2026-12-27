@@ -1,17 +1,16 @@
-# Solstice Alpine Sanctuary — Editorial Travel & Elevation Showcase Prompt
+# Solstice Alpine Sanctuary — Alpenglow Film-Strip Travel Hero Prompt
 
-Build a warm daylight editorial travel booking experience called **SOLSTICE // DOLOMITES** pairing typographic storytelling with an interactive layered mountain vista and altitude telemetry card.
+Build a full-bleed atmospheric Dolomites hospitality hero called **SOLSTICE // DOLOMITES**, combining an alpenglow mountain horizon with an interactive tilted photographic film-strip selector.
 
 ## Visual Direction
-- **Canvas:** Warm limestone alabaster `#f5f1e8` paired with crisp ivory paper cards (`#fbf9f4`), deep pine-charcoal `#171c19` ink, burnt sienna `#c85a32`, and alpine sage `#3f6156` accents.
-- **Typography:** High-contrast editorial serif headline (`Georgia`) with italic sage emphasis paired with geometric sans labels and monospace elevation coordinates (`46.5405° N · 12.1357° E`).
+- **Canvas:** Full-bleed warm alpenglow sky gradient (`#221218` → `#7d3138` → `#d87b56`) layered behind a 3-plane mountain ridge silhouette, with a one-click `Glacier Dawn` slate-blue lighting mode.
+- **Tilted Film-Strip Cards:** Four cream-bordered polaroid/contact-sheet frames (`Larch Valley 1,420m`, `Timber Ridge 2,180m`, `Glacier Cupola 2,840m`, `Starlight Bivouac 3,110m`) arranged at natural staggered angles with custom illustrated SVG alpine vistas.
+- **Typography:** Bold grotesque Swiss kicker (`Climb. Rest. Breathe. Repeat.`) paired with a bottom-right editorial serif display line (`Above the cloud line.`).
 
 ## Layout & Interactions
-1. **Editorial Header:** Brand crest, geographic coordinate readout, and a `Summer / Winter` season switcher that shifts the sky gradient, layered SVG ridge palette, and live weather telemetry.
-2. **Altitude Sanctuary Selector:** Three clickable elevation cards (`1,420m Larch Valley Chalet`, `2,180m Timber Ridge Pavilion`, `2,840m Glacier Refuge Observatory`) that update nightly rates, live weather metrics, and glide the SVG elevation pin along the ridge silhouette.
-3. **Interactive Stay Dock:** Night count stepper (`1–14 nights`) with live total calculation and reservation hold state.
-4. **Panoramic Vista Card:** Pointer-reactive 3-layer SVG Dolomite parallax scene with sun orb and translucent glass telemetry bar (`Temperature`, `Snowpack / Trail Surface`, `Ridge Wind`).
+1. **Lighting Switcher:** Top-right pill toggles between `Alpenglow Dusk` and `Glacier Dawn` sky palettes.
+2. **Interactive Film Reel:** Pointer movement gently glides the film strip horizontally (`--px`); clicking or hovering any tilted frame snaps it upright with spring lift and updates the glass telemetry strip (`Sanctuary`, `Elevation`, `Conditions`, `Nightly`) and CTA label.
 
 ## Technical Constraints
-- Self-contained standalone HTML with inline CSS, inline SVG mountain silhouettes, and vanilla JS.
-- Responsive stack on viewports `<= 900px` and `<= 560px` with `prefers-reduced-motion` support.
+- Self-contained standalone HTML with inline CSS, inline SVG mountain illustrations, and vanilla JS.
+- Responsive layout with `prefers-reduced-motion` support.
