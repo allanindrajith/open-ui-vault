@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen Sculpture Pavilion — Spatial Architectural Gallery</title>
+  <style>
+    :root {
+      --stone: #e9e2d6;
+      --stone-deep: #c9beab;
+      --ink: #1c1916;
+      --muted: #655e54;
+      --gold: #a97c46;
+      --px: 0px;
+      --py: 0px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .gallery-room {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(600px circle at 50% 24%, rgba(255, 250, 240, 0.9), transparent 65%),
+        linear-gradient(180deg, #efe9de 0%, #dcd3c2 58%, #b8ab96 100%);
+    }
+
+    svg.arches {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      transform: translate3d(calc(var(--px) * 0.4), calc(var(--py) * 0.3), 0);
+      transition: transform 0.2s ease-out;
+    }
+
+    canvas#sculpture {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hud {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .wing-pills {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(28, 25, 22, 0.08);
+      border: 1px solid rgba(28, 25, 22, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    .wing-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wing-btn.active {
+      background: var(--ink);
+      color: var(--stone);
+    }
+
+    .bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .placard {
+      width: min(350px, 100%);
+      padding: 20px 22px;
+      border-radius: 20px;
+      background: rgba(251, 248, 242, 0.8);
+      border: 1px solid rgba(28, 25, 22, 0.14);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 50px rgba(45, 36, 24, 0.14);
+    }
+
+    .pl-k {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .pl-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 400;
+      margin-top: 6px;
+    }
+
+    .pl-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .pl-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(28, 25, 22, 0.1);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .room-title {
+      text-align: right;
+    }
+
+    .room-title h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(32px, 4.2vw, 54px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .room-title h1 em { font-style: italic; color: var(--gold); }
+
+    @media (max-width: 720px) {
+      .room-title { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery-room"></div>
+
+  <svg class="arches" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M180,900 L180,340 A220,220 0 0,1 620,340 L620,900" fill="none" stroke="rgba(28,25,22,0.08)" stroke-width="2"/>
+    <path d="M500,900 L500,280 A220,220 0 0,1 940,280 L940,900" fill="rgba(255,252,245,0.34)" stroke="rgba(28,25,22,0.1)" stroke-width="2"/>
+    <path d="M820,900 L820,340 A220,220 0 0,1 1260,340 L1260,900" fill="none" stroke="rgba(28,25,22,0.08)" stroke-width="2"/>
+    <!-- Pedestal -->
+    <polygon points="620,650 820,650 845,900 595,900" fill="#d8cebc" stroke="rgba(28,25,22,0.14)"/>
+    <polygon points="620,650 820,650 795,625 645,625" fill="#f3ede1" stroke="rgba(28,25,22,0.14)"/>
+  </svg>
+
+  <canvas id="sculpture"></canvas>
+
+  <main class="hud">
+    <header class="topbar">
+      <div class="brand">LUMEN // PAVILION</div>
+      <div class="wing-pills" role="tablist" aria-label="Sculpture Exhibit">
+        <button class="wing-btn active" data-work="torus">01 · Kinetic Torus</button>
+        <button class="wing-btn" data-work="octa">02 · Travertine Prism</button>
+        <button class="wing-btn" data-work="ribbon">03 · Mobius Arch</button>
+      </div>
+      <div class="brand" style="color:var(--muted)">WING IV · NORTH</div>
+    </header>
+
+    <footer class="bottom-row">
+      <aside class="placard">
+        <div class="pl-k" id="plNum">EXHIBIT 01 · 2026</div>
+        <h2 class="pl-title" id="plTitle">Kinetic Torus Study</h2>
+        <p class="pl-desc" id="plDesc">Continuous bronze-wire torus suspended under north skylight. Move pointer to orbit the sculpture in real-time 3D perspective.</p>
+        <div class="pl-meta">
+          <span id="plMat">Brushed Bronze</span>
+          <span style="color:var(--gold)">Interactive 3D</span>
+        </div>
+      </aside>
+
+      <div class="room-title">
+        <h1>Spatial form<br />in <em>quiet light.</em></h1>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const WORKS = {
+      torus: { num: 'EXHIBIT 01 · 2026', title: 'Kinetic Torus Study', desc: 'Continuous bronze-wire torus suspended under north skylight. Move pointer to orbit the sculpture in real-time 3D perspective.', mat: 'Brushed Bronze' },
+      octa: { num: 'EXHIBIT 02 · 2026', title: 'Travertine Prism', desc: 'Faceted architectural polyhedron balancing classical museum symmetry with generative rotation.', mat: 'Honed Limestone' },
+      ribbon: { num: 'EXHIBIT 03 · 2026', title: 'Mobius Arch', desc: 'Single-surface golden-ratio ribbon twisting through a sunlit travertine atrium.', mat: 'Cast Brass' }
+    };
+
+    const canvas = document.getElementById('sculpture');
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let work = 'torus';
+    let t = 0.5;
+    let mx = 0, my = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function project(x, y, z, w, h) {
+      const rx = t * 0.45 + my * 0.9;
+      const ry = t * 0.65 + mx * 1.2;
+      const y1 = y * Math.cos(rx) - z * Math.sin(rx);
+      const z1 = y * Math.sin(rx) + z * Math.cos(rx);
+      const x2 = x * Math.cos(ry) + z1 * Math.sin(ry);
+      const z2 = -x * Math.sin(ry) + z1 * Math.cos(ry);
+      const scale = 520 / (520 + z2);
+      return { sx: w * 0.5 + x2 * scale, sy: h * 0.44 + y1 * scale, z: z2, scale };
+    }
+
+    function draw() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const pts = [];
+      if (work === 'torus') {
+        for (let u = 0; u < Math.PI * 2; u += 0.24) {
+          for (let v = 0; v < Math.PI * 2; v += 0.36) {
+            const R = 112, r = 46;
+            const x = (R + r * Math.cos(v)) * Math.cos(u);
+            const y = (R + r * Math.cos(v)) * Math.sin(u);
+            const z = r * Math.sin(v);
+            pts.push(project(x, y, z, w, h));
+          }
+        }
+      } else if (work === 'octa') {
+        for (let i = 0; i < 160; i++) {
+          const phi = Math.acos(1 - 2 * (i + 0.5) / 160);
+          const th = Math.PI * (1 + Math.sqrt(5)) * i;
+          const R = 135;
+          pts.push(project(R * Math.sin(phi) * Math.cos(th), R * Math.cos(phi), R * Math.sin(phi) * Math.sin(th), w, h));
+        }
+      } else {
+        for (let u = 0; u < Math.PI * 2; u += 0.09) {
+          for (let v = -1; v <= 1; v += 0.45) {
+            const R = 120;
+            const x = (R + v * 36 * Math.cos(u / 2)) * Math.cos(u);
+            const y = (R + v * 36 * Math.cos(u / 2)) * Math.sin(u);
+            const z = v * 36 * Math.sin(u / 2);
+            pts.push(project(x, y, z, w, h));
+          }
+        }
+      }
+
+      pts.sort((a, b) => b.z - a.z);
+      for (const p of pts) {
+        const alpha = Math.max(0.18, Math.min(0.92, 0.65 - p.z / 320));
+        const rad = Math.max(2, 5.2 * p.scale);
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+        ctx.fillStyle = p.z < 0 ? `rgba(169, 124, 70, ${alpha.toFixed(2)})` : `rgba(42, 36, 30, ${alpha.toFixed(2)})`;
+        ctx.fill();
+      }
+
+      if (!reduced) {
+        t += 0.012;
+        requestAnimationFrame(draw);
+      }
+    }
+
+    document.querySelectorAll('.wing-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wing-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        work = btn.dataset.work;
+        const m = WORKS[work];
+        document.getElementById('plNum').textContent = m.num;
+        document.getElementById('plTitle').textContent = m.title;
+        document.getElementById('plDesc').textContent = m.desc;
+        document.getElementById('plMat').textContent = m.mat;
+      });
+    });
+
+    window.addEventListener('pointermove', e => {
+      mx = (e.clientX / window.innerWidth) - 0.5;
+      my = (e.clientY / window.innerHeight) - 0.5;
+      document.documentElement.style.setProperty('--px', `${(mx * -26).toFixed(1)}px`);
+      document.documentElement.style.setProperty('--py', `${(my * -18).toFixed(1)}px`);
+    });
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monolith Acoustic Orb — 3D Spatial Audio Hero</title>
+  <style>
+    :root {
+      --bg: #0a090b;
+      --ink: #f6f4f0;
+      --muted: #9a9490;
+      --accent: #e5b887;
+      --accent-2: #8c5a3c;
+      --rx: 0deg;
+      --ry: 0deg;
+    }
+
+    body.eq-vinyl { --accent: #f59e0b; --accent-2: #92400e; }
+    body.eq-sub { --accent: #38bdf8; --accent-2: #1d4ed8; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    canvas#soundfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .eq-pills {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+    }
+
+    .eq-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .eq-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+    }
+
+    .center {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      perspective: 1100px;
+    }
+
+    .orb-assembly {
+      width: min(300px, 60vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      position: relative;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.15s ease-out;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.28), transparent 36%),
+        radial-gradient(circle at 68% 72%, rgba(0, 0, 0, 0.85), transparent 55%),
+        radial-gradient(circle at 50% 50%, #2a2422 0%, #121011 65%, #070607 100%);
+      box-shadow:
+        0 40px 90px rgba(0, 0, 0, 0.85),
+        inset 0 2px 3px rgba(255, 255, 255, 0.22),
+        0 0 80px rgba(229, 184, 135, 0.18);
+      display: grid;
+      place-items: center;
+    }
+
+    .orb-mesh {
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        radial-gradient(circle at 38% 34%, rgba(229, 184, 135, 0.25), #090809 70%);
+      background-size: 9px 9px, 100% 100%;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 12px 26px rgba(0, 0, 0, 0.8);
+    }
+
+    .orb-core {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, var(--accent) 55%, var(--accent-2));
+      box-shadow: 0 0 36px var(--accent);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(34px, 4.4vw, 56px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+    }
+
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .spec-strip {
+      display: flex;
+      gap: 24px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(16px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sk { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+    .sv { font-size: 15px; font-weight: 800; margin-top: 3px; }
+
+    @media (max-width: 720px) {
+      .spec-strip { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="soundfield"></canvas>
+
+  <main class="shell">
+    <header class="nav">
+      <div class="brand">MONOLITH // ACOUSTICS</div>
+      <div class="eq-pills" role="tablist" aria-label="Acoustic Profile">
+        <button class="eq-btn active" data-eq="studio">Studio Reference</button>
+        <button class="eq-btn" data-eq="vinyl">Vinyl Warmth</button>
+        <button class="eq-btn" data-eq="sub">Sub Field</button>
+      </div>
+      <div class="brand" style="color:var(--muted)" id="hzLabel">38 HZ — 42 KHZ</div>
+    </header>
+
+    <section class="center">
+      <div class="orb-assembly">
+        <div class="orb-mesh">
+          <div class="orb-core"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      <div>
+        <h1>Hear the room<br /><em>come alive.</em></h1>
+      </div>
+      <div class="spec-strip">
+        <div><div class="sk">Drivers</div><div class="sv">Coaxial 360°</div></div>
+        <div><div class="sk">Peak SPL</div><div class="sv" id="splVal">108 dB</div></div>
+        <div><div class="sk">Profile</div><div class="sv" id="profVal" style="color:var(--accent)">Reference</div></div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('soundfield');
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const PROFILES = {
+      studio: { rgb: '229, 184, 135', amp: 14, freq: 6, spl: '108 dB', label: 'Reference' },
+      vinyl: { rgb: '245, 158, 11', amp: 22, freq: 4, spl: '104 dB', label: 'Analog Warm' },
+      sub: { rgb: '56, 189, 248', amp: 30, freq: 8, spl: '114 dB', label: 'Deep Sub' }
+    };
+
+    let eq = 'studio';
+    let t = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.48;
+      const p = PROFILES[eq];
+
+      for (let ring = 0; ring < 9; ring++) {
+        const baseR = 165 + ring * 44;
+        ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.08) {
+          const wave = Math.sin(a * p.freq + t * 1.4 + ring * 0.7) * (p.amp * (0.4 + ring * 0.1));
+          const r = baseR + wave;
+          const x = cx + Math.cos(a) * r;
+          const y = cy + Math.sin(a) * r;
+          if (a === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = `rgba(${p.rgb}, ${(0.28 - ring * 0.025).toFixed(3)})`;
+        ctx.lineWidth = ring % 2 === 0 ? 1.5 : 0.8;
+        ctx.stroke();
+      }
+
+      if (!reduced) {
+        t += 0.018;
+        requestAnimationFrame(draw);
+      }
+    }
+
+    document.querySelectorAll('.eq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.eq-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        eq = btn.dataset.eq;
+        document.body.className = eq === 'studio' ? '' : `eq-${eq}`;
+        document.getElementById('splVal').textContent = PROFILES[eq].spl;
+        document.getElementById('profVal').textContent = PROFILES[eq].label;
+      });
+    });
+
+    window.addEventListener('pointermove', e => {
+      const nx = (e.clientX / window.innerWidth) - 0.5;
+      const ny = (e.clientY / window.innerHeight) - 0.5;
+      document.documentElement.style.setProperty('--ry', `${(nx * 24).toFixed(1)}deg`);
+      document.documentElement.style.setProperty('--rx', `${(-ny * 20).toFixed(1)}deg`);
+    });
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>

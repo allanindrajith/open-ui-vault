@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Botanica Atelier — Luxury Editorial Ecommerce Hero</title>
+  <style>
+    :root {
+      --bg-1: #5a1226;
+      --bg-2: #9b2242;
+      --bg-3: #d94e6a;
+      --ink: #fff6f2;
+      --muted: rgba(255, 246, 242, 0.75);
+      --gold: #f5d6a7;
+    }
+
+    body.scent-cedar {
+      --bg-1: #1f2e28;
+      --bg-2: #3b5949;
+      --bg-3: #6c8f78;
+    }
+
+    body.scent-saffron {
+      --bg-1: #4a210f;
+      --bg-2: #9c4a1d;
+      --bg-3: #d9843b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg-1);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(660px circle at 56% 48%, var(--bg-3), transparent 62%),
+        linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-1) 100%);
+      transition: background 0.55s ease;
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .bag-btn {
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 380px) minmax(0, 0.85fr);
+      align-items: center;
+      gap: 24px;
+    }
+
+    .left-copy .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .left-copy h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(42px, 5.2vw, 72px);
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+    }
+
+    .left-copy h1 em { font-style: italic; color: var(--gold); }
+
+    .left-copy p {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 34ch;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .add-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 24px;
+      background: var(--ink);
+      color: #2b0912;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .add-btn:hover { transform: translateY(-2px); }
+
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+    }
+
+    /* Sculptural Flacon Centerpiece */
+    .flacon-wrap {
+      display: grid;
+      place-items: center;
+      animation: floatBottle 5s ease-in-out infinite;
+    }
+
+    @keyframes floatBottle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .flacon-wrap svg {
+      width: min(320px, 75vw);
+      height: auto;
+      filter: drop-shadow(0 36px 55px rgba(20, 4, 10, 0.55));
+    }
+
+    /* Right Scent Switcher */
+    .scent-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-self: end;
+      width: min(280px, 100%);
+    }
+
+    .scent-card {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--ink);
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      transition: all 0.22s ease;
+    }
+
+    .scent-card:hover { transform: translateX(-4px); }
+    .scent-card.active {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--gold);
+    }
+
+    .sc-num { font-size: 10px; letter-spacing: 0.14em; color: var(--gold); font-weight: 700; }
+    .sc-name { font-family: Georgia, serif; font-size: 17px; margin-top: 3px; }
+    .sc-notes { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      html, body { overflow-y: auto; }
+      .stage { height: auto; min-height: 100vh; gap: 24px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .left-copy p { margin-inline: auto; }
+      .cta-row { justify-content: center; }
+      .scent-stack { justify-self: center; }
+      .nav-links { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flacon-wrap { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="atmosphere"></div>
+
+  <main class="stage">
+    <header class="nav">
+      <div class="brand">Velvet Botanica</div>
+      <nav class="nav-links" aria-label="Primary">
+        <span>Extracts</span>
+        <span>Botanicals</span>
+        <span>Atelier</span>
+      </nav>
+      <button class="bag-btn" id="bagBtn">Bag (0)</button>
+    </header>
+
+    <section class="hero-grid">
+      <div class="left-copy">
+        <div class="kicker" id="edKicker">EDITION 01 · EXTRAIT DE PARFUM</div>
+        <h1>Made to be<br /><em>kept.</em></h1>
+        <p id="scentCopy">Cold-macerated wild crimson fig, crushed Damascus rose petals, and warm amber resin bottled in hand-blown fluted glass.</p>
+        <div class="cta-row">
+          <button class="add-btn" id="addBtn">Add to Bag</button>
+          <span class="price" id="priceVal">€185 · 100ml</span>
+        </div>
+      </div>
+
+      <div class="flacon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 320 420" fill="none">
+          <defs>
+            <linearGradient id="glassBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#1a050b" stop-opacity="0.5"/>
+            </linearGradient>
+            <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f7dfb8"/>
+              <stop offset="50%" stop-color="#c99a5b"/>
+              <stop offset="100%" stop-color="#f5d6a7"/>
+            </linearGradient>
+          </defs>
+          <!-- Botanical halo petals -->
+          <circle cx="160" cy="230" r="126" fill="rgba(255,255,255,0.06)" stroke="rgba(245,214,167,0.28)" stroke-dasharray="3 6"/>
+          <!-- Cap -->
+          <rect x="122" y="42" width="76" height="58" rx="14" fill="url(#capGrad)"/>
+          <rect x="136" y="100" width="48" height="22" rx="4" fill="#e6c38d"/>
+          <!-- Fluted Bottle -->
+          <rect x="64" y="122" width="192" height="254" rx="44" fill="url(#glassBody)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+          <line x1="104" y1="130" x2="104" y2="368" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+          <line x1="216" y1="130" x2="216" y2="368" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
+          <!-- Cream Label -->
+          <rect x="94" y="182" width="132" height="134" rx="12" fill="#fff7f0"/>
+          <text x="160" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#5a1226" letter-spacing="2">VELVET</text>
+          <text x="160" y="246" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="21" fill="#2b0912" id="bottleTitle">Crimson Fig</text>
+          <line x1="126" y1="264" x2="194" y2="264" stroke="#c99a5b" stroke-width="1"/>
+          <text x="160" y="286" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#7a4c56" letter-spacing="2">100ML · GRASSE</text>
+        </svg>
+      </div>
+
+      <div class="scent-stack">
+        <button class="scent-card active" data-scent="fig">
+          <div class="sc-num">01 · SIGNATURE</div>
+          <div class="sc-name">Crimson Fig</div>
+          <div class="sc-notes">Wild fig · Damascus rose · Amber</div>
+        </button>
+        <button class="scent-card" data-scent="cedar">
+          <div class="sc-num">02 · FOREST</div>
+          <div class="sc-name">Smoked Cedar</div>
+          <div class="sc-notes">Hinoki bark · Moss · Vetiver</div>
+        </button>
+        <button class="scent-card" data-scent="saffron">
+          <div class="sc-num">03 · SPICE</div>
+          <div class="sc-name">Saffron Ember</div>
+          <div class="sc-notes">Red saffron · Cardamom · Oud</div>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>01 / 03 · SMALL-BATCH EXTRACTS</span>
+      <span>COMPLIMENTARY SAMPLE VIAL INCLUDED</span>
+    </footer>
+  </main>
+
+  <script>
+    const SCENTS = {
+      fig: { title: 'Crimson Fig', kicker: 'EDITION 01 · EXTRAIT DE PARFUM', copy: 'Cold-macerated wild crimson fig, crushed Damascus rose petals, and warm amber resin bottled in hand-blown fluted glass.', price: '€185 · 100ml' },
+      cedar: { title: 'Smoked Cedar', kicker: 'EDITION 02 · FOREST RESERVE', copy: 'Charred Japanese hinoki wood, rain-soaked oakmoss, and crisp highland vetiver distilled in copper alembics.', price: '€210 · 100ml' },
+      saffron: { title: 'Saffron Ember', kicker: 'EDITION 03 · SPICE ARCHIVE', copy: 'Hand-harvested red saffron threads folded over toasted green cardamom and velvety smoked oud.', price: '€230 · 100ml' }
+    };
+
+    let bagCount = 0;
+
+    document.querySelectorAll('.scent-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.scent-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        const key = card.dataset.scent;
+        const s = SCENTS[key];
+        document.body.className = key === 'fig' ? '' : `scent-${key}`;
+        document.getElementById('edKicker').textContent = s.kicker;
+        document.getElementById('scentCopy').textContent = s.copy;
+        document.getElementById('priceVal').textContent = s.price;
+        document.getElementById('bottleTitle').textContent = s.title;
+      });
+    });
+
+    document.getElementById('addBtn').addEventListener('click', () => {
+      bagCount++;
+      document.getElementById('bagBtn').textContent = `Bag (${bagCount})`;
+      const btn = document.getElementById('addBtn');
+      btn.textContent = 'Added ✓';
+      setTimeout(() => { btn.textContent = 'Add to Bag'; }, 1200);
+    });
+  </script>
+</body>
+</html>

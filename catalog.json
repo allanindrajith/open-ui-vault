@@ -1,8 +1,8 @@
 {
-  "crawled_at": "2026-12-27T20:02:14.047Z",
+  "crawled_at": "2026-12-27T20:08:57.170Z",
   "source": "https://motionsites.ai/",
-  "total_free_items": 381,
-  "succeeded": 381,
+  "total_free_items": 386,
+  "succeeded": 386,
   "failed": 0,
   "items": [
     {
@@ -10265,6 +10265,141 @@
       "has_prompt": true,
       "source_url": "https://itsallan.me/work/?tab=gallery&design=travel%2Fsolstice-alpine-sanctuary",
       "main_category": "Travel",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "monolith-acoustic-orb",
+      "title": "Monolith Acoustic Orb",
+      "category": "3D",
+      "normalized_category": "3D",
+      "folder": "With Code/3D/Monolith Acoustic Orb",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-27T20:08:57.170Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/3d--monolith-acoustic-orb.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=3d%2Fmonolith-acoustic-orb",
+      "main_category": "3D",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "velvet-botanica-atelier",
+      "title": "Velvet Botanica Atelier",
+      "category": "Ecommerce",
+      "normalized_category": "Ecommerce",
+      "folder": "With Code/Ecommerce/Velvet Botanica Atelier",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-27T20:08:57.170Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/ecommerce--velvet-botanica-atelier.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=ecommerce%2Fvelvet-botanica-atelier",
+      "main_category": "Ecommerce",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "kuro-film-lab",
+      "title": "Kuro Film Lab",
+      "category": "Agency",
+      "normalized_category": "Agency",
+      "folder": "With Code/Agency/Kuro Film Lab",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-27T20:08:57.170Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/agency--kuro-film-lab.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=agency%2Fkuro-film-lab",
+      "main_category": "Agency",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "lumen-sculpture-pavilion",
+      "title": "Lumen Sculpture Pavilion",
+      "category": "Creative",
+      "normalized_category": "Creative",
+      "folder": "With Code/Creative/Lumen Sculpture Pavilion",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-27T20:08:57.170Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/creative--lumen-sculpture-pavilion.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=creative%2Flumen-sculpture-pavilion",
+      "main_category": "Creative",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "chroma-silk-studio",
+      "title": "Chroma Silk Studio",
+      "category": "Fashion",
+      "normalized_category": "Fashion",
+      "folder": "With Code/Fashion/Chroma Silk Studio",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-27T20:08:57.170Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/fashion--chroma-silk-studio.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=fashion%2Fchroma-silk-studio",
+      "main_category": "Fashion",
       "content_bucket": "With Code"
     }
   ],
