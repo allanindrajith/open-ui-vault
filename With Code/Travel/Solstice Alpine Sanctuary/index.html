@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solstice Alpine Sanctuary — Editorial Travel Experience</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fbf9f4;
+      --ink: #171c19;
+      --muted: #616862;
+      --border: rgba(23, 28, 25, 0.12);
+      --terracotta: #c85a32;
+      --sage: #3f6156;
+      --sky-top: #dce8e6;
+      --sky-bot: #f5e9dc;
+      --mtn-far: #b8c6c0;
+      --mtn-mid: #7d968e;
+      --mtn-near: #334942;
+      --px: 0px;
+      --py: 0px;
+    }
+
+    body.season-winter {
+      --sky-top: #d7e3ee;
+      --sky-bot: #f3efe8;
+      --mtn-far: #c3d1de;
+      --mtn-mid: #8fa4b8;
+      --mtn-near: #2c3e4c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      max-width: 1220px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 22px clamp(18px, 3.5vw, 38px) 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Editorial Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .crest {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(23, 28, 25, 0.22);
+      background: var(--paper);
+    }
+
+    .brand-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .coords {
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: var(--muted);
+    }
+
+    .season-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(23, 28, 25, 0.06);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .season-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .season-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Main Split Stage */
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      gap: clamp(22px, 3.6vw, 44px);
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .editorial {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(38px, 4.6vw, 60px);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin-top: 10px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--sage);
+    }
+
+    .lead {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 50ch;
+      margin-top: 12px;
+    }
+
+    /* Altitude Selector Cards */
+    .alt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .alt-card {
+      text-align: left;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .alt-card:hover {
+      transform: translateX(4px);
+      border-color: rgba(23, 28, 25, 0.28);
+    }
+
+    .alt-card.active {
+      border-color: var(--terracotta);
+      box-shadow: 0 10px 24px rgba(200, 90, 50, 0.12);
+    }
+
+    .alt-m {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .alt-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .alt-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .alt-rate { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+    /* Reservation Dock */
+    .booking-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reserve-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 20px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.18s ease;
+    }
+
+    .reserve-btn:hover {
+      background: var(--terracotta);
+      transform: translateY(-1px);
+    }
+
+    /* Right Panoramic Telemetry Card */
+    .vista-card {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--sky-top), var(--sky-bot));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 520px;
+      box-shadow: 0 24px 50px rgba(23, 28, 25, 0.1);
+      transition: background 0.5s ease;
+    }
+
+    .vista-top {
+      position: relative;
+      z-index: 3;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .weather-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(251, 249, 244, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(23, 28, 25, 0.1);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sun-orb {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff6e5, #e69d73);
+      box-shadow: 0 0 42px rgba(200, 90, 50, 0.28);
+      transform: translate3d(calc(var(--px) * 0.5), calc(var(--py) * 0.5), 0);
+      transition: transform 0.25s ease-out;
+    }
+
+    .mountain-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .layer-far { fill: var(--mtn-far); transition: fill 0.5s ease, transform 0.25s ease-out; transform: translate3d(calc(var(--px) * 0.35), 0, 0); }
+    .layer-mid { fill: var(--mtn-mid); transition: fill 0.5s ease, transform 0.25s ease-out; transform: translate3d(calc(var(--px) * 0.7), 0, 0); }
+    .layer-near { fill: var(--mtn-near); transition: fill 0.5s ease, transform 0.25s ease-out; transform: translate3d(calc(var(--px) * 1.1), 0, 0); }
+
+    .altitude-pin {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .telemetry-bar {
+      position: relative;
+      z-index: 3;
+      margin: 18px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(251, 249, 244, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(23, 28, 25, 0.12);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .t-k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .t-v { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 3px; color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .stage { grid-template-columns: 1fr; }
+      .vista-card { min-height: 400px; }
+    }
+
+    @media (max-width: 560px) {
+      .alt-card { grid-template-columns: 64px 1fr; }
+      .alt-rate { grid-column: 2; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="crest" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M3 18L10 7L15 14L18 10L21 18H3Z" stroke="#171c19" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">SOLSTICE // DOLOMITES</div>
+          <div class="coords">46.5405° N · 12.1357° E · SOUTH TYROL</div>
+        </div>
+      </div>
+
+      <div class="season-switch" role="tablist" aria-label="Season">
+        <button class="season-btn active" data-season="summer">Alpine Summer</button>
+        <button class="season-btn" data-season="winter">Winter Powder</button>
+      </div>
+    </header>
+
+    <section class="stage">
+      <div class="editorial">
+        <div>
+          <span class="eyebrow">High-Altitude Architectural Retreats</span>
+          <h1>Quiet timber cabins above the <em>cloud line.</em></h1>
+          <p class="lead">Three off-grid sanctuaries carved along the Pale di San Martino ridge. Select an elevation contour to inspect live trail telemetry and nightly availability.</p>
+        </div>
+
+        <div class="alt-list">
+          <button class="alt-card active" data-alt="valley">
+            <span class="alt-m">1,420m</span>
+            <div>
+              <div class="alt-name">Larch Valley Chalet</div>
+              <div class="alt-sub">Cedar sauna · Forest trailhead access</div>
+            </div>
+            <span class="alt-rate">€420/nt</span>
+          </button>
+
+          <button class="alt-card" data-alt="ridge">
+            <span class="alt-m">2,180m</span>
+            <div>
+              <div class="alt-name">Timber Ridge Pavilion</div>
+              <div class="alt-sub">Cantilevered glass deck · Wood-fired stove</div>
+            </div>
+            <span class="alt-rate">€590/nt</span>
+          </button>
+
+          <button class="alt-card" data-alt="glacier">
+            <span class="alt-m">2,840m</span>
+            <div>
+              <div class="alt-name">Glacier Refuge Observatory</div>
+              <div class="alt-sub">360° summit cupola · Private heli-drop</div>
+            </div>
+            <span class="alt-rate">€840/nt</span>
+          </button>
+        </div>
+
+        <div class="booking-dock">
+          <div class="stepper">
+            <span>Nights:</span>
+            <button class="step-btn" id="decNights" aria-label="Decrease nights">−</button>
+            <strong id="nightsVal" style="font-variant-numeric:tabular-nums">3</strong>
+            <button class="step-btn" id="incNights" aria-label="Increase nights">+</button>
+          </div>
+          <div style="font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums;">
+            Total: <strong id="totalStay" style="color:var(--ink)">€1,260</strong>
+          </div>
+          <button class="reserve-btn" id="reserveBtn">Request Stay ↗</button>
+        </div>
+      </div>
+
+      <aside class="vista-card" id="vistaCard">
+        <div class="vista-top">
+          <div class="weather-pill" id="weatherPill">Clear Ridge · Visibility 38 km</div>
+          <div class="sun-orb" aria-hidden="true"></div>
+        </div>
+
+        <svg class="mountain-svg" viewBox="0 0 600 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path class="layer-far" d="M-20,540 L-20,310 L95,215 L195,285 L315,175 L445,265 L540,200 L620,255 L620,540 Z"/>
+          <path class="layer-mid" d="M-20,540 L-20,365 L125,270 L240,340 L370,225 L495,320 L620,260 L620,540 Z"/>
+          <path class="layer-near" d="M-20,540 L-20,425 L145,355 L280,415 L430,335 L620,405 L620,540 Z"/>
+          <g class="altitude-pin" id="altPin" transform="translate(145, 345)">
+            <circle cx="0" cy="0" r="14" fill="rgba(200, 90, 50, 0.25)"/>
+            <circle cx="0" cy="0" r="6" fill="#c85a32" stroke="#fbf9f4" stroke-width="2.5"/>
+          </g>
+        </svg>
+
+        <div class="telemetry-bar">
+          <div>
+            <div class="t-k">Temperature</div>
+            <div class="t-v" id="tTemp">11° C</div>
+          </div>
+          <div>
+            <div class="t-k" id="tCondLabel">Trail Surface</div>
+            <div class="t-v" id="tCond">Dry Granite</div>
+          </div>
+          <div>
+            <div class="t-k">Ridge Wind</div>
+            <div class="t-v" id="tWind">9 km/h</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const ALTITUDES = {
+      valley: {
+        rate: 420,
+        pin: [145, 355],
+        summer: { temp: '14° C', condLabel: 'Trail Surface', cond: 'Dry Pine', wind: '6 km/h', pill: 'Golden Meadow · Visibility 42 km' },
+        winter: { temp: '-3° C', condLabel: 'Snowpack', cond: '85 cm', wind: '11 km/h', pill: 'Light Flurries · Fresh Track' }
+      },
+      ridge: {
+        rate: 590,
+        pin: [370, 225],
+        summer: { temp: '11° C', condLabel: 'Trail Surface', cond: 'Dry Granite', wind: '9 km/h', pill: 'Clear Ridge · Visibility 38 km' },
+        winter: { temp: '-7° C', condLabel: 'Snowpack', cond: '142 cm', wind: '16 km/h', pill: 'Crisp Sun · Deep Powder' }
+      },
+      glacier: {
+        rate: 840,
+        pin: [315, 175],
+        summer: { temp: '4° C', condLabel: 'Trail Surface', cond: 'Firm Firn', wind: '18 km/h', pill: 'Above Cloud Line · 360° Sun' },
+        winter: { temp: '-12° C', condLabel: 'Snowpack', cond: '215 cm', wind: '24 km/h', pill: 'Bluebird Summit · Heli Open' }
+      }
+    };
+
+    let activeAlt = 'valley';
+    let season = 'summer';
+    let nights = 3;
+
+    function syncUI() {
+      const data = ALTITUDES[activeAlt];
+      const wx = data[season];
+      document.getElementById('weatherPill').textContent = wx.pill;
+      document.getElementById('tTemp').textContent = wx.temp;
+      document.getElementById('tCondLabel').textContent = wx.condLabel;
+      document.getElementById('tCond').textContent = wx.cond;
+      document.getElementById('tWind').textContent = wx.wind;
+      document.getElementById('altPin').setAttribute('transform', `translate(${data.pin[0]}, ${data.pin[1]})`);
+      document.getElementById('nightsVal').textContent = nights;
+      document.getElementById('totalStay').textContent = `€${(data.rate * nights).toLocaleString('en-US')}`;
+    }
+
+    document.querySelectorAll('.alt-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.alt-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        activeAlt = card.dataset.alt;
+        syncUI();
+      });
+    });
+
+    document.querySelectorAll('.season-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        season = btn.dataset.season;
+        document.body.classList.toggle('season-winter', season === 'winter');
+        syncUI();
+      });
+    });
+
+    document.getElementById('incNights').addEventListener('click', () => {
+      nights = Math.min(14, nights + 1);
+      syncUI();
+    });
+
+    document.getElementById('decNights').addEventListener('click', () => {
+      nights = Math.max(1, nights - 1);
+      syncUI();
+    });
+
+    document.getElementById('reserveBtn').addEventListener('click', e => {
+      e.target.textContent = 'Dates Held ✓';
+      setTimeout(() => { e.target.textContent = 'Request Stay ↗'; }, 2200);
+    });
+
+    document.getElementById('vistaCard').addEventListener('pointermove', e => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / r.width - 0.5) * 18;
+      const dy = ((e.clientY - r.top) / r.height - 0.5) * 12;
+      document.documentElement.style.setProperty('--px', `${dx.toFixed(1)}px`);
+      document.documentElement.style.setProperty('--py', `${dy.toFixed(1)}px`);
+    });
+
+    syncUI();
+  </script>
+</body>
+</html>

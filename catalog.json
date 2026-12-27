@@ -1,8 +1,8 @@
 {
-  "crawled_at": "2026-12-21T12:08:45.922Z",
+  "crawled_at": "2026-12-27T19:56:48.720Z",
   "source": "https://motionsites.ai/",
-  "total_free_items": 378,
-  "succeeded": 378,
+  "total_free_items": 381,
+  "succeeded": 381,
   "failed": 0,
   "items": [
     {
@@ -10184,6 +10184,87 @@
       "has_prompt": true,
       "source_url": "https://itsallan.me/work/?tab=gallery&design=interactive%2Fkinetic-variable-foundry",
       "main_category": "Interactive",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "prism-treasury-command",
+      "title": "Prism Treasury Command",
+      "category": "Fintech",
+      "normalized_category": "Fintech",
+      "folder": "With Code/Fintech/Prism Treasury Command",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-27T19:56:48.720Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/fintech--prism-treasury-command.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=fintech%2Fprism-treasury-command",
+      "main_category": "Fintech",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "vesper-agentic-canvas",
+      "title": "Vesper Agentic Canvas",
+      "category": "AI",
+      "normalized_category": "AI",
+      "folder": "With Code/AI/Vesper Agentic Canvas",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-27T19:56:48.720Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/ai--vesper-agentic-canvas.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=ai%2Fvesper-agentic-canvas",
+      "main_category": "AI",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "solstice-alpine-sanctuary",
+      "title": "Solstice Alpine Sanctuary",
+      "category": "Travel",
+      "normalized_category": "Travel",
+      "folder": "With Code/Travel/Solstice Alpine Sanctuary",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-27T19:56:48.720Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/travel--solstice-alpine-sanctuary.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=travel%2Fsolstice-alpine-sanctuary",
+      "main_category": "Travel",
       "content_bucket": "With Code"
     }
   ],
