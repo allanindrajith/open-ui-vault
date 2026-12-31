@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marea Tidal Observatory — Interactive Bathymetric Ocean Canvas</title>
+  <style>
+    :root {
+      --bg-deep: #061217;
+      --bg-mid: #0b242c;
+      --ink: #eef5f4;
+      --muted: rgba(238, 245, 244, 0.64);
+      --teal: #4fd1c5;
+      --brass: #e8c987;
+      --line: rgba(238, 245, 244, 0.14);
+      --glass: rgba(8, 24, 30, 0.62);
+    }
+
+    body.sea-spring {
+      --bg-deep: #07161e;
+      --bg-mid: #10323f;
+      --teal: #5eead4;
+      --brass: #f6d58e;
+    }
+
+    body.sea-storm {
+      --bg-deep: #090e18;
+      --bg-mid: #18273e;
+      --teal: #7dd3fc;
+      --brass: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg-deep);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    canvas#bathymetry {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      cursor: crosshair;
+    }
+
+    .hud {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: clamp(18px, 2.8vw, 32px) clamp(20px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud button, .hud input {
+      pointer-events: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .station-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .beacon-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 14px var(--teal);
+    }
+
+    .coord-pill {
+      color: var(--brass);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 201, 135, 0.3);
+      background: rgba(232, 201, 135, 0.08);
+    }
+
+    .sea-pills {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .sea-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sea-btn.active {
+      background: var(--teal);
+      color: #051318;
+    }
+
+    .center-editorial {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin: auto 0;
+    }
+
+    .title-block {
+      max-width: 580px;
+    }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(44px, 6.4vw, 84px);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      font-weight: 850;
+      margin-bottom: 16px;
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 span {
+      display: block;
+      font-weight: 300;
+      font-style: italic;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--brass);
+    }
+
+    .caption {
+      max-width: 440px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .telemetry-card {
+      width: min(320px, 100%);
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      display: grid;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .buoy-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .buoy-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--teal);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-k {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .compass-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .bottom-deck {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .buoy-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .buoy-btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .buoy-btn.active {
+      border-color: var(--teal);
+      background: rgba(79, 209, 197, 0.14);
+      color: var(--ink);
+    }
+
+    .swell-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 120px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(238, 245, 244, 0.2);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--brass);
+      border: 2px solid #061217;
+    }
+
+    @media (max-width: 900px) {
+      html, body { overflow: auto; }
+      .hud { height: auto; min-height: 100vh; gap: 24px; }
+      .center-editorial { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body class="sea-slack">
+  <canvas id="bathymetry"></canvas>
+
+  <main class="hud">
+    <header class="topbar">
+      <div class="station-id">
+        <span class="beacon-dot"></span>
+        <span>MAREA // OCEAN OBSERVATORY</span>
+        <span class="coord-pill" id="coordReadout">45.2°N · 04.8°W</span>
+      </div>
+
+      <div class="sea-pills" role="tablist" aria-label="Ocean State">
+        <button class="sea-btn active" data-sea="slack" type="button">Slack Tide</button>
+        <button class="sea-btn" data-sea="spring" type="button">Spring Swell</button>
+        <button class="sea-btn" data-sea="storm" type="button">Abyssal Storm</button>
+      </div>
+    </header>
+
+    <section class="center-editorial">
+      <div class="title-block">
+        <div class="eyebrow">BATHYMETRIC SONAR &amp; SWELL FIELD</div>
+        <h1>Depth Sounding <span>in Motion.</span></h1>
+        <p class="caption">
+          Real-time continental shelf contour synthesis. Move across the sea chart to send acoustic ripples through 26 depth isolines and inspect live North Atlantic drift buoys.
+        </p>
+      </div>
+
+      <aside class="telemetry-card">
+        <div class="card-top">
+          <span class="buoy-name" id="buoyName">Biscay Continental Shelf</span>
+          <span class="buoy-code" id="buoyCode">BUOY B-01</span>
+        </div>
+        <div class="stats-grid">
+          <div>
+            <div class="stat-k">DEPTH</div>
+            <div class="stat-v" id="statDepth">2,410 m</div>
+          </div>
+          <div>
+            <div class="stat-k">SWELL</div>
+            <div class="stat-v" id="statSwell">1.8 m</div>
+          </div>
+          <div>
+            <div class="stat-k">PERIOD</div>
+            <div class="stat-v" id="statPeriod">11.4 s</div>
+          </div>
+        </div>
+        <div class="compass-row">
+          <span id="tidePhase">LUNAR +2.4m RISING</span>
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            <circle cx="13" cy="13" r="11" fill="none" stroke="rgba(238,245,244,0.28)" stroke-width="1" />
+            <path id="compassNeedle" d="M13 4 L16 14 L13 12 L10 14 Z" fill="#e8c987" transform="rotate(34 13 13)" />
+          </svg>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="bottom-deck">
+      <div class="buoy-list" role="tablist" aria-label="Buoy Stations">
+        <button class="buoy-btn active" data-buoy="0" type="button">01 BISCAY</button>
+        <button class="buoy-btn" data-buoy="1" type="button">02 AZORES</button>
+        <button class="buoy-btn" data-buoy="2" type="button">03 FAROE</button>
+        <button class="buoy-btn" data-buoy="3" type="button">04 DOGGER</button>
+      </div>
+
+      <div class="swell-ctrl">
+        <span>SWELL GAIN</span>
+        <input id="gainSlider" type="range" min="40" max="220" value="110" aria-label="Swell Gain" />
+        <span id="gainVal">1.10x</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('bathymetry');
+      const ctx = canvas.getContext('2d');
+      const gainSlider = document.getElementById('gainSlider');
+      const gainVal = document.getElementById('gainVal');
+
+      const buoys = [
+        { name: 'Biscay Continental Shelf', code: 'BUOY B-01', coord: '45.2°N · 04.8°W', depth: '2,410 m', swell: '1.8 m', period: '11.4 s', tide: 'LUNAR +2.4m RISING', angle: 34, x: 0.62, y: 0.44 },
+        { name: 'Azores Mid-Atlantic Ridge', code: 'BUOY A-02', coord: '38.7°N · 27.2°W', depth: '3,890 m', swell: '2.9 m', period: '13.8 s', tide: 'LUNAR +1.9m HIGH', angle: 112, x: 0.44, y: 0.58 },
+        { name: 'Faroe-Shetland Channel', code: 'BUOY F-03', coord: '61.4°N · 05.6°W', depth: '1,180 m', swell: '3.6 m', period: '10.2 s', tide: 'LUNAR +3.1m SURGE', angle: 215, x: 0.72, y: 0.34 },
+        { name: 'Dogger Bank Shoal', code: 'BUOY D-04', coord: '54.7°N · 02.4°E', depth: '42 m', swell: '1.1 m', period: '7.6 s', tide: 'LUNAR +0.8m EBB', angle: 302, x: 0.54, y: 0.48 }
+      ];
+
+      const seaStates = {
+        slack: { cls: 'sea-slack', speed: 0.014, amp: 20, lineColor: '79, 209, 197', bgTop: '#061217', bgBot: '#0b242c' },
+        spring: { cls: 'sea-spring', speed: 0.022, amp: 32, lineColor: '94, 234, 212', bgTop: '#07161e', bgBot: '#10323f' },
+        storm: { cls: 'sea-storm', speed: 0.036, amp: 48, lineColor: '125, 211, 252', bgTop: '#090e18', bgBot: '#18273e' }
+      };
+
+      let activeSea = 'slack';
+      let activeBuoy = 0;
+      let t = 0;
+      let pointer = { x: -999, y: -999, active: false };
+      let focus = { x: buoys[0].x, y: buoys[0].y };
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function selectBuoy(idx) {
+        activeBuoy = idx;
+        const b = buoys[idx];
+        document.getElementById('buoyName').textContent = b.name;
+        document.getElementById('buoyCode').textContent = b.code;
+        document.getElementById('coordReadout').textContent = b.coord;
+        document.getElementById('statDepth').textContent = b.depth;
+        document.getElementById('statSwell').textContent = b.swell;
+        document.getElementById('statPeriod').textContent = b.period;
+        document.getElementById('tidePhase').textContent = b.tide;
+        document.getElementById('compassNeedle').setAttribute('transform', `rotate(${b.angle} 13 13)`);
+        document.querySelectorAll('.buoy-btn').forEach((btn, i) => btn.classList.toggle('active', i === idx));
+      }
+
+      document.querySelectorAll('.sea-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sea-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeSea = btn.dataset.sea;
+          document.body.className = seaStates[activeSea].cls;
+        });
+      });
+
+      document.querySelectorAll('.buoy-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectBuoy(Number(btn.dataset.buoy)));
+      });
+
+      gainSlider.addEventListener('input', () => {
+        gainVal.textContent = `${(Number(gainSlider.value) / 100).toFixed(2)}x`;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      });
+
+      window.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      function render() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const sea = seaStates[activeSea];
+        const gain = Number(gainSlider.value) / 100;
+
+        // Smoothly glide focal buoy target
+        const targetBuoy = buoys[activeBuoy];
+        focus.x += (targetBuoy.x - focus.x) * 0.06;
+        focus.y += (targetBuoy.y - focus.y) * 0.06;
+
+        // Deep pelagic gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, sea.bgTop);
+        grad.addColorStop(1, sea.bgBot);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ambient sonar glow around active buoy
+        const bx = focus.x * w;
+        const by = focus.y * h;
+        const glow = ctx.createRadialGradient(bx, by, 10, bx, by, Math.min(w, h) * 0.44);
+        glow.addColorStop(0, `rgba(${sea.lineColor}, 0.22)`);
+        glow.addColorStop(0.5, `rgba(${sea.lineColor}, 0.06)`);
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // 26 Bathymetric contour wave lines
+        const lines = 26;
+        const stepX = 16;
+
+        for (let i = 0; i < lines; i++) {
+          const norm = i / (lines - 1);
+          const baseY = h * (0.14 + norm * 0.78);
+          const alpha = 0.09 + Math.sin(norm * Math.PI) * 0.34;
+          ctx.beginPath();
+          ctx.strokeStyle = i % 6 === 0
+            ? `rgba(232, 201, 135, ${alpha * 0.85})`
+            : `rgba(${sea.lineColor}, ${alpha})`;
+          ctx.lineWidth = i % 6 === 0 ? 1.5 : 1;
+
+          for (let x = -20; x <= w + 20; x += stepX) {
+            const nx = x / w;
+            const waveA = Math.sin(nx * 5.2 + t * 1.1 + i * 0.32) * sea.amp * gain;
+            const waveB = Math.cos(nx * 10.4 - t * 0.75 + i * 0.18) * (sea.amp * 0.42) * gain;
+
+            // Bathymetric ridge peak around focal buoy
+            const dxB = x - bx;
+            const dyB = baseY - by;
+            const distB = Math.hypot(dxB, dyB);
+            const ridge = Math.exp(-(distB * distB) / (2 * 145 * 145)) * -36 * gain;
+
+            // Pointer acoustic displacement
+            let ripple = 0;
+            if (pointer.active) {
+              const dxP = x - pointer.x;
+              const dyP = baseY - pointer.y;
+              const distP = Math.hypot(dxP, dyP);
+              if (distP < 220) {
+                ripple = Math.sin(distP * 0.055 - t * 4) * (1 - distP / 220) * 24;
+              }
+            }
+
+            const y = baseY + waveA + waveB + ridge + ripple;
+            if (x === -20) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // Expanding sonar reticle rings at active buoy
+        for (let r = 0; r < 3; r++) {
+          const pulse = ((t * 0.35 + r * 0.33) % 1);
+          const rad = 14 + pulse * 118;
+          ctx.beginPath();
+          ctx.arc(bx, by, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${sea.lineColor}, ${(1 - pulse) * 0.55})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+
+        // Draw all 4 buoy markers
+        buoys.forEach((b, idx) => {
+          const px = b.x * w;
+          const py = b.y * h;
+          const isSel = idx === activeBuoy;
+          ctx.beginPath();
+          ctx.arc(px, py, isSel ? 6 : 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = isSel ? '#e8c987' : `rgba(${sea.lineColor}, 0.7)`;
+          ctx.fill();
+
+          ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillStyle = isSel ? '#eef5f4' : 'rgba(238,245,244,0.55)';
+          ctx.fillText(b.code, px + 11, py + 3);
+        });
+
+        if (!reduced) t += sea.speed;
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      selectBuoy(0);
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

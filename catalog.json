@@ -1,8 +1,8 @@
 {
-  "crawled_at": "2026-12-27T20:08:57.170Z",
+  "crawled_at": "2026-12-31T08:03:52.153Z",
   "source": "https://motionsites.ai/",
-  "total_free_items": 386,
-  "succeeded": 386,
+  "total_free_items": 389,
+  "succeeded": 389,
   "failed": 0,
   "items": [
     {
@@ -10400,6 +10400,87 @@
       "has_prompt": true,
       "source_url": "https://itsallan.me/work/?tab=gallery&design=fashion%2Fchroma-silk-studio",
       "main_category": "Fashion",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "takt-field-synth",
+      "title": "Takt Field Synth",
+      "category": "Mobile Apps",
+      "normalized_category": "Mobile Apps",
+      "folder": "With Code/Mobile Apps/Takt Field Synth",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-31T08:03:52.153Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/mobile-apps--takt-field-synth.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=mobile-apps%2Ftakt-field-synth",
+      "main_category": "Mobile Apps",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "marea-tidal-observatory",
+      "title": "Marea Tidal Observatory",
+      "category": "Interactive",
+      "normalized_category": "Interactive",
+      "folder": "With Code/Interactive/Marea Tidal Observatory",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-31T08:03:52.153Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/interactive--marea-tidal-observatory.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=interactive%2Fmarea-tidal-observatory",
+      "main_category": "Interactive",
+      "content_bucket": "With Code"
+    },
+    {
+      "id": "helvetia-sovereign-mint",
+      "title": "Helvetia Sovereign Mint",
+      "category": "Fintech",
+      "normalized_category": "Fintech",
+      "folder": "With Code/Fintech/Helvetia Sovereign Mint",
+      "type": "hero",
+      "types": null,
+      "page_type": "hero",
+      "created_at": "2026-12-31T08:03:52.153Z",
+      "has_assets": false,
+      "asset_download_url": null,
+      "image_preview_url": "https://itsallan.me/Asset/ui-designs/thumbs/fintech--helvetia-sovereign-mint.webp",
+      "video_preview_url": null,
+      "section_names": [
+        "HTML Code"
+      ],
+      "saved_files": [
+        "prompt.md",
+        "index.html"
+      ],
+      "has_html": true,
+      "has_prompt": true,
+      "source_url": "https://itsallan.me/work/?tab=gallery&design=fintech%2Fhelvetia-sovereign-mint",
+      "main_category": "Fintech",
       "content_bucket": "With Code"
     }
   ],

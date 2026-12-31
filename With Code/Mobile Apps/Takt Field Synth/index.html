@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Takt Field Synth — Sculptural Mobile Audio Companion</title>
+  <style>
+    :root {
+      --bg: #f2ede3;
+      --bg-card: rgba(255, 253, 249, 0.72);
+      --ink: #171614;
+      --muted: #666057;
+      --line: rgba(23, 22, 20, 0.12);
+      --accent: #e84d2a;
+      --accent-soft: rgba(232, 77, 42, 0.12);
+      --chassis: #d6d0c4;
+      --chassis-dark: #b9b2a4;
+      --rx: 4deg;
+      --ry: -8deg;
+    }
+
+    body.engine-field {
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.12);
+    }
+
+    body.engine-chord {
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .studio-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(640px circle at 76% 42%, var(--accent-soft), transparent 62%),
+        radial-gradient(540px circle at 18% 82%, rgba(23, 22, 20, 0.05), transparent 65%),
+        linear-gradient(180deg, #f6f2ea 0%, #ebe4d7 100%);
+      transition: background 0.45s ease;
+    }
+
+    .studio-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(23, 22, 20, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 22, 20, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 55% 48%, black 35%, transparent 88%);
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(18px, 2.8vw, 32px) clamp(20px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .rev-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(23, 22, 20, 0.06);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spec-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .audio-toggle:hover { transform: translateY(-1px); }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: beat 1.1s infinite ease-in-out;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.65); opacity: 0.55; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(340px, 0.94fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 68px);
+      margin: auto 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow-bar {
+      width: 18px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(40px, 5.2vw, 68px);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      font-weight: 850;
+      margin-bottom: 18px;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+      transition: color 0.3s ease;
+    }
+
+    .lead {
+      max-width: 470px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .engine-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: rgba(23, 22, 20, 0.06);
+      border: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .engine-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .engine-btn.active {
+      background: #fffdf9;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(23, 22, 20, 0.08);
+    }
+
+    .tactile-console {
+      max-width: 470px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(23, 22, 20, 0.05);
+      backdrop-filter: blur(12px);
+      display: grid;
+      gap: 14px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .slider-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      min-width: 116px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(23, 22, 20, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fffdf9;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      border: 0;
+      background: var(--accent);
+      color: #fffdf9;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px var(--accent-soft);
+      transition: transform 0.18s ease, background 0.25s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Sculptural Mobile Hardware Rig */
+    .rig-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      min-height: 510px;
+    }
+
+    .phone-rig {
+      position: relative;
+      width: 288px;
+      height: 530px;
+      border-radius: 44px;
+      padding: 11px;
+      background: linear-gradient(145deg, #e7e2d8 0%, #c6bfb2 55%, #9f988b 100%);
+      box-shadow:
+        0 34px 70px rgba(23, 22, 20, 0.22),
+        0 8px 20px rgba(23, 22, 20, 0.12),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.18);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+    }
+
+    .phone-side-btn {
+      position: absolute;
+      right: -3px;
+      top: 138px;
+      width: 4px;
+      height: 56px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent);
+      transition: background 0.3s ease;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      background: #141413;
+      color: #f6f2ea;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .island {
+      width: 82px;
+      height: 22px;
+      margin: 0 auto 8px;
+      border-radius: 999px;
+      background: #060606;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8px;
+    }
+
+    .island-lens {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #38bdf8 0%, #111827 70%);
+    }
+
+    .app-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: rgba(246, 242, 234, 0.65);
+      letter-spacing: 0.08em;
+    }
+
+    .app-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f6f2ea;
+    }
+
+    .canvas-box {
+      position: relative;
+      flex: 1;
+      margin: 10px 0;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #1b1a18 0%, #10100f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    canvas#tapeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .transport {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .t-key {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #22211e;
+      color: #e8e2d6;
+      border-radius: 11px;
+      padding: 10px 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .t-key:hover { background: #2d2b27; transform: translateY(-1px); }
+    .t-key.rec { color: #fb7185; }
+    .t-key.active {
+      background: var(--accent);
+      color: #fffdf9;
+      border-color: transparent;
+    }
+
+    /* Sculptural Floating Companion Dial Puck */
+    .dial-puck {
+      position: absolute;
+      left: clamp(0px, 2vw, 26px);
+      bottom: 34px;
+      width: 126px;
+      height: 126px;
+      border-radius: 28px;
+      background: linear-gradient(155deg, #f8f5ee 0%, #dcd5c8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 24px 44px rgba(23, 22, 20, 0.18),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transform: translateZ(46px) rotateX(calc(var(--rx) * 0.6)) rotateY(calc(var(--ry) * 0.6));
+      transition: transform 0.16s ease-out;
+    }
+
+    .puck-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #b8b0a2, #ede8de, #9d9688, #ede8de, #b8b0a2);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(23, 22, 20, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    .puck-core {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #1d1c1a;
+      position: relative;
+      transition: transform 0.12s linear;
+    }
+
+    .puck-marker {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      width: 5px;
+      height: 12px;
+      margin-left: -2.5px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .puck-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .footer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .metrics {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .metrics strong { color: var(--ink); }
+
+    @media (max-width: 920px) {
+      html, body { overflow: auto; }
+      .stage { height: auto; min-height: 100vh; gap: 28px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .rig-wrap { min-height: 540px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot { animation: none; }
+      .phone-rig, .dial-puck { transition: none; transform: none; }
+    }
+  </style>
+</head>
+<body class="engine-tape">
+  <div class="studio-bg"></div>
+  <div class="studio-grid"></div>
+
+  <main class="stage">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand">TAKT // FIELD</span>
+        <span class="rev-tag">OS 4.2 · ALUMINUM</span>
+      </div>
+      <div class="top-actions">
+        <span class="spec-pill" id="engineStatus">48 kHz · 24-BIT TAPE</span>
+        <button class="audio-toggle" id="playToggle" type="button">
+          <span class="pulse-dot"></span>
+          <span id="playLabel">RUNNING</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-bar"></span>
+          <span id="eyebrowText">POCKET 4-TRACK TAPE SYNTHESIZER</span>
+        </div>
+        <h1>Pocket tape craft,<br /><em>sculpted</em> for touch.</h1>
+        <p class="lead">
+          An industrial field-recording and tape-loop mobile instrument. Blend warm analog flutter, granular clouds, and sub-millisecond hardware dial control right from your pocket.
+        </p>
+
+        <div class="engine-tabs" role="tablist" aria-label="Synthesis Engine">
+          <button class="engine-btn active" data-engine="tape" type="button">01 TAPE LOOP</button>
+          <button class="engine-btn" data-engine="field" type="button">02 GRANULAR</button>
+          <button class="engine-btn" data-engine="chord" type="button">03 FM CHORD</button>
+        </div>
+
+        <div class="tactile-console">
+          <div class="slider-row">
+            <span class="slider-label">FILTER CUTOFF</span>
+            <input id="cutoffSlider" type="range" min="18" max="100" value="64" aria-label="Filter Cutoff" />
+            <span class="readout" id="cutoffVal">4.8 kHz</span>
+          </div>
+          <div class="slider-row">
+            <span class="slider-label">TAPE FLUTTER</span>
+            <input id="flutterSlider" type="range" min="0" max="100" value="38" aria-label="Tape Flutter" />
+            <span class="readout" id="flutterVal">38%</span>
+          </div>
+          <div class="cta-row">
+            <button class="btn-primary" id="downloadBtn" type="button">Join iOS TestFlight</button>
+            <button class="btn-ghost" id="presetBtn" type="button">Randomize Patch</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rig-wrap" id="rigWrap">
+        <div class="phone-rig" id="phoneRig">
+          <span class="phone-side-btn"></span>
+          <div class="phone-screen">
+            <div>
+              <div class="island"><span class="island-lens"></span></div>
+              <div class="app-head">
+                <span id="screenMode">TRK 01 // TAPE</span>
+                <span class="app-badge" id="bpmReadout">118 BPM</span>
+              </div>
+            </div>
+
+            <div class="canvas-box">
+              <canvas id="tapeCanvas"></canvas>
+            </div>
+
+            <div class="transport">
+              <button class="t-key rec" data-key="rec" type="button">● REC</button>
+              <button class="t-key active" data-key="play" type="button">▶ PLAY</button>
+              <button class="t-key" data-key="loop" type="button">↺ LOOP</button>
+              <button class="t-key" data-key="sync" type="button">◈ SYNC</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dial-puck" id="dialPuck">
+          <div class="puck-ring">
+            <div class="puck-core" id="puckCore">
+              <span class="puck-marker"></span>
+            </div>
+          </div>
+          <span class="puck-label" id="puckLabel">DIAL // +64°</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-strip">
+      <div class="metrics">
+        <span>LATENCY <strong>1.4 ms</strong></span>
+        <span>ENGINE <strong id="footerEngine">DUAL REEL SATURATION</strong></span>
+        <span>BUILD <strong>iOS · iPadOS · AUv3</strong></span>
+      </div>
+      <span>DESIGNED FOR TACTILE FIELD MUSICIANS</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const body = document.body;
+      const rigWrap = document.getElementById('rigWrap');
+      const canvas = document.getElementById('tapeCanvas');
+      const ctx = canvas.getContext('2d');
+      const cutoffSlider = document.getElementById('cutoffSlider');
+      const flutterSlider = document.getElementById('flutterSlider');
+      const cutoffVal = document.getElementById('cutoffVal');
+      const flutterVal = document.getElementById('flutterVal');
+      const puckCore = document.getElementById('puckCore');
+      const puckLabel = document.getElementById('puckLabel');
+      const playToggle = document.getElementById('playToggle');
+      const playLabel = document.getElementById('playLabel');
+      const screenMode = document.getElementById('screenMode');
+      const bpmReadout = document.getElementById('bpmReadout');
+      const engineStatus = document.getElementById('engineStatus');
+      const footerEngine = document.getElementById('footerEngine');
+      const eyebrowText = document.getElementById('eyebrowText');
+
+      const engines = {
+        tape: {
+          cls: 'engine-tape',
+          accent: '#e84d2a',
+          mode: 'TRK 01 // TAPE',
+          bpm: '118 BPM',
+          status: '48 kHz · 24-BIT TAPE',
+          footer: 'DUAL REEL SATURATION',
+          eyebrow: 'POCKET 4-TRACK TAPE SYNTHESIZER',
+          freqMul: 1.0
+        },
+        field: {
+          cls: 'engine-field',
+          accent: '#0f766e',
+          mode: 'TRK 02 // GRAIN',
+          bpm: '94 BPM',
+          status: '96 kHz · SPATIAL CLOUD',
+          footer: 'MICRO-GRANULAR FIELD ENGINE',
+          eyebrow: 'SPATIAL GRANULAR SAMPLER & MIC',
+          freqMul: 1.6
+        },
+        chord: {
+          cls: 'engine-chord',
+          accent: '#2563eb',
+          mode: 'TRK 03 // CHORD',
+          bpm: '126 BPM',
+          status: '4-OP FM · POLYPHONIC',
+          footer: 'HARMONIC FM SYNTHESIS',
+          eyebrow: 'POLYPHONIC FM POCKET STUDIO',
+          freqMul: 2.2
+        }
+      };
+
+      let activeEngine = 'tape';
+      let isPlaying = true;
+      let phase = 0;
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function updateReadouts() {
+        const c = Number(cutoffSlider.value);
+        const f = Number(flutterSlider.value);
+        const khz = (0.4 + (c / 100) * 11.4).toFixed(1);
+        cutoffVal.textContent = `${khz} kHz`;
+        flutterVal.textContent = `${f}%`;
+        const deg = Math.round((c - 50) * 2.4);
+        puckCore.style.transform = `rotate(${deg}deg)`;
+        puckLabel.textContent = `DIAL // ${deg >= 0 ? '+' : ''}${deg}°`;
+      }
+
+      document.querySelectorAll('.engine-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.engine-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeEngine = btn.dataset.engine;
+          const cfg = engines[activeEngine];
+          body.className = cfg.cls;
+          screenMode.textContent = cfg.mode;
+          bpmReadout.textContent = cfg.bpm;
+          engineStatus.textContent = cfg.status;
+          footerEngine.textContent = cfg.footer;
+          eyebrowText.textContent = cfg.eyebrow;
+        });
+      });
+
+      document.querySelectorAll('.t-key').forEach(key => {
+        key.addEventListener('click', () => {
+          if (key.dataset.key === 'play') {
+            isPlaying = !isPlaying;
+            key.classList.toggle('active', isPlaying);
+            playLabel.textContent = isPlaying ? 'RUNNING' : 'PAUSED';
+          } else {
+            key.classList.toggle('active');
+          }
+        });
+      });
+
+      playToggle.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        playLabel.textContent = isPlaying ? 'RUNNING' : 'PAUSED';
+        const playKey = document.querySelector('[data-key="play"]');
+        if (playKey) playKey.classList.toggle('active', isPlaying);
+      });
+
+      document.getElementById('presetBtn').addEventListener('click', () => {
+        cutoffSlider.value = String(Math.floor(24 + Math.random() * 72));
+        flutterSlider.value = String(Math.floor(10 + Math.random() * 82));
+        updateReadouts();
+      });
+
+      document.getElementById('downloadBtn').addEventListener('click', (e) => {
+        e.target.textContent = 'Invite Link Copied ✓';
+        setTimeout(() => { e.target.textContent = 'Join iOS TestFlight'; }, 1800);
+      });
+
+      cutoffSlider.addEventListener('input', updateReadouts);
+      flutterSlider.addEventListener('input', updateReadouts);
+
+      if (!reduced) {
+        window.addEventListener('pointermove', (e) => {
+          const nx = (e.clientX / window.innerWidth) * 2 - 1;
+          const ny = (e.clientY / window.innerHeight) * 2 - 1;
+          rigWrap.style.setProperty('--ry', `${(nx * 11 - 6).toFixed(2)}deg`);
+          rigWrap.style.setProperty('--rx', `${(-ny * 9 + 3).toFixed(2)}deg`);
+        });
+      }
+
+      function drawReel(cx, cy, r, angle, accent) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+
+        // Outer magnetic tape coil
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#262420';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.stroke();
+
+        // Brushed inner flange
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2);
+        ctx.fillStyle = '#d4cec2';
+        ctx.fill();
+
+        // Three cutouts
+        for (let i = 0; i < 3; i++) {
+          const a = (i * Math.PI * 2) / 3;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.beginPath();
+          ctx.roundRect(-3.5, r * 0.2, 7, r * 0.3, 3);
+          ctx.fillStyle = '#141413';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Hub
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.17, 0, Math.PI * 2);
+        ctx.fillStyle = accent;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function render() {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) {
+          requestAnimationFrame(render);
+          return;
+        }
+
+        const cfg = engines[activeEngine];
+        const cutoff = Number(cutoffSlider.value) / 100;
+        const flutter = Number(flutterSlider.value) / 100;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle screen grid
+        ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+        ctx.lineWidth = 1;
+        for (let x = 20; x < w; x += 26) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+
+        // Dual tape reels in upper half
+        const reelY = h * 0.3;
+        const reelR = Math.min(w * 0.19, 44);
+        const lx = w * 0.28;
+        const rx = w * 0.72;
+
+        // Tape bridge ribbon
+        ctx.strokeStyle = cfg.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(lx - reelR * 0.2, reelY + reelR * 0.92);
+        ctx.quadraticCurveTo(w * 0.5, reelY + reelR * 1.32, rx + reelR * 0.2, reelY + reelR * 0.92);
+        ctx.stroke();
+
+        drawReel(lx, reelY, reelR, phase * 1.15, cfg.accent);
+        drawReel(rx, reelY, reelR * 0.92, phase * 1.28, '#f6f2ea');
+
+        // Live harmonic oscilloscope in lower half
+        const waveY = h * 0.72;
+        const amp = 18 + cutoff * 30;
+        const layers = 3;
+
+        for (let l = 0; l < layers; l++) {
+          ctx.beginPath();
+          ctx.strokeStyle = l === 0 ? cfg.accent : `rgba(246, 242, 234, ${0.42 - l * 0.12})`;
+          ctx.lineWidth = l === 0 ? 2.4 : 1.2;
+
+          for (let x = 12; x <= w - 12; x += 3) {
+            const t = (x - 12) / (w - 24);
+            const env = Math.sin(t * Math.PI);
+            const wobble = Math.sin(t * 14 * cfg.freqMul + phase * (1.8 + l * 0.35))
+              + flutter * 0.45 * Math.cos(t * 31 - phase * 2.7);
+            const y = waveY + wobble * amp * env * (1 - l * 0.2);
+            if (x === 12) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // Level meter pips
+        const bars = 14;
+        const barW = (w - 36) / bars;
+        for (let i = 0; i < bars; i++) {
+          const level = 0.25 + 0.7 * Math.abs(Math.sin(phase * 1.6 + i * 0.55)) * cutoff;
+          const bh = level * 22;
+          ctx.fillStyle = i > 10 ? cfg.accent : 'rgba(246, 242, 234, 0.28)';
+          ctx.fillRect(18 + i * barW, h - 18 - bh, barW - 3, bh);
+        }
+
+        if (isPlaying && !reduced) {
+          phase += 0.032 + flutter * 0.015;
+        }
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      updateReadouts();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

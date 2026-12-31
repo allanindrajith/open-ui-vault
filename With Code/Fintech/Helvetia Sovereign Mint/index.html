@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helvetia Sovereign Mint — Tactile Swiss Reserve &amp; Spatial Gallery</title>
+  <style>
+    :root {
+      --paper: #f4efe5;
+      --paper-card: #fbf8f1;
+      --forest: #102a22;
+      --ink: #17211d;
+      --muted: #5a655f;
+      --brass: #b68942;
+      --crimson: #9e2a2b;
+      --line: rgba(16, 42, 34, 0.16);
+      --mx: 0;
+      --my: 0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    canvas#guilloche {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .broadsheet {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: clamp(18px, 2.8vw, 30px) clamp(20px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mast-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .seal-badge {
+      padding: 3px 8px;
+      border: 1px solid var(--crimson);
+      color: var(--crimson);
+      font-size: 10px;
+      border-radius: 3px;
+    }
+
+    .asset-pills {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(16, 42, 34, 0.06);
+      border: 1px solid var(--line);
+    }
+
+    .asset-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .asset-btn.active {
+      background: var(--forest);
+      color: var(--paper);
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(380px, 1.06fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 64px);
+      margin: auto 0;
+    }
+
+    .issue-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--brass);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(40px, 4.9vw, 66px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: var(--forest);
+      margin-bottom: 18px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--brass);
+    }
+
+    .editorial-copy {
+      max-width: 450px;
+      font-size: 15px;
+      line-height: 1.58;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .ledger-table {
+      max-width: 450px;
+      border-top: 1px solid var(--forest);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .ledger-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 2px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+
+    .ledger-row:last-child { border-bottom: 0; }
+
+    .ledger-k {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ledger-v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-stamp {
+      border: 0;
+      background: var(--forest);
+      color: var(--paper);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .btn-stamp:hover {
+      transform: translateY(-2px);
+      background: #173a2f;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--forest);
+      background: transparent;
+      color: var(--forest);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Spatial Bullion & Certificate Gallery */
+    .spatial-stage {
+      position: relative;
+      height: 460px;
+      perspective: 1300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .plate {
+      position: absolute;
+      width: min(350px, 84%);
+      height: 410px;
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
+      transform-style: preserve-3d;
+      user-select: none;
+    }
+
+    .plate-gold {
+      background: linear-gradient(145deg, #f3dc9f 0%, #c89b4d 52%, #8e6728 100%);
+      color: #1f1709;
+      border: 1px solid rgba(255, 245, 214, 0.7);
+    }
+
+    .plate-note {
+      background: linear-gradient(155deg, #16372c 0%, #0d221b 100%);
+      color: #f4efe5;
+      border: 1px solid rgba(182, 137, 66, 0.5);
+    }
+
+    .plate-plat {
+      background: linear-gradient(145deg, #eef0f2 0%, #c3c8ce 52%, #8d959e 100%);
+      color: #15191e;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .plate[data-pos="front"] {
+      z-index: 3;
+      opacity: 1;
+      transform:
+        translate3d(calc(var(--mx) * 10px), calc(var(--my) * 8px), 40px)
+        rotateY(calc(var(--mx) * 7deg))
+        rotateX(calc(var(--my) * -6deg));
+      box-shadow: 0 32px 64px rgba(16, 42, 34, 0.24);
+    }
+
+    .plate[data-pos="back-left"] {
+      z-index: 2;
+      opacity: 0.84;
+      transform: translate3d(-96px, 18px, -70px) rotate(-6deg) scale(0.9);
+      box-shadow: 0 18px 36px rgba(16, 42, 34, 0.14);
+    }
+
+    .plate[data-pos="back-right"] {
+      z-index: 1;
+      opacity: 0.78;
+      transform: translate3d(96px, -14px, -110px) rotate(6deg) scale(0.86);
+      box-shadow: 0 18px 36px rgba(16, 42, 34, 0.14);
+    }
+
+    .plate-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .plate-emblem {
+      display: grid;
+      place-items: center;
+      margin: 12px 0;
+    }
+
+    .plate-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+
+    .plate-meta {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid currentColor;
+      opacity: 0.78;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+    }
+
+    .footer-rule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 940px) {
+      html, body { overflow: auto; }
+      .broadsheet { height: auto; min-height: 100vh; gap: 26px; }
+      .editorial-grid { grid-template-columns: 1fr; }
+      .spatial-stage { height: 420px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .plate { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="guilloche"></canvas>
+
+  <main class="broadsheet">
+    <header class="masthead">
+      <div class="mast-left">
+        <span>HELVETIA // ZÜRICH</span>
+        <span class="seal-badge">EST. 1898</span>
+      </div>
+
+      <div class="asset-pills" role="tablist" aria-label="Reserve Plates">
+        <button class="asset-btn active" data-asset="0" type="button">Gold 999.9</button>
+        <button class="asset-btn" data-asset="1" type="button">Treasury Note</button>
+        <button class="asset-btn" data-asset="2" type="button">Platinum Bar</button>
+      </div>
+    </header>
+
+    <section class="editorial-grid">
+      <div>
+        <div class="issue-tag" id="issueTag">RESERVE LOT 01 · SERIAL CH-9940-AU</div>
+        <h1>Tactile custody for <em>sovereign</em> reserves.</h1>
+        <p class="editorial-copy">
+          Physical alpine vaulting paired with cryptographic bearer certificates. Inspect milled bullion bars and intaglio treasury notes inside a tactile spatial archive.
+        </p>
+
+        <div class="ledger-table">
+          <div class="ledger-row">
+            <span class="ledger-k">SPECIMEN PURITY</span>
+            <span class="ledger-v" id="specPurity">999.9 FINE GOLD (24K)</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-k">VAULT CUSTODY</span>
+            <span class="ledger-v" id="specVault">GOTTHARD ALPINE BUNKER IV</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-k">SETTLEMENT WINDOW</span>
+            <span class="ledger-v" id="specWindow">T+0 INSTANT BEARER TRANSFER</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-stamp" id="auditBtn" type="button">Verify Assay Seal</button>
+          <button class="btn-outline" id="cycleBtn" type="button">Cycle Reserve Stack →</button>
+        </div>
+      </div>
+
+      <div class="spatial-stage" id="spatialStage">
+        <article class="plate plate-gold" data-idx="0" data-pos="front">
+          <div class="plate-head">
+            <span>AU 999.9 · CAST INGOT</span>
+            <span>NO. 00418</span>
+          </div>
+          <div class="plate-emblem">
+            <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+              <circle cx="66" cy="66" r="56" fill="none" stroke="rgba(31,23,9,0.35)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <circle cx="66" cy="66" r="42" fill="none" stroke="rgba(31,23,9,0.55)" stroke-width="1.5" />
+              <path d="M66 28 L74 58 L104 66 L74 74 L66 104 L58 74 L28 66 L58 58 Z" fill="none" stroke="#1f1709" stroke-width="1.6" />
+              <text x="66" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1f1709">1000g</text>
+            </svg>
+          </div>
+          <div>
+            <div class="plate-title">Helvetia Cast Gold</div>
+            <div class="plate-meta">
+              <span>ZÜRICH ASSAY</span>
+              <span>CHF 84,210</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate plate-note" data-idx="1" data-pos="back-left">
+          <div class="plate-head">
+            <span>INTAGLIO · BEARER BOND</span>
+            <span>SER. VII</span>
+          </div>
+          <div class="plate-emblem">
+            <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+              <rect x="18" y="28" width="96" height="76" rx="6" fill="none" stroke="rgba(182,137,66,0.7)" stroke-width="1.4" />
+              <circle cx="66" cy="66" r="26" fill="none" stroke="#b68942" stroke-width="1.4" />
+              <circle cx="66" cy="66" r="14" fill="none" stroke="rgba(244,239,229,0.5)" stroke-width="1" />
+              <text x="66" y="70" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#f4efe5">100K</text>
+            </svg>
+          </div>
+          <div>
+            <div class="plate-title">Sovereign Treasury Note</div>
+            <div class="plate-meta">
+              <span>4.15% YIELD</span>
+              <span>CHF 100,000</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="plate plate-plat" data-idx="2" data-pos="back-right">
+          <div class="plate-head">
+            <span>PT 999.5 · MILLED PLATE</span>
+            <span>NO. 08112</span>
+          </div>
+          <div class="plate-emblem">
+            <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+              <polygon points="66,18 110,44 110,88 66,114 22,88 22,44" fill="none" stroke="rgba(21,25,30,0.6)" stroke-width="1.5" />
+              <polygon points="66,32 96,50 96,82 66,100 36,82 36,50" fill="none" stroke="rgba(21,25,30,0.35)" stroke-width="1.2" />
+              <text x="66" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#15191e">500g</text>
+            </svg>
+          </div>
+          <div>
+            <div class="plate-title">Alpine Platinum Plate</div>
+            <div class="plate-meta">
+              <span>BERN REFINERY</span>
+              <span>CHF 15,640</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer-rule">
+      <span>ALLOCATED &amp; SEGREGATED · INDEPENDENT QUARTERLY AUDIT</span>
+      <span>CLICK ANY RESERVE PLATE TO INSPECT</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('guilloche');
+      const ctx = canvas.getContext('2d');
+      const plates = Array.from(document.querySelectorAll('.plate'));
+      const btns = Array.from(document.querySelectorAll('.asset-btn'));
+
+      const specs = [
+        {
+          issue: 'RESERVE LOT 01 · SERIAL CH-9940-AU',
+          purity: '999.9 FINE GOLD (24K)',
+          vault: 'GOTTHARD ALPINE BUNKER IV',
+          win: 'T+0 INSTANT BEARER TRANSFER'
+        },
+        {
+          issue: 'RESERVE LOT 02 · SERIAL CH-4410-TB',
+          purity: 'AA+ SOVEREIGN COUPON BOND',
+          vault: 'ZÜRICH CENTRAL ARCHIVE',
+          win: 'QUARTERLY COUPON · T+0'
+        },
+        {
+          issue: 'RESERVE LOT 03 · SERIAL CH-7712-PT',
+          purity: '999.5 MILLED PLATINUM',
+          vault: 'BERN REFINERY VAULT II',
+          win: 'PHYSICAL DELIVERY OR CUSTODY'
+        }
+      ];
+
+      let active = 0;
+      let phase = 0;
+      let pointer = { x: 0, y: 0 };
+
+      function setActive(idx) {
+        active = ((idx % 3) + 3) % 3;
+        const posOrder = ['front', 'back-right', 'back-left'];
+        plates.forEach((p, i) => {
+          const offset = (i - active + 3) % 3;
+          p.dataset.pos = posOrder[offset];
+        });
+        btns.forEach((b, i) => b.classList.toggle('active', i === active));
+
+        const s = specs[active];
+        document.getElementById('issueTag').textContent = s.issue;
+        document.getElementById('specPurity').textContent = s.purity;
+        document.getElementById('specVault').textContent = s.vault;
+        document.getElementById('specWindow').textContent = s.win;
+      }
+
+      btns.forEach((b, i) => b.addEventListener('click', () => setActive(i)));
+      plates.forEach((p) => p.addEventListener('click', () => setActive(Number(p.dataset.idx))));
+      document.getElementById('cycleBtn').addEventListener('click', () => setActive(active + 1));
+
+      document.getElementById('auditBtn').addEventListener('click', (e) => {
+        e.target.textContent = 'Assay Verified · CH-OK ✓';
+        setTimeout(() => { e.target.textContent = 'Verify Assay Seal'; }, 1800);
+      });
+
+      if (!reduced) {
+        window.addEventListener('pointermove', (e) => {
+          pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+          pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+          document.documentElement.style.setProperty('--mx', pointer.x.toFixed(3));
+          document.documentElement.style.setProperty('--my', pointer.y.toFixed(3));
+        });
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawGuilloche() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.68 + pointer.x * 18;
+        const cy = h * 0.5 + pointer.y * 14;
+        const rings = 14;
+
+        for (let r = 0; r < rings; r++) {
+          const baseR = 90 + r * 28;
+          ctx.beginPath();
+          ctx.strokeStyle = r % 3 === 0 ? 'rgba(182, 137, 66, 0.16)' : 'rgba(16, 42, 34, 0.10)';
+          ctx.lineWidth = 1;
+
+          for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.04) {
+            const wave = Math.sin(a * 12 + phase + r * 0.4) * 10
+              + Math.cos(a * 6 - phase * 0.7) * 6;
+            const rad = baseR + wave;
+            const x = cx + Math.cos(a) * rad;
+            const y = cy + Math.sin(a) * rad;
+            if (a === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        if (!reduced) phase += 0.008;
+        requestAnimationFrame(drawGuilloche);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      setActive(0);
+      requestAnimationFrame(drawGuilloche);
+    })();
+  </script>
+</body>
+</html>
